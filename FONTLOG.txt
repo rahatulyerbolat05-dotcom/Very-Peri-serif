@@ -197,3 +197,14 @@ Independent final-file checks: 6341 PASS, 0 FAIL; OTS on all six files; 609 shap
 cases per file; 1858 em-neighbor pair/mode checks with no intersections; TTF/WOFF2
 outline deviation from the source below 0.475 units. The 1.117 source is retained.
 The global optical-review queue remains open. See docs/author-em-1.118.md.
+
+2026-12-23 — Version 1.119 / Italic I043
+-------------------------------------
+Redraw Cyrillic schwa (narrower lowercase), short i and Ef in both styles, and the
+Italic zhe and em. The author's own em of 1.118 is replaced by an AI-assisted drawing;
+its source remains in data/italic-author-em. Soften inner corners and terminals of the
+other constructed letters. Add 41 Cyrillic capital ligatures (dlig) and upright lowercase
+forms in the Regular (ss11). Revise Cyrillic spacing: lowercase, capitals, capital with
+lowercase, figures and punctuation. The Latin outlines, metrics and kerning are unchanged.
+Built from SHA-pinned masters in data/release-1.119 over the immutable 1.118 archive.
+Not proofed on paper or by a Kazakh-reading designer. See docs/release-1.119.md.

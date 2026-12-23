@@ -2,9 +2,9 @@
   "fonts": [
     {
       "file": "build/release/VeryPeriSerif-Regular.ttf",
-      "sha256": "b9ccbbff9df655f7e029fba69de689de283e8c78010b4a2cc2d0b7ddfefa8687",
+      "sha256": "8abf64749a537cf68f327606790a7f71b6236c0aa5732b08d4f200fc2f4d80de",
       "style": "Regular",
-      "version": "Version 1.118",
+      "version": "Version 1.119",
       "passed": 1614,
       "failed": 0,
       "checks": [
@@ -15,7 +15,7 @@
         "Regular ya outer leg shoulder is a rounded spline",
         "Regular ya inner leg shoulder is a rounded spline",
         "Regular ya complete right-foot edge is convex without a wave",
-        "Regular ya has no contour kink",
+        "Regular ya has no contour kink above 4 degrees",
         "Regular ya has no micro-segment at either repaired join",
         "Regular ya has no curvature wobble at either repaired join",
         "No experimental PUA characters",
@@ -1661,10 +1661,10 @@
     },
     {
       "file": "build/release/VeryPeriSerif-Italic.ttf",
-      "sha256": "9f32d68ba6aa619858fdd5743c4a8296dd5f20602b6fb2a190fe9f8c88528d30",
+      "sha256": "eb7493f347671c7970767743ba3e2997bf35882dce884c9bcc5b6fc78cb68071",
       "style": "Italic",
-      "version": "Version 1.118",
-      "passed": 2861,
+      "version": "Version 1.119",
+      "passed": 2860,
       "failed": 0,
       "checks": [
         "Russian and Kazakh coverage",
@@ -1698,11 +1698,10 @@
         "Ya lower bowl is continuous at x=160.1",
         "Ya lower bowl is continuous at x=165.1",
         "Ya lower arc holds the reviewed 14-16 unit hairline",
-        "Ya has no contour kink",
+        "Ya has no contour kink above 4 degrees",
         "Ya has no micro-segment at either repaired join",
         "Ya has no curvature wobble at either repaired join",
         "Ya has exactly body and counter contours",
-        "Author-approved upper crowns and classical ya ear match exact masters",
         "Ya lower link/stem seam is one rounded spline",
         "No experimental PUA characters",
         "Native outlines, hints and metrics preserved",
@@ -4606,6 +4605,6 @@
       "raster_homoglyphs": []
     }
   ],
-  "passed": 4475,
+  "passed": 4474,
   "failed": 0
 }

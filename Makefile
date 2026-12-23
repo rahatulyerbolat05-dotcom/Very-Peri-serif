@@ -28,24 +28,23 @@ italic: regular
 	$(PY) tools/italic_features.py
 
 family: $(REF)
-	$(PY) tools/author_em.py
+	$(PY) tools/refined_release.py
 
-# The release is a reproducible delta from the previous archive; version, baseline and
-# SHA256 are in data/italic-author-em/manifest.json. Only italic em and its derived LSB change.
+# The release is reproduced from pinned masters over the previous archive; version, baseline and
+# SHA256 are in data/release-1.119/manifest.json. latest_pinned in data/params.json keeps the download link.
 release: family
-	$(PY) tools/check_author_em.py
+	$(PY) tools/check_refined.py
 	$(PY) tools/check_family.py
 	$(PY) tools/quality_family.py
 	$(PY) tools/family_proof.py
-	$(PY) tools/author_em_proof.py
+	$(PY) tools/refined_proof.py
 	$(PY) tools/optical_review.py
 	$(PY) tools/package_release.py $(if $(filter 1,$(BROWSER)),--browser,)
 	$(PY) tools/package_renamed_copy.py
-	$(PY) tools/check_author_em.py --root fonts --report docs/qa/author-em-final.json
 	$(PY) tools/readme_header.py
 
 quality:
-	$(PY) tools/check_author_em.py
+	$(PY) tools/check_refined.py
 	$(PY) tools/check_family.py
 	$(PY) tools/quality_family.py
 

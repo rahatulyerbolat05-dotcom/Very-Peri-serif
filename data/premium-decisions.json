@@ -1,8 +1,8 @@
 {
   "date": "2026-12-23",
-  "baseline_commit": "857df0e3c6ae30f6cebc03f4b03e1e490e999d35",
-  "release": "1.118",
-  "scope": "Author's final italic em SVG only; same mapping and source-faithful conversion, all other drawings/layout frozen 1.117.",
+  "baseline_commit": "bf995d0",
+  "release": "1.119",
+  "scope": "Pinned masters of trials 4-10; Latin unchanged.",
   "decisions": [
     {
       "status": "measured",
@@ -118,31 +118,18 @@
     }
   ],
   "approved_fonts": {
-    "Regular": "b9ccbbff9df655f7e029fba69de689de283e8c78010b4a2cc2d0b7ddfefa8687",
-    "Italic": "9f32d68ba6aa619858fdd5743c4a8296dd5f20602b6fb2a190fe9f8c88528d30"
+    "Regular": "8abf64749a537cf68f327606790a7f71b6236c0aa5732b08d4f200fc2f4d80de",
+    "Italic": "eb7493f347671c7970767743ba3e2997bf35882dce884c9bcc5b6fc78cb68071"
   },
   "optical_acceptance": {
     "date": "2026-12-23",
-    "reviewer": "Claude; author supplied the final em SVG and requested publication",
-    "scope": "Author em source and its final serialized output only; no global optical acceptance.",
+    "reviewer": "Claude; author reviewed trials 4-10 on screen and requested the release",
+    "scope": "Screen comparison only; the final curve smoothing (up to 2.4 units) was seen by Claude, not by the author; no print or Kazakh reader review.",
     "viewed": [
-      "docs/img/author-em-1.118-comparison.png",
-      "docs/img/author-em-1.118-context.png",
-      "docs/img/author-em-1.118-details.png",
-      "docs/img/author-em-1.118-words-light.png",
-      "docs/img/author-em-1.118-words-dark.png"
-    ],
-    "decisions": [
-      "Preserve the author SVG byte for byte with the 1.117 mapping; no smoothing.",
-      "Round right shoulder replaces the flat top and short step of 1.117; left shoulder, middle turn and tail are unchanged.",
-      "Keep advance 523, LSB -9 and original GPOS; no new contacts seen in words or measured in pairs.",
-      "Retain the author-supplied 2.1 degree joint at the stem edge and the curvature jump on the head."
-    ],
-    "author_em_assertions": 6341,
-    "all_visible_em_pair_modes": 1858,
-    "limitations": [
-      "Global contour/optical queue remains open.",
-      "No native Windows/macOS/commercial-app or physical print test."
+      "docs/img/refined-1.119-regular-comparison.png",
+      "docs/img/refined-1.119-regular-alphabet.png",
+      "docs/img/refined-1.119-italic-comparison.png",
+      "docs/img/refined-1.119-italic-alphabet.png"
     ]
   },
   "previous_approved_fonts": {
@@ -217,6 +204,10 @@
     "1.117": {
       "Regular": "72d27547f3fbc6ef8680ac21cf07552768d6a37d9ef7477f8d515223c7222b7f",
       "Italic": "6a6bdcf3367443c55df3ddd983e3d0f24a9aa6a10c855d48b387f761c380dfc4"
+    },
+    "1.118": {
+      "Regular": "b9ccbbff9df655f7e029fba69de689de283e8c78010b4a2cc2d0b7ddfefa8687",
+      "Italic": "9f32d68ba6aa619858fdd5743c4a8296dd5f20602b6fb2a190fe9f8c88528d30"
     }
   },
   "previous_optical_acceptance": {

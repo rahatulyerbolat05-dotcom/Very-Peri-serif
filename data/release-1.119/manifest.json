@@ -1,0 +1,35 @@
+{
+  "version": "1.119",
+  "date": "2026-12-23",
+  "baseline_version": "1.118",
+  "baseline_archive": "dist/VeryPeriSerif-1.118.zip",
+  "baseline_sha256": "a1db57b95e642b89ed6f93f138db87aaee887095081bb9755c026223bc43af2f",
+  "masters": {
+    "Regular": {
+      "path": "data/release-1.119/masters/Regular.ttf",
+      "sha256": "e67cabdf0ffa8471589e3ba89997de8347d323ca12ddec01d5089171671a5b80"
+    },
+    "Italic": {
+      "path": "data/release-1.119/masters/Italic.ttf",
+      "sha256": "bfe1513e8c5541ca73befc41c32ce4e27d7287b286f225c74449f214ce876881"
+    }
+  },
+  "native_cyrillic_clones": {
+    "uni0412": "B",
+    "uni041C": "M",
+    "uni041D": "H",
+    "uni0420": "P",
+    "uni0425": "X",
+    "uni0430": "a",
+    "uni0435": "e",
+    "uni0440": "p",
+    "uni0442": "m",
+    "uni0445": "x",
+    "uni04BB": "h",
+    "uni0434.ss02": "eth",
+    "uni0430.ss01": "a.ss01",
+    "uni0435.ss01": "e.ss01",
+    "uni0434.locl": "g",
+    "uni0434.locl.ss01": "g.ss01"
+  }
+}

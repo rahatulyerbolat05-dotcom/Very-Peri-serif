@@ -12,16 +12,18 @@ Licence checks (docs/legal-review.md): OFL.txt opens with the copyright lines of
 the Cormorant line only where its outline is (the Regular). Every font passes the OpenType Sanitizer.
 Usage: python3 -I tools/package_release.py
 """
-import base64,hashlib,io,json,os,re,shutil,subprocess,sys,zipfile
+import base64,concurrent.futures,hashlib,io,json,os,re,shutil,subprocess,sys,zipfile
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from fontTools.ttLib import TTFont
 import ots
 import ttf2otf
 from author_em import config as author_em_config
+from refined_release import config as refined_config
 
 CONFIG=json.loads(Path('data/params.json').read_text())['regular_release']
 AUTHOR_EM_RELEASE=CONFIG['version']==author_em_config()['version']
+REFINED_RELEASE=CONFIG['version']==refined_config()['version']
 SRC=Path(CONFIG['directory']);FONTS=Path(CONFIG['release_directory']);DIST=Path(CONFIG['release_archive']);QA=Path('docs/qa')
 STYLES=('Regular','Italic');LEGAL=('OFL.txt','AUTHORS.txt','CONTRIBUTORS.txt','FONTLOG.txt')
 REPORTS=('build-manifest.json','validation.json','kerning-validation.json','release-validation.json','quality-summary.json','family-validation.json','family-acceptance.json','fontbakery-universal.json','optical-review.json')
@@ -60,6 +62,8 @@ Versions: Regular {regular}, Italic {italic}. Russian, Kazakh and inherited Lati
 Tabular figures: enable tnum. / Табличные цифры: включите tnum.
 Italic arched л is the default; ss10 restores the previous diagonal form.
 Курсивная л с округлой аркой — основная; ss10 включает прежнюю диагональную форму.
+Capital ligatures: dlig. Regular upright forms: ss11.
+Лигатуры прописных: dlig. Прямые формы в Regular: ss11.
 family.html is a live-font specimen. Family-Specimen.pdf contains outline examples of both styles and features.
 family.html — образец с живым текстом; Family-Specimen.pdf — векторные образцы обоих начертаний и функций.
 
@@ -139,12 +143,14 @@ def main():
     for s in STYLES:
         ttf=FONTS/'ttf'/f'VeryPeriSerif-{s}.ttf';shutil.copyfile(SRC/ttf.name,ttf)
         woff=FONTS/'webfonts'/f'VeryPeriSerif-{s}.woff2';shutil.copyfile(SRC/woff.name,woff)
-        otf=FONTS/'otf'/f'VeryPeriSerif-{s}.otf';ttf2otf.convert(ttf,otf);otf_checks[s]=ttf2otf.check(ttf,otf)
-        assert not otf_checks[s]['over_limit'],otf_checks[s]
+        otf=FONTS/'otf'/f'VeryPeriSerif-{s}.otf';ttf2otf.convert(ttf,otf)
         files[s]=(ttf,otf,woff)
+    with concurrent.futures.ProcessPoolExecutor(2) as pool:
+        otf_checks=dict(zip(STYLES,pool.map(ttf2otf.check,[files[s][0] for s in STYLES],[files[s][1] for s in STYLES])))
+    assert not any(c['over_limit'] for c in otf_checks.values()),otf_checks
     (FONTS/'webfonts'/'very-peri-serif.css').write_text(CSS.format(version=CONFIG['version']))
     current_reports = REPORTS
-    if AUTHOR_EM_RELEASE:
+    if AUTHOR_EM_RELEASE or REFINED_RELEASE:
         current_reports=('build-manifest.json','quality-summary.json','family-validation.json','family-acceptance.json','fontbakery-universal.json','optical-review.json')
     for r in current_reports:
         if (SRC/r).exists():shutil.copyfile(SRC/r,QA/r)
@@ -163,6 +169,8 @@ def main():
         # Validate the six files that will actually enter the archive, before
         # writing the immutable ZIP or refreshing its public latest alias.
         subprocess.run([sys.executable,'-I','tools/check_italic_revision.py','--root',str(FONTS)],check=True)
+    if REFINED_RELEASE:
+        subprocess.run([sys.executable,'-I','tools/check_refined.py','--root',str(FONTS),'--report','docs/qa/refined-1.119.json'],check=True)
     if AUTHOR_EM_RELEASE:
         subprocess.run([sys.executable,'-I','tools/check_author_em.py','--root',str(FONTS),'--report','docs/qa/author-em-final.json'],check=True)
     qa=json.loads((SRC/'quality-summary.json').read_text())
@@ -194,6 +202,10 @@ def main():
     if AUTHOR_EM_RELEASE:
         assert author_proof.exists(), 'Generate the author em proof before packaging'
         members['specimen/'+author_proof.name]=author_proof.read_bytes()
+    refined_proof=Path(f'docs/specimen/VeryPeriSerif-Refined-{CONFIG["version"]}.pdf')
+    if REFINED_RELEASE:
+        assert refined_proof.exists()
+        members['specimen/'+refined_proof.name]=refined_proof.read_bytes()
     for p in LEGAL:members[p]=Path(p).read_bytes()
     for s in STYLES:
         for p in files[s]:members['fonts/'+p.parent.name+'/'+p.name]=p.read_bytes()
@@ -220,7 +232,12 @@ def main():
     (QA/'package-check.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
     print(json.dumps(dict(archive=str(archive),passed=report['passed'],failed=report['failed'],otf={s:otf_checks[s]['hausdorff_worst'] for s in STYLES}),ensure_ascii=False))
     if report['failed']:sys.exit(1)
-    publish_latest(archive)
+    pinned=CONFIG.get('latest_pinned')
+    if pinned and pinned!=CONFIG['version']:
+        assert json.loads((DIST/'latest.json').read_text())['version']==pinned
+        assert sha(DIST/'VeryPeriSerif-latest.zip')==sha(DIST/f'VeryPeriSerif-{pinned}.zip')
+        print('latest stays at '+pinned)
+    else:publish_latest(archive)
 
 
 if __name__=='__main__':main()

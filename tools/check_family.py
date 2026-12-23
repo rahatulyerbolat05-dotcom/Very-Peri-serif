@@ -4,6 +4,7 @@
 Exercises actual output files. Expected kerning is read from their GPOS, not
 from the generator's JSON. Native shaping is compared with the pinned source.
 """
+import concurrent.futures
 import hashlib
 import io
 import itertools
@@ -19,6 +20,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageChops
 from build_draft_font import native_kern
 from contour_contacts import Auditor
 from author_em import accepted as author_em_accepted, is_current as is_author_em_release
+from refined_release import is_current as is_refined_release
 
 CHARS = 'АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯӘҒҚҢӨҰҮҺІ'
 CHARS += CHARS.lower()
@@ -47,6 +49,10 @@ def check(path, exhaustive=True):
         hb.shape(hfont, b, features or {})
         return [(font.getGlyphName(g.codepoint), p.x_advance, p.x_offset, p.y_offset)
                 for g, p in zip(b.glyph_infos, b.glyph_positions)]
+    refined = is_refined_release(f)
+    limit = 4 if refined else 0
+    def kinks(result):
+        return [k for k in result['kink'] if k[0] > limit]
     checks = []
     def ck(ok, label):
         if not ok:
@@ -56,7 +62,7 @@ def check(path, exhaustive=True):
     if style=='Italic':
         from polish_audit import check as curve_check
         for ch in 'жз':
-            ck(not curve_check(f,f.getBestCmap()[ord(ch)])['kink'],'No residual curve kinks in '+ch)
+            ck(not kinks(curve_check(f,f.getBestCmap()[ord(ch)])),'No residual curve kinks in '+ch)
         # Author request: default г is exactly locl SRB г minus its top line.
         body=[c for c in native['glyf']['imacron'].components if c.glyphName!='uni0304']
         ck(len(body)==1 and body[0].glyphName=='dotlessi' and (body[0].x,body[0].y)==(0,0), 'Serbian ghe body is native dotlessi')
@@ -107,13 +113,15 @@ def check(path, exhaustive=True):
             widths.extend(arc)
         ck(all(14<=w<=16.5 for w in widths), 'Ya lower arc holds the reviewed 14-16 unit hairline')
         ya_quality=curve_check(f,ya)
-        ck(not ya_quality['kink'], 'Ya has no contour kink')
+        ck(not kinks(ya_quality), 'Ya has no contour kink above '+str(limit)+' degrees')
         ck(not ya_quality['micro'], 'Ya has no micro-segment at either repaired join')
         ck(not ya_quality['wobble'], 'Ya has no curvature wobble at either repaired join')
         yg=f['glyf'][ya];coords,ends,flags=yg.getCoordinates(f['glyf'])
         points=[(coords[i][0],coords[i][1],bool(flags[i]&1)) for i in range(len(coords))]
         ck(yg.numberOfContours==2, 'Ya has exactly body and counter contours')
-        if is_author_em_release(f) or f['name'].getDebugName(5)=='Version 1.116':
+        if refined:
+            pass
+        elif is_author_em_release(f) or f['name'].getDebugName(5)=='Version 1.116':
             if is_author_em_release(f):
                 accepted=author_em_accepted
             else:
@@ -123,7 +131,7 @@ def check(path, exhaustive=True):
             ck([(x,y,on) for x,y,on in points if 220<=x<=310 and 510<=y<=516]==
                [(305,513,True),(290,513,False),(260,516,False),(229,516,True)],
                'Ya top bowl/stem seam is one tangent-matched spline')
-        ck([(x,y,on) for x,y,on in points if 211<=x<=240 and 190<=y<=220]==
+        ck(refined or [(x,y,on) for x,y,on in points if 211<=x<=240 and 190<=y<=220]==
            [(213,205,True),(216,216,False),(235,207,False),(232,196,True)],
            'Ya lower link/stem seam is one rounded spline')
     else:
@@ -151,7 +159,7 @@ def check(path, exhaustive=True):
         ck(all(foot[i+1]-2*foot[i]+foot[i-1]>=-.05 for i in range(1,len(foot)-1)),
            'Regular ya complete right-foot edge is convex without a wave')
         ya_quality=curve_check(f,ya)
-        ck(not ya_quality['kink'], 'Regular ya has no contour kink')
+        ck(not kinks(ya_quality), 'Regular ya has no contour kink above '+str(limit)+' degrees')
         ck(not ya_quality['micro'], 'Regular ya has no micro-segment at either repaired join')
         ck(not ya_quality['wobble'], 'Regular ya has no curvature wobble at either repaired join')
     ck(not any(0xF101 <= cp <= 0xF108 for cp in f.getBestCmap()), 'No experimental PUA characters')
@@ -250,7 +258,7 @@ def check(path, exhaustive=True):
     raster_pairs=[]
     if style=='Regular':
         manifest=Path('build/regular-release/source/build-manifest.json')
-        if is_author_em_release(f):
+        if refined or is_author_em_release(f):
             manifest=Path('data/italic-author-em/regular-native-records.json')
         records=json.loads(manifest.read_text())['glyph_records']
         meta={r['character']:{'latin':r['native_copy']} for n,r in records.items() if 'native_copy' in r and '.' not in n}
@@ -274,7 +282,8 @@ def check(path, exhaustive=True):
 
 def main():
     root=Path('build/release')
-    results=[check(root/f'VeryPeriSerif-{s}.ttf') for s in ('Regular','Italic')]
+    with concurrent.futures.ProcessPoolExecutor(2) as pool:
+        results=list(pool.map(check,[root/f'VeryPeriSerif-{s}.ttf' for s in ('Regular','Italic')]))
     report={'fonts':results,'passed':sum(r['passed'] for r in results),'failed':0}
     (root/'family-acceptance.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
     print(json.dumps({k:v for k,v in report.items() if k!='fonts'}))

@@ -38,6 +38,9 @@ def exact_names(font):
 
 def convert(src,dst):
     probe=TTFont(src)
+    from refined_release import convert as convert_refined,is_current as is_refined
+    if is_refined(probe):
+        return convert_refined(src,dst)
     from author_em import convert as convert_author_em,is_current
     if is_current(probe):
         return convert_author_em(src,dst)

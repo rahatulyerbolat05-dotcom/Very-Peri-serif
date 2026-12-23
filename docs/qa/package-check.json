@@ -1,8 +1,8 @@
 {
-  "version": "1.118",
-  "italic_version": "1.118",
-  "archive": "dist/VeryPeriSerif-1.118.zip",
-  "archive_sha256": "a1db57b95e642b89ed6f93f138db87aaee887095081bb9755c026223bc43af2f",
+  "version": "1.119",
+  "italic_version": "1.119",
+  "archive": "dist/VeryPeriSerif-1.119.zip",
+  "archive_sha256": "4d780de9e7f9da6c08e9fd93cb952b96c3ba0990b4f8c0ac8b1f6afd8a76d1ce",
   "members": [
     "AUTHORS.txt",
     "CONTRIBUTORS.txt",
@@ -18,33 +18,33 @@
     "fonts/webfonts/VeryPeriSerif-Italic.woff2",
     "fonts/webfonts/VeryPeriSerif-Regular.woff2",
     "fonts/webfonts/very-peri-serif.css",
-    "specimen/VeryPeriSerif-Author-Em-1.118.pdf",
     "specimen/VeryPeriSerif-Family-Specimen.pdf",
+    "specimen/VeryPeriSerif-Refined-1.119.pdf",
     "specimen/VeryPeriSerif-Regular-Specimen.pdf",
     "specimen/family.html"
   ],
   "otf": {
     "Regular": {
-      "glyphs": 525,
+      "glyphs": 593,
       "hausdorff_worst": 0.707,
       "over_limit": [],
       "exact_cubic_control_error": {
-        "uni044F": 8.04208796303983e-05
+        "uni044F": 7.19306215925737e-06
       }
     },
     "Italic": {
-      "glyphs": 492,
+      "glyphs": 533,
       "hausdorff_worst": 0.713,
       "over_limit": [],
       "exact_cubic_control_error": {
-        "uni0446": 7.193062149208779e-06,
-        "uni0449": 7.1930621793545535e-06,
+        "uni0493": 7.19306215925737e-06,
         "uni0433": 7.509777353977075e-05,
-        "uni044F": 7.1930621793545535e-06,
+        "uni0446": 7.193062154233074e-06,
+        "uni04A3": 7.19306215925737e-06,
+        "uni0449": 7.1930621793545535e-06,
         "uni043B": 7.193062154233074e-06,
-        "uni0493": 6.918065648728772e-05,
-        "uni04A3": 7.193062147952704e-06,
-        "uni0447": 7.19306215925737e-06
+        "uni0447": 7.19306215925737e-06,
+        "uni044F": 7.1930621793545535e-06
       }
     }
   },

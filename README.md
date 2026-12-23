@@ -2,11 +2,11 @@
 
 **[СКАЧАТЬ / DOWNLOAD — Very Peri Serif: Regular + Italic](dist/VeryPeriSerif-latest.zip)**
 
-This link serves **1.117**, the release the author keeps for download. Release 1.118 is kept separately in `dist/`.
+This link serves **1.117**, the release the author keeps for download. Releases 1.118 and 1.119 are kept separately in `dist/`.
 The single working/default branch is `claude/upbeat-faraday-mzabid`.
 [Repository and archive guide](docs/repository.md).
 
-[The author’s own Italic «м» — release 1.118](docs/author-em-1.118.md).
+[What changed in release 1.119](docs/release-1.119.md).
 
 [Client presentation: PDF, PowerPoint and posters](docs/presentation/README.md).
 
@@ -25,26 +25,25 @@ original, it is made for large sizes.
 
 | | |
 |---|---|
-| [`dist/VeryPeriSerif-1.118.zip`](dist/VeryPeriSerif-1.118.zip) | everything below with the licence, in one archive |
+| [`dist/VeryPeriSerif-1.119.zip`](dist/VeryPeriSerif-1.119.zip) | everything below with the licence, in one archive |
 | [`fonts/ttf`](fonts/ttf) | TrueType, for desktop apps (Windows, macOS, Linux, Figma, Adobe, Office) |
 | [`fonts/otf`](fonts/otf) | OpenType CFF, the same design with cubic outlines (install TTF or OTF, not both) |
 | [`fonts/webfonts`](fonts/webfonts) | WOFF2 and [`very-peri-serif.css`](fonts/webfonts/very-peri-serif.css) for websites |
 | [`docs/specimen`](docs/specimen) | specimen PDF |
 
-Regular and Italic share release **1.118** (Italic I042), dated 23 December 2026.
-The Italic **м** uses the author’s final drawing, `Vector-1.118.svg`, mapped
-uniformly into font coordinates: the upper right shoulder is now round. Its
-advance (523) and left bearing (−9) are unchanged. All other drawings, kerning
-and mark positioning are retained from 1.117.
-[Source, comparison and checks](docs/author-em-1.118.md).
+Regular and Italic share release **1.119**, dated 23 December 2026: redrawn ә Ә й Й Ф,
+new Italic ж and м, softened corners, revised Cyrillic spacing, 41 capital ligatures in
+`dlig` and upright lowercase forms in Regular `ss11`. The Latin is unchanged. The author’s
+own Italic м from 1.118 is kept in [`data/italic-author-em`](data/italic-author-em).
+[Changes, checks and limits](docs/release-1.119.md).
 
 The rounded-arch Cyrillic **л with an exit stroke remains the default in Italic**;
 **ss10** and `aalt` retain its previous diagonal form.
 [The 1.115 change](docs/el-default-1.115.md).
 
-[Renamed installation copy of 1.118](dist/VeryPeriSerif-T1118.zip): two TTFs under
-**Very Peri Serif T1118**, for installation alongside the main family.
-Earlier releases, including 1.117, remain archived.
+[Renamed installation copy of 1.119](dist/VeryPeriSerif-T1119.zip): two TTFs under
+**Very Peri Serif T1119**, for installation alongside the main family.
+Earlier releases, including 1.117 and 1.118, remain archived.
 
 [Contour roughness review is ongoing](docs/final-1.113.md): new detectors,
 a complete outline atlas and a candidate queue inspect the current release.
@@ -67,9 +66,11 @@ and Mongolian are covered too (checked letter by letter); Belarusian, Ukrainian,
 | `ss01` | а с е ё from the native ss01 set of a c e ë | the same, from the native Italic set |
 | `ss02`–`ss06` | — | д with an ascender, printed т, printed г, к and ж with an ascender, э from the native c |
 | `ss07` `ss08` `ss09` | printed д, alternate т, previous tail style | — |
+| `ss11` | upright lowercase forms | — |
 | `tnum` | tabular lining figures; proportional by default | the same |
 | `locl` | — | Serbian and Macedonian forms of б г д п т |
-| `aalt` `ccmp` `liga` `dlig` `case` `ordn` `mark` `mkmk` | native Instrument Serif features | native Instrument Serif features |
+| `dlig` | 41 Cyrillic capital ligatures (НЕ ТЕ АЛ ТТ ОО…) and the native ones | the same |
+| `aalt` `ccmp` `liga` `case` `ordn` `mark` `mkmk` | native Instrument Serif features | native Instrument Serif features |
 
 ## Building
 
@@ -78,15 +79,16 @@ python -m pip install -r requirements.txt -r requirements-quality.txt
 make
 ```
 
-For 1.118, `make family` reproduces both styles from the SHA-pinned 1.117 archive
-and the author’s SVG through `tools/author_em.py`; it does not rerun the legacy
-glyph generators. `make` then checks the family, creates proofs and packages
-`fonts/`, [`docs/qa`](docs/qa) and `dist/`. The original SVG and generated editable
-GLIFs live in [`data/italic-author-em`](data/italic-author-em).
+For 1.119, `make family` reproduces both styles from the SHA-pinned masters in
+[`data/release-1.119`](data/release-1.119) and the 1.118 archive through
+`tools/refined_release.py`. `make` then checks the family, creates proofs and packages
+`fonts/`, [`docs/qa`](docs/qa) and `dist/`. `latest_pinned` in `data/params.json` keeps
+the download link at 1.117.
 Steps and checks: [font/README.md](font/README.md).
 
 ## Changelog
 
+- 23.12.2026: family 1.119, redrawn ә Ә й Й Ф and Italic ж м, softened corners, Cyrillic spacing, capital ligatures in dlig, upright forms in ss11.
 - 23.12.2026: family 1.118, the author’s final Italic м with a round right shoulder; advance, bearings, kerning and all other glyphs retained.
 - 11.11.2026: family 1.117, the author’s SVG becomes Italic м; advance and layout retained, left bearing derived from the new contour.
 
