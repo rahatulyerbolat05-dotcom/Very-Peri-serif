@@ -2,7 +2,7 @@
 
 **[СКАЧАТЬ / DOWNLOAD — Very Peri Serif: Regular + Italic](dist/VeryPeriSerif-latest.zip)**
 
-Current release: **1.118**. This link always points to the current packaged family.
+This link serves **1.117**, the release the author keeps for download. Release 1.118 is kept separately in `dist/`.
 The single working/default branch is `claude/upbeat-faraday-mzabid`.
 [Repository and archive guide](docs/repository.md).
 
