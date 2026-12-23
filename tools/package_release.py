@@ -18,8 +18,10 @@ sys.path.insert(0,str(Path(__file__).resolve().parent))
 from fontTools.ttLib import TTFont
 import ots
 import ttf2otf
+from author_em import config as author_em_config
 
 CONFIG=json.loads(Path('data/params.json').read_text())['regular_release']
+AUTHOR_EM_RELEASE=CONFIG['version']==author_em_config()['version']
 SRC=Path(CONFIG['directory']);FONTS=Path(CONFIG['release_directory']);DIST=Path(CONFIG['release_archive']);QA=Path('docs/qa')
 STYLES=('Regular','Italic');LEGAL=('OFL.txt','AUTHORS.txt','CONTRIBUTORS.txt','FONTLOG.txt')
 REPORTS=('build-manifest.json','validation.json','kerning-validation.json','release-validation.json','quality-summary.json','family-validation.json','family-acceptance.json','fontbakery-universal.json','optical-review.json')
@@ -142,7 +144,7 @@ def main():
         files[s]=(ttf,otf,woff)
     (FONTS/'webfonts'/'very-peri-serif.css').write_text(CSS.format(version=CONFIG['version']))
     current_reports = REPORTS
-    if CONFIG['version']=='1.117':
+    if AUTHOR_EM_RELEASE:
         current_reports=('build-manifest.json','quality-summary.json','family-validation.json','family-acceptance.json','fontbakery-universal.json','optical-review.json')
     for r in current_reports:
         if (SRC/r).exists():shutil.copyfile(SRC/r,QA/r)
@@ -161,7 +163,7 @@ def main():
         # Validate the six files that will actually enter the archive, before
         # writing the immutable ZIP or refreshing its public latest alias.
         subprocess.run([sys.executable,'-I','tools/check_italic_revision.py','--root',str(FONTS)],check=True)
-    if CONFIG['version']=='1.117':
+    if AUTHOR_EM_RELEASE:
         subprocess.run([sys.executable,'-I','tools/check_author_em.py','--root',str(FONTS),'--report','docs/qa/author-em-final.json'],check=True)
     qa=json.loads((SRC/'quality-summary.json').read_text())
     assert qa['fonts']=={p.name:sha(p) for s in STYLES for p in files[s] if p.suffix=='.ttf'}, 'QA is stale'
@@ -189,7 +191,7 @@ def main():
     if revision_proof.exists():
         members['specimen/'+revision_proof.name]=revision_proof.read_bytes()
     author_proof=Path(f'docs/specimen/VeryPeriSerif-Author-Em-{CONFIG["version"]}.pdf')
-    if CONFIG['version']=='1.117':
+    if AUTHOR_EM_RELEASE:
         assert author_proof.exists(), 'Generate the author em proof before packaging'
         members['specimen/'+author_proof.name]=author_proof.read_bytes()
     for p in LEGAL:members[p]=Path(p).read_bytes()

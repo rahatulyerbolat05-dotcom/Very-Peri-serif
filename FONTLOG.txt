@@ -182,3 +182,18 @@ OTS on all six files; 609 shaping cases per format; 1858 em-neighbor pair/mode
 checks with no intersections. Source microsegments remain diagnostic findings,
 not automatically smoothed. This targeted change does not close the global
 optical-review queue. See docs/author-em-1.117.md and docs/qa/author-em.json.
+
+2026-12-23 — Version 1.118 / Italic I042
+-------------------------------------
+Replace lowercase italic Cyrillic em with the author's final drawing,
+data/italic-author-em/Vector-1.118.svg. Only the upper right shoulder and the
+adjoining stem edge differ from 1.117: a round head replaces the flat top and its
+short step. Same uniform mapping, x=(svg_x-42.77)/5.3, y=516-svg_y/5.3; advance 523
+and TrueType left side bearing -9 are unchanged. No artistic edits or smoothing.
+All other drawings, hints, advances, kerning, marks and layout remain as 1.117.
+The release build uses the SHA-pinned immutable 1.117 archive plus this source;
+version, baseline and hashes are read from data/italic-author-em/manifest.json.
+Independent final-file checks: 6341 PASS, 0 FAIL; OTS on all six files; 609 shaping
+cases per file; 1858 em-neighbor pair/mode checks with no intersections; TTF/WOFF2
+outline deviation from the source below 0.475 units. The 1.117 source is retained.
+The global optical-review queue remains open. See docs/author-em-1.118.md.

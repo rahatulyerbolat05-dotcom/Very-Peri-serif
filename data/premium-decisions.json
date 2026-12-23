@@ -1,8 +1,8 @@
 {
-  "date": "2026-11-11",
-  "baseline_commit": "c28303b00d188f8913fa1aec4e030447d9e64d2a",
-  "release": "1.117",
-  "scope": "Author-supplied italic em SVG only; uniform coordinate mapping and source-faithful conversion, all other drawings/layout frozen1.116.",
+  "date": "2026-12-23",
+  "baseline_commit": "857df0e3c6ae30f6cebc03f4b03e1e490e999d35",
+  "release": "1.118",
+  "scope": "Author's final italic em SVG only; same mapping and source-faithful conversion, all other drawings/layout frozen 1.117.",
   "decisions": [
     {
       "status": "measured",
@@ -118,25 +118,25 @@
     }
   ],
   "approved_fonts": {
-    "Regular": "72d27547f3fbc6ef8680ac21cf07552768d6a37d9ef7477f8d515223c7222b7f",
-    "Italic": "6a6bdcf3367443c55df3ddd983e3d0f24a9aa6a10c855d48b387f761c380dfc4"
+    "Regular": "b9ccbbff9df655f7e029fba69de689de283e8c78010b4a2cc2d0b7ddfefa8687",
+    "Italic": "9f32d68ba6aa619858fdd5743c4a8296dd5f20602b6fb2a190fe9f8c88528d30"
   },
   "optical_acceptance": {
-    "date": "2026-11-11",
-    "reviewer": "Codex; author supplied corrected Vector.svg and requested publication",
+    "date": "2026-12-23",
+    "reviewer": "Claude; author supplied the final em SVG and requested publication",
     "scope": "Author em source and its final serialized output only; no global optical acceptance.",
     "viewed": [
-      "docs/img/author-em-comparison.png",
-      "docs/img/author-em-context.png",
-      "docs/img/author-em-details.png",
-      "docs/img/author-em-words-light.png",
-      "docs/img/author-em-words-dark.png"
+      "docs/img/author-em-1.118-comparison.png",
+      "docs/img/author-em-1.118-context.png",
+      "docs/img/author-em-1.118-details.png",
+      "docs/img/author-em-1.118-words-light.png",
+      "docs/img/author-em-1.118-words-dark.png"
     ],
     "decisions": [
-      "Preserve original SVG with uniform x=(svg_x−42.77)/5.3 and y=516−svg_y/5.3 mapping.",
-      "Retain author-supplied small shoulder and foot segments; no artistic smoothing.",
-      "Keep advance523 and original GPOS, derive LSB−9 from TrueType control bounds.",
-      "All other contours and native hints match1.116; crown/ya revisions and arched el retained."
+      "Preserve the author SVG byte for byte with the 1.117 mapping; no smoothing.",
+      "Round right shoulder replaces the flat top and short step of 1.117; left shoulder, middle turn and tail are unchanged.",
+      "Keep advance 523, LSB -9 and original GPOS; no new contacts seen in words or measured in pairs.",
+      "Retain the author-supplied 2.1 degree joint at the stem edge and the curvature jump on the head."
     ],
     "author_em_assertions": 6341,
     "all_visible_em_pair_modes": 1858,
@@ -213,6 +213,10 @@
     "1.116": {
       "Regular": "45111057fc2004d1e41e94cd9707c7fc43f75ca1f5f4c63627f79874923f72fe",
       "Italic": "ab88378ea202495ca2841adad60d420607c4d2b0245d779e43f029a952b3904d"
+    },
+    "1.117": {
+      "Regular": "72d27547f3fbc6ef8680ac21cf07552768d6a37d9ef7477f8d515223c7222b7f",
+      "Italic": "6a6bdcf3367443c55df3ddd983e3d0f24a9aa6a10c855d48b387f761c380dfc4"
     }
   },
   "previous_optical_acceptance": {
@@ -584,6 +588,30 @@
       "limitations": [
         "Global contour/optical queue remains open.",
         "Em redesign deferred.",
+        "No native Windows/macOS/commercial-app or physical print test."
+      ]
+    },
+    "1.117": {
+      "date": "2026-11-11",
+      "reviewer": "Codex; author supplied corrected Vector.svg and requested publication",
+      "scope": "Author em source and its final serialized output only; no global optical acceptance.",
+      "viewed": [
+        "docs/img/author-em-comparison.png",
+        "docs/img/author-em-context.png",
+        "docs/img/author-em-details.png",
+        "docs/img/author-em-words-light.png",
+        "docs/img/author-em-words-dark.png"
+      ],
+      "decisions": [
+        "Preserve original SVG with uniform x=(svg_x−42.77)/5.3 and y=516−svg_y/5.3 mapping.",
+        "Retain author-supplied small shoulder and foot segments; no artistic smoothing.",
+        "Keep advance523 and original GPOS, derive LSB−9 from TrueType control bounds.",
+        "All other contours and native hints match1.116; crown/ya revisions and arched el retained."
+      ],
+      "author_em_assertions": 6341,
+      "all_visible_em_pair_modes": 1858,
+      "limitations": [
+        "Global contour/optical queue remains open.",
         "No native Windows/macOS/commercial-app or physical print test."
       ]
     }

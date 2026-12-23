@@ -1,5 +1,5 @@
 {
-  "version": "1.117",
+  "version": "1.118",
   "source": "data/italic-author-em/manifest.json",
   "checks": {
     "same family name": true,
@@ -36,12 +36,12 @@
   },
   "regular": {
     "file": "VeryPeriSerif-Regular.ttf",
-    "version": "1.117",
-    "sha256": "72d27547f3fbc6ef8680ac21cf07552768d6a37d9ef7477f8d515223c7222b7f"
+    "version": "1.118",
+    "sha256": "b9ccbbff9df655f7e029fba69de689de283e8c78010b4a2cc2d0b7ddfefa8687"
   },
   "italic": {
     "file": "VeryPeriSerif-Italic.ttf",
-    "version": "1.117",
-    "sha256": "6a6bdcf3367443c55df3ddd983e3d0f24a9aa6a10c855d48b387f761c380dfc4"
+    "version": "1.118",
+    "sha256": "9f32d68ba6aa619858fdd5743c4a8296dd5f20602b6fb2a190fe9f8c88528d30"
   }
 }

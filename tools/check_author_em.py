@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Independent final-file checks for the author's original Vector.svg em.
+"""Independent final-file checks for the author's italic em.
 
-The source SVG and immutable 1.116 archive are pinned. Only Italic uni043C and
+The source SVG and the previous release archive are pinned by SHA256 in the manifest. Only Italic uni043C and
 its left bearing may change; version identity is checked separately. Contour
 findings are diagnostics, never permission to redraw the author's source.
 """
@@ -32,12 +32,14 @@ from build_draft_font import native_kern
 from contour_geometry import OutlinePen, read_outline, inspect_outline
 from ttf2otf import nearest
 
-ARCHIVE = Path('dist/VeryPeriSerif-1.116.zip')
-ARCHIVE_SHA = 'ea93f22b17b3faf3e3531c3e8371d9b136144c82a4d1c77b1d519514ea3e8ef4'
-SOURCE = Path('data/italic-author-em/Vector.svg')
-SOURCE_SHA = '14bcccb7ea410050586e6ddc39e57e085717d28c162fa8a8a639d4a91f48c6c8'
+MANIFEST = json.loads(Path('data/italic-author-em/manifest.json').read_text())
+ARCHIVE = Path(MANIFEST['baseline_archive'])
+ARCHIVE_SHA = MANIFEST['baseline_sha256']
+BASELINE_VERSION = MANIFEST['baseline_version']
+SOURCE = Path(MANIFEST['svg'])
+SOURCE_SHA = MANIFEST['svg_sha256']
 EM = 'uni043C'
-VERSION = '1.117'
+VERSION = MANIFEST['version']
 TOPOLOGY = {'self_intersection', 'zero_segment', 'disconnected', 'open_contour', 'undefined_tangent', 'interior_stationary'}
 
 def sha(raw): return hashlib.sha256(raw).hexdigest()
@@ -163,7 +165,7 @@ def main():
         else: failures.append(label)
     rawzip=ARCHIVE.read_bytes();assert sha(rawzip)==ARCHIVE_SHA,'Frozen release archive hash'
     with zipfile.ZipFile(io.BytesIO(rawzip)) as archive:
-        rawbase={(style,fmt):archive.read(f'VeryPeriSerif-1.116/fonts/{"webfonts" if fmt=="woff2" else fmt}/VeryPeriSerif-{style}.{fmt}') for style,fmt in itertools.product(('Regular','Italic'),('ttf','otf','woff2'))}
+        rawbase={(style,fmt):archive.read(f'VeryPeriSerif-{BASELINE_VERSION}/fonts/{"webfonts" if fmt=="woff2" else fmt}/VeryPeriSerif-{style}.{fmt}') for style,fmt in itertools.product(('Regular','Italic'),('ttf','otf','woff2'))}
     def path_for(style,fmt):
         path=args.root/f'VeryPeriSerif-{style}.{fmt}'
         if not path.exists():path=args.root/('webfonts' if fmt=='woff2' else fmt)/path.name
@@ -180,7 +182,7 @@ def main():
     ck(tt['hmtx'][EM][0]==523,'Original em advance 523')
     ck(tt['hmtx'][EM][1]==tt['glyf'][EM].xMin,'Derived em left bearing matches glyph xMin')
     testcases=list(cases())
-    report={'version':VERSION,'baseline_version':'1.116','baseline_archive':str(ARCHIVE),'baseline_archive_sha256':ARCHIVE_SHA,
+    report={'version':VERSION,'baseline_version':BASELINE_VERSION,'baseline_archive':str(ARCHIVE),'baseline_archive_sha256':ARCHIVE_SHA,
             'source':str(SOURCE),'source_sha256':SOURCE_SHA,'transform':[1/5.3,0,0,-1/5.3,-42.77/5.3,516],
             'source_diagnostic_candidates':sourcefindings,'fonts':{}}
     for (style,fmt),font in fonts.items():

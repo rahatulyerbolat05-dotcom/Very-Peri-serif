@@ -18,6 +18,7 @@ from fontTools.ttLib import TTFont
 from PIL import Image, ImageDraw, ImageFont, ImageChops
 from build_draft_font import native_kern
 from contour_contacts import Auditor
+from author_em import accepted as author_em_accepted, is_current as is_author_em_release
 
 CHARS = 'АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯӘҒҚҢӨҰҮҺІ'
 CHARS += CHARS.lower()
@@ -112,9 +113,9 @@ def check(path, exhaustive=True):
         yg=f['glyf'][ya];coords,ends,flags=yg.getCoordinates(f['glyf'])
         points=[(coords[i][0],coords[i][1],bool(flags[i]&1)) for i in range(len(coords))]
         ck(yg.numberOfContours==2, 'Ya has exactly body and counter contours')
-        if f['name'].getDebugName(5) in ('Version 1.116','Version 1.117'):
-            if f['name'].getDebugName(5)=='Version 1.117':
-                from author_em import accepted
+        if is_author_em_release(f) or f['name'].getDebugName(5)=='Version 1.116':
+            if is_author_em_release(f):
+                accepted=author_em_accepted
             else:
                 from italic_revision import accepted
             ck(accepted(f), 'Author-approved upper crowns and classical ya ear match exact masters')
@@ -249,7 +250,7 @@ def check(path, exhaustive=True):
     raster_pairs=[]
     if style=='Regular':
         manifest=Path('build/regular-release/source/build-manifest.json')
-        if f['name'].getDebugName(5)=='Version 1.117':
+        if is_author_em_release(f):
             manifest=Path('data/italic-author-em/regular-native-records.json')
         records=json.loads(manifest.read_text())['glyph_records']
         meta={r['character']:{'latin':r['native_copy']} for n,r in records.items() if 'native_copy' in r and '.' not in n}

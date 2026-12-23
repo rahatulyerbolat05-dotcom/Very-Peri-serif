@@ -1,11 +1,11 @@
 {
   "family": "Very Peri Serif",
-  "version": "1.117",
+  "version": "1.118",
   "method": "Pinned release delta from original author SVG",
-  "baseline_archive": "dist/VeryPeriSerif-1.116.zip",
-  "baseline_sha256": "ea93f22b17b3faf3e3531c3e8371d9b136144c82a4d1c77b1d519514ea3e8ef4",
-  "source": "data/italic-author-em/Vector.svg",
-  "source_sha256": "14bcccb7ea410050586e6ddc39e57e085717d28c162fa8a8a639d4a91f48c6c8",
+  "baseline_archive": "dist/VeryPeriSerif-1.117.zip",
+  "baseline_sha256": "6486ac84b1e63e8a90ed336cd95eceeb1d10c7a6ea652e4a4be1430421c38db3",
+  "source": "data/italic-author-em/Vector-1.118.svg",
+  "source_sha256": "b4e12a8bb9ec5c1a50c7c6f26a9a07668bd729492022d2a584bd05ce8d030a88",
   "mapping": {
     "x": "(svg_x - 42.77) / 5.3",
     "y": "516 - svg_y / 5.3"
@@ -18,11 +18,11 @@
   },
   "advance": 523,
   "fonts": {
-    "VeryPeriSerif-Italic.ttf": "6a6bdcf3367443c55df3ddd983e3d0f24a9aa6a10c855d48b387f761c380dfc4",
-    "VeryPeriSerif-Italic.otf": "780124895abb9f5b1600b315d3fd4f9aaa222aafaa35d2f7dc07d2ae3944546c",
-    "VeryPeriSerif-Regular.ttf": "72d27547f3fbc6ef8680ac21cf07552768d6a37d9ef7477f8d515223c7222b7f",
-    "VeryPeriSerif-Regular.woff2": "6f84c3412ae1a51c76bb4cff3d702ade709bff2f7c9eb132c6029f334e5ef9b9",
-    "VeryPeriSerif-Regular.otf": "96d98571fd07fddce4e4992810c87ca5eaf775e1ca0f13d1054e9f06ac25164b",
-    "VeryPeriSerif-Italic.woff2": "7fa2bfe00e633b50a21b69e24fe41891a840a8fe004eb46d62bcd6ad535a0803"
+    "VeryPeriSerif-Italic.ttf": "9f32d68ba6aa619858fdd5743c4a8296dd5f20602b6fb2a190fe9f8c88528d30",
+    "VeryPeriSerif-Regular.ttf": "b9ccbbff9df655f7e029fba69de689de283e8c78010b4a2cc2d0b7ddfefa8687",
+    "VeryPeriSerif-Regular.woff2": "e49fc9c87482b61d5458f3cfbefc1055f9138fbeeca64f87f5efc93b42423b53",
+    "VeryPeriSerif-Italic.otf": "d1aa8debf39c7b0b041db4f8c878a1032e9435ea7b64ab569e6b81b1b21d88e3",
+    "VeryPeriSerif-Italic.woff2": "b474da2df7b1b365fc0ca32f4540f9b7a9626644763d73946927658ab2bdf206",
+    "VeryPeriSerif-Regular.otf": "8688d58851c6993ef86c5b4799ccd2df5f975382a9da3e4386705d85382c0af7"
   }
 }

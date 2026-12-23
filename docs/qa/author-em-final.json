@@ -1,10 +1,10 @@
 {
-  "version": "1.117",
-  "baseline_version": "1.116",
-  "baseline_archive": "dist/VeryPeriSerif-1.116.zip",
-  "baseline_archive_sha256": "ea93f22b17b3faf3e3531c3e8371d9b136144c82a4d1c77b1d519514ea3e8ef4",
-  "source": "data/italic-author-em/Vector.svg",
-  "source_sha256": "14bcccb7ea410050586e6ddc39e57e085717d28c162fa8a8a639d4a91f48c6c8",
+  "version": "1.118",
+  "baseline_version": "1.117",
+  "baseline_archive": "dist/VeryPeriSerif-1.117.zip",
+  "baseline_archive_sha256": "6486ac84b1e63e8a90ed336cd95eceeb1d10c7a6ea652e4a4be1430421c38db3",
+  "source": "data/italic-author-em/Vector-1.118.svg",
+  "source_sha256": "b4e12a8bb9ec5c1a50c7c6f26a9a07668bd729492022d2a584bd05ce8d030a88",
   "transform": [
     0.18867924528301888,
     0,
@@ -293,7 +293,7 @@
       "metrics": {
         "length": 0.41698,
         "before_degrees": -76.83181,
-        "after_degrees": 76.99996
+        "after_degrees": 77.07331
       },
       "contour": 0
     },
@@ -306,120 +306,75 @@
         100.0
       ],
       "metrics": {
-        "degrees": 76.99996,
+        "degrees": 77.07331,
         "incoming": [
           1.0,
           0.0
         ],
         "outgoing": [
-          0.2249517263577689,
-          0.9743699096383567
+          0.22370414279918502,
+          0.9746570968779132
         ]
       },
       "contour": 0
     },
     {
-      "kind": "curvature_jump",
+      "kind": "tangent_break",
       "segment": 24,
-      "s": 2922.1191,
+      "s": 2908.30261,
       "xy": [
-        471.31698,
-        480.0
+        467.73962,
+        466.64566
       ],
       "metrics": {
-        "incoming": 0.0,
-        "outgoing": 0.03968,
-        "absolute": 0.03968,
-        "relative": 0.95202
+        "degrees": 2.07383,
+        "incoming": [
+          0.22370414279918502,
+          0.9746570968779132
+        ],
+        "outgoing": [
+          0.258827805421992,
+          0.9659234789259631
+        ]
       },
       "contour": 0
     },
     {
       "kind": "curvature_jump",
       "segment": 25,
-      "s": 2966.04054,
+      "s": 2968.04197,
       "xy": [
-        447.72075,
+        442.07925,
         510.0
       ],
       "metrics": {
-        "incoming": 0.0396831,
-        "outgoing": -0.0,
-        "absolute": 0.0396831,
-        "relative": 0.95202
+        "incoming": 0.0286307,
+        "outgoing": 0.0070157,
+        "absolute": 0.021615,
+        "relative": 0.70567
       },
       "contour": 0
     },
     {
       "kind": "curvature_jump",
       "segment": 26,
-      "s": 2988.7613,
+      "s": 3007.32073,
       "xy": [
-        425.0,
-        510.0
+        404.43774,
+        500.70666
       ],
       "metrics": {
-        "incoming": -0.0,
-        "outgoing": 0.0882759,
-        "absolute": 0.0882759,
-        "relative": 0.97785
-      },
-      "contour": 0
-    },
-    {
-      "kind": "short_segment",
-      "segment": 27,
-      "s": 2999.30692,
-      "xy": [
-        415.19528,
-        506.51887
-      ],
-      "metrics": {
-        "length": 0.29045
+        "incoming": 0.0121084,
+        "outgoing": 0.0212317,
+        "absolute": 0.0091233,
+        "relative": 0.39271
       },
       "contour": 0
     },
     {
       "kind": "curvature_jump",
-      "segment": 27,
-      "s": 2999.16169,
-      "xy": [
-        415.31698,
-        506.59811
-      ],
-      "metrics": {
-        "incoming": 0.0306595,
-        "outgoing": 0.0,
-        "absolute": 0.0306595,
-        "relative": 0.93876
-      },
-      "contour": 0
-    },
-    {
-      "kind": "tangent_break",
       "segment": 28,
-      "s": 2999.45214,
-      "xy": [
-        415.07358,
-        506.43962
-      ],
-      "metrics": {
-        "degrees": 3.06994,
-        "incoming": [
-          -0.8379980847077728,
-          -0.5456731714369915
-        ],
-        "outgoing": [
-          -0.8660189825829995,
-          -0.5000111216822147
-        ]
-      },
-      "contour": 0
-    },
-    {
-      "kind": "curvature_jump",
-      "segment": 30,
-      "s": 3490.16226,
+      "s": 3487.74706,
       "xy": [
         237.44717,
         53.36981
@@ -434,8 +389,8 @@
     },
     {
       "kind": "curvature_jump",
-      "segment": 31,
-      "s": 3504.0553,
+      "segment": 29,
+      "s": 3501.6401,
       "xy": [
         227.71887,
         54.76415
@@ -450,8 +405,8 @@
     },
     {
       "kind": "curvature_jump",
-      "segment": 32,
-      "s": 3889.65214,
+      "segment": 30,
+      "s": 3887.23694,
       "xy": [
         211.03774,
         440.0
@@ -466,8 +421,8 @@
     },
     {
       "kind": "curvature_jump",
-      "segment": 33,
-      "s": 3980.26157,
+      "segment": 31,
+      "s": 3977.84636,
       "xy": [
         174.60075,
         516.0
@@ -482,8 +437,8 @@
     },
     {
       "kind": "curvature_jump",
-      "segment": 34,
-      "s": 4077.71679,
+      "segment": 32,
+      "s": 4075.30159,
       "xy": [
         109.74226,
         452.0
@@ -498,8 +453,8 @@
     },
     {
       "kind": "curvature_jump",
-      "segment": 35,
-      "s": 4533.017,
+      "segment": 33,
+      "s": 4530.6018,
       "xy": [
         -7.29736,
         12.0
@@ -528,14 +483,14 @@
     },
     {
       "kind": "near_straight_bend",
-      "segment": 28,
-      "s": 3090.33857,
+      "segment": 30,
+      "s": 3889.22835,
       "xy": [
-        366.47003,
-        431.81933
+        210.9417,
+        441.99773
       ],
       "metrics": {
-        "deviation": 0.83877,
+        "deviation": 0.51142,
         "window": 80
       },
       "contour": 0
@@ -544,7 +499,7 @@
   "fonts": {
     "Regular ttf": {
       "path": "fonts/ttf/VeryPeriSerif-Regular.ttf",
-      "sha256": "72d27547f3fbc6ef8680ac21cf07552768d6a37d9ef7477f8d515223c7222b7f",
+      "sha256": "b9ccbbff9df655f7e029fba69de689de283e8c78010b4a2cc2d0b7ddfefa8687",
       "changed_glyphs": [],
       "ots_returncode": 0,
       "shaping_cases": 609,
@@ -552,7 +507,7 @@
     },
     "Regular otf": {
       "path": "fonts/otf/VeryPeriSerif-Regular.otf",
-      "sha256": "96d98571fd07fddce4e4992810c87ca5eaf775e1ca0f13d1054e9f06ac25164b",
+      "sha256": "8688d58851c6993ef86c5b4799ccd2df5f975382a9da3e4386705d85382c0af7",
       "changed_charstrings": [],
       "ots_returncode": 0,
       "shaping_cases": 609,
@@ -560,7 +515,7 @@
     },
     "Regular woff2": {
       "path": "fonts/webfonts/VeryPeriSerif-Regular.woff2",
-      "sha256": "6f84c3412ae1a51c76bb4cff3d702ade709bff2f7c9eb132c6029f334e5ef9b9",
+      "sha256": "e49fc9c87482b61d5458f3cfbefc1055f9138fbeeca64f87f5efc93b42423b53",
       "changed_glyphs": [],
       "ots_returncode": 0,
       "shaping_cases": 609,
@@ -568,14 +523,14 @@
     },
     "Italic ttf": {
       "path": "fonts/ttf/VeryPeriSerif-Italic.ttf",
-      "sha256": "6a6bdcf3367443c55df3ddd983e3d0f24a9aa6a10c855d48b387f761c380dfc4",
+      "sha256": "9f32d68ba6aa619858fdd5743c4a8296dd5f20602b6fb2a190fe9f8c88528d30",
       "changed_glyphs": [
         "uni043C"
       ],
       "ots_returncode": 0,
       "shaping_cases": 609,
       "shaping_mismatches": [],
-      "source_Hausdorff_error": 0.5097484619701844,
+      "source_Hausdorff_error": 0.47453896138443574,
       "geometry": {
         "contours": 1,
         "closed": true,
@@ -779,78 +734,33 @@
           },
           {
             "kind": "curvature_jump",
-            "segment": 19,
-            "s": 1500.53892,
+            "segment": 20,
+            "s": 1507.11975,
             "xy": [
               382.0,
-              468.5
+              475.5
             ],
             "metrics": {
-              "incoming": -0.0034232,
-              "outgoing": -0.009238,
-              "absolute": 0.0058148,
-              "relative": 0.51742
+              "incoming": -0.0061819,
+              "outgoing": -0.0137208,
+              "absolute": 0.0075389,
+              "relative": 0.47955
             },
-            "contour": 0
-          },
-          {
-            "kind": "short_segment",
-            "segment": 21,
-            "s": 1551.69962,
-            "xy": [
-              415.0,
-              506.25
-            ],
-            "metrics": {
-              "length": 1.0
-            },
-            "contour": 0
-          },
-          {
-            "kind": "tangent_break",
-            "segment": 21,
-            "s": 1551.19962,
-            "xy": [
-              415.0,
-              506.0
-            ],
-            "metrics": {
-              "degrees": 59.03624,
-              "incoming": [
-                0.8574929257125441,
-                0.5144957554275265
-              ],
-              "outgoing": [
-                0.0,
-                1.0
-              ]
-            },
-            "contour": 0
-          },
-          {
-            "kind": "singular_endpoint",
-            "segment": 21,
-            "s": 1551.19962,
-            "xy": [
-              415.0,
-              506.0
-            ],
-            "metrics": {},
             "contour": 0
           },
           {
             "kind": "tangent_break",
             "segment": 22,
-            "s": 1552.19962,
+            "s": 1541.20055,
             "xy": [
-              415.0,
-              507.0
+              404.0,
+              501.0
             ],
             "metrics": {
-              "degrees": 63.43495,
+              "degrees": 8.97263,
               "incoming": [
-                0.0,
-                1.0
+                0.813733471206735,
+                0.5812381937190965
               ],
               "outgoing": [
                 0.8944271909999159,
@@ -861,69 +771,37 @@
           },
           {
             "kind": "curvature_jump",
-            "segment": 23,
-            "s": 1562.72579,
-            "xy": [
-              425.0,
-              510.0
-            ],
-            "metrics": {
-              "incoming": -0.09375,
-              "outgoing": 0.0,
-              "absolute": 0.09375,
-              "relative": 0.97911
-            },
-            "contour": 0
-          },
-          {
-            "kind": "curvature_jump",
             "segment": 24,
-            "s": 1585.72579,
+            "s": 1580.64117,
             "xy": [
-              448.0,
+              442.0,
               510.0
             ],
             "metrics": {
-              "incoming": 0.0,
-              "outgoing": -0.0347222,
-              "absolute": 0.0347222,
-              "relative": 0.94554
-            },
-            "contour": 0
-          },
-          {
-            "kind": "curvature_jump",
-            "segment": 27,
-            "s": 1618.13465,
-            "xy": [
-              471.5,
-              491.0
-            ],
-            "metrics": {
-              "incoming": -0.0377858,
-              "outgoing": -0.0667842,
-              "absolute": 0.0289984,
-              "relative": 0.42159
+              "incoming": -0.01,
+              "outgoing": -0.0306122,
+              "absolute": 0.0206122,
+              "relative": 0.63204
             },
             "contour": 0
           },
           {
             "kind": "tangent_break",
             "segment": 28,
-            "s": 1629.32205,
+            "s": 1640.144,
             "xy": [
-              471.0,
-              480.0
+              468.0,
+              467.0
             ],
             "metrics": {
-              "degrees": 5.53948,
+              "degrees": 3.80729,
               "incoming": [
-                -0.31622776601683794,
-                -0.9486832980505138
+                -0.2873478855663454,
+                -0.9578262852211513
               ],
               "outgoing": [
-                -0.22317305051716435,
-                -0.9747788413393386
+                -0.22311327542218992,
+                -0.9747925247612345
               ]
             },
             "contour": 0
@@ -931,7 +809,7 @@
           {
             "kind": "short_segment",
             "segment": 29,
-            "s": 2019.65406,
+            "s": 2017.13437,
             "xy": [
               383.5,
               100.0
@@ -944,16 +822,16 @@
           {
             "kind": "tangent_break",
             "segment": 29,
-            "s": 2019.15406,
+            "s": 2016.63437,
             "xy": [
               384.0,
               100.0
             ],
             "metrics": {
-              "degrees": 77.10453,
+              "degrees": 77.10804,
               "incoming": [
-                -0.22317305051716435,
-                -0.9747788413393386
+                -0.22311327542218992,
+                -0.9747925247612345
               ],
               "outgoing": [
                 -1.0,
@@ -965,14 +843,14 @@
           {
             "kind": "transverse_step",
             "segment": 29,
-            "s": 2019.65406,
+            "s": 2017.13437,
             "xy": [
               383.5,
               100.0
             ],
             "metrics": {
               "length": 1.0,
-              "before_degrees": -77.10453,
+              "before_degrees": -77.10804,
               "after_degrees": 78.69007
             },
             "contour": 0
@@ -980,7 +858,7 @@
           {
             "kind": "tangent_break",
             "segment": 30,
-            "s": 2020.15406,
+            "s": 2017.63437,
             "xy": [
               383.0,
               100.0
@@ -1001,7 +879,7 @@
           {
             "kind": "tangent_break",
             "segment": 31,
-            "s": 2025.25308,
+            "s": 2022.73339,
             "xy": [
               382.0,
               95.0
@@ -1022,7 +900,7 @@
           {
             "kind": "tangent_break",
             "segment": 34,
-            "s": 2245.42152,
+            "s": 2242.90182,
             "xy": [
               487.0,
               175.0
@@ -1043,7 +921,7 @@
           {
             "kind": "tangent_break",
             "segment": 36,
-            "s": 2276.8857,
+            "s": 2274.36601,
             "xy": [
               510.0,
               183.0
@@ -1064,7 +942,7 @@
           {
             "kind": "tangent_break",
             "segment": 37,
-            "s": 2290.21623,
+            "s": 2287.69654,
             "xy": [
               509.0,
               170.0
@@ -1085,7 +963,7 @@
           {
             "kind": "curvature_jump",
             "segment": 41,
-            "s": 2670.42557,
+            "s": 2667.90587,
             "xy": [
               319.0,
               96.0
@@ -1101,7 +979,7 @@
           {
             "kind": "tangent_break",
             "segment": 43,
-            "s": 3043.99216,
+            "s": 3041.47247,
             "xy": [
               403.0,
               460.0
@@ -1122,7 +1000,7 @@
           {
             "kind": "short_segment",
             "segment": 44,
-            "s": 3048.67884,
+            "s": 3046.15915,
             "xy": [
               401.875,
               463.875
@@ -1135,7 +1013,7 @@
           {
             "kind": "curvature_jump",
             "segment": 44,
-            "s": 3047.20856,
+            "s": 3044.68887,
             "xy": [
               403.0,
               463.0
@@ -1151,7 +1029,7 @@
           {
             "kind": "curvature_jump",
             "segment": 46,
-            "s": 3053.20049,
+            "s": 3050.68079,
             "xy": [
               397.5,
               464.5
@@ -1167,7 +1045,7 @@
           {
             "kind": "tangent_break",
             "segment": 47,
-            "s": 3056.34233,
+            "s": 3053.82264,
             "xy": [
               396.0,
               462.0
@@ -1188,7 +1066,7 @@
           {
             "kind": "curvature_jump",
             "segment": 48,
-            "s": 3498.12622,
+            "s": 3495.60652,
             "xy": [
               253.0,
               44.0
@@ -1204,7 +1082,7 @@
           {
             "kind": "curvature_jump",
             "segment": 52,
-            "s": 3581.52337,
+            "s": 3579.00368,
             "xy": [
               195.0,
               -9.0
@@ -1220,7 +1098,7 @@
           {
             "kind": "curvature_jump",
             "segment": 56,
-            "s": 3665.32679,
+            "s": 3662.8071,
             "xy": [
               162.0,
               62.0
@@ -1236,7 +1114,7 @@
           {
             "kind": "short_segment",
             "segment": 57,
-            "s": 4059.11027,
+            "s": 4056.59058,
             "xy": [
               144.75,
               455.625
@@ -1249,7 +1127,7 @@
           {
             "kind": "tangent_break",
             "segment": 57,
-            "s": 4057.69524,
+            "s": 4055.17555,
             "xy": [
               145.0,
               454.0
@@ -1270,7 +1148,7 @@
           {
             "kind": "short_segment",
             "segment": 58,
-            "s": 4061.56319,
+            "s": 4059.04349,
             "xy": [
               143.0,
               456.75
@@ -1283,7 +1161,7 @@
           {
             "kind": "curvature_jump",
             "segment": 58,
-            "s": 4060.52529,
+            "s": 4058.0056,
             "xy": [
               144.0,
               456.5
@@ -1299,7 +1177,7 @@
           {
             "kind": "short_segment",
             "segment": 59,
-            "s": 4063.55358,
+            "s": 4061.03388,
             "xy": [
               141.25,
               455.875
@@ -1312,7 +1190,7 @@
           {
             "kind": "tangent_break",
             "segment": 60,
-            "s": 4064.50607,
+            "s": 4061.98638,
             "xy": [
               141.0,
               455.0
@@ -1333,7 +1211,7 @@
           {
             "kind": "tangent_break",
             "segment": 61,
-            "s": 4524.17661,
+            "s": 4521.65692,
             "xy": [
               22.0,
               11.0
@@ -1354,7 +1232,7 @@
           {
             "kind": "curvature_jump",
             "segment": 62,
-            "s": 4542.16803,
+            "s": 4539.64834,
             "xy": [
               10.0,
               0.0
@@ -1383,42 +1261,42 @@
           },
           {
             "kind": "near_straight_bend",
-            "segment": 55,
-            "s": 3664.35045,
+            "segment": 40,
+            "s": 2656.94704,
             "xy": [
-              162.06759,
-              61.0204
+              316.71308,
+              85.27012
             ],
             "metrics": {
-              "deviation": 0.47307,
+              "deviation": 0.43683,
               "window": 32
             },
             "contour": 0
           },
           {
             "kind": "near_straight_bend",
-            "segment": 17,
-            "s": 1461.39727,
+            "segment": 56,
+            "s": 3662.8071,
             "xy": [
-              367.09035,
-              432.33113
+              162.0,
+              62.0
             ],
             "metrics": {
-              "deviation": 0.83731,
+              "deviation": 0.58434,
               "window": 80
             },
             "contour": 0
           },
           {
             "kind": "near_straight_bend",
-            "segment": 56,
-            "s": 3665.32679,
+            "segment": 17,
+            "s": 1439.86823,
             "xy": [
-              162.0,
-              62.0
+              360.0,
+              412.0
             ],
             "metrics": {
-              "deviation": 0.71555,
+              "deviation": 0.43027,
               "window": 80
             },
             "contour": 0
@@ -1428,15 +1306,15 @@
     },
     "Italic otf": {
       "path": "fonts/otf/VeryPeriSerif-Italic.otf",
-      "sha256": "780124895abb9f5b1600b315d3fd4f9aaa222aafaa35d2f7dc07d2ae3944546c",
+      "sha256": "d1aa8debf39c7b0b041db4f8c878a1032e9435ea7b64ab569e6b81b1b21d88e3",
       "changed_charstrings": [
         "uni043C"
       ],
       "ots_returncode": 0,
       "shaping_cases": 609,
       "shaping_mismatches": [],
-      "source_Hausdorff_error": 6.1763076938805826e-06,
-      "source_cubic_control_error": 7.554540104592888e-06,
+      "source_Hausdorff_error": 7.546757488210256e-06,
+      "source_cubic_control_error": 7.48544374573612e-06,
       "geometry": {
         "contours": 1,
         "closed": true,
@@ -1721,7 +1599,7 @@
             "metrics": {
               "length": 0.41698,
               "before_degrees": -76.83177,
-              "after_degrees": 76.99996
+              "after_degrees": 77.07331
             },
             "contour": 0
           },
@@ -1734,120 +1612,75 @@
               100.0
             ],
             "metrics": {
-              "degrees": 76.99996,
+              "degrees": 77.07331,
               "incoming": [
                 1.0,
                 0.0
               ],
               "outgoing": [
-                0.22495173953396483,
-                0.9743699065963826
+                0.22370414743883685,
+                0.9746570958130162
               ]
             },
             "contour": 0
           },
           {
-            "kind": "curvature_jump",
+            "kind": "tangent_break",
             "segment": 24,
-            "s": 2922.1191,
+            "s": 2908.3026,
             "xy": [
-              471.31699,
-              480.0
+              467.73962,
+              466.64566
             ],
             "metrics": {
-              "incoming": 0.0,
-              "outgoing": 0.0396799,
-              "absolute": 0.0396799,
-              "relative": 0.95202
+              "degrees": 2.07382,
+              "incoming": [
+                0.22370414743883685,
+                0.9746570958130162
+              ],
+              "outgoing": [
+                0.2588276031359035,
+                0.9659235331303008
+              ]
             },
             "contour": 0
           },
           {
             "kind": "curvature_jump",
             "segment": 25,
-            "s": 2966.04055,
+            "s": 2968.04197,
             "xy": [
-              447.72075,
+              442.07924,
               510.0
             ],
             "metrics": {
-              "incoming": 0.0396831,
-              "outgoing": -0.0,
-              "absolute": 0.0396831,
-              "relative": 0.95202
+              "incoming": 0.0286307,
+              "outgoing": 0.0070156,
+              "absolute": 0.021615,
+              "relative": 0.70567
             },
             "contour": 0
           },
           {
             "kind": "curvature_jump",
             "segment": 26,
-            "s": 2988.7613,
+            "s": 3007.32073,
             "xy": [
-              425.0,
-              510.0
+              404.43773,
+              500.70667
             ],
             "metrics": {
-              "incoming": -0.0,
-              "outgoing": 0.088276,
-              "absolute": 0.088276,
-              "relative": 0.97785
-            },
-            "contour": 0
-          },
-          {
-            "kind": "short_segment",
-            "segment": 27,
-            "s": 2999.30692,
-            "xy": [
-              415.19529,
-              506.51887
-            ],
-            "metrics": {
-              "length": 0.29046
+              "incoming": 0.0121084,
+              "outgoing": 0.0212317,
+              "absolute": 0.0091233,
+              "relative": 0.39271
             },
             "contour": 0
           },
           {
             "kind": "curvature_jump",
-            "segment": 27,
-            "s": 2999.16169,
-            "xy": [
-              415.31699,
-              506.59811
-            ],
-            "metrics": {
-              "incoming": 0.0306592,
-              "outgoing": 0.0009095,
-              "absolute": 0.0297497,
-              "relative": 0.91091
-            },
-            "contour": 0
-          },
-          {
-            "kind": "tangent_break",
             "segment": 28,
-            "s": 2999.45215,
-            "xy": [
-              415.07358,
-              506.43962
-            ],
-            "metrics": {
-              "degrees": 3.06327,
-              "incoming": [
-                -0.8380617612598523,
-                -0.5455753699664552
-              ],
-              "outgoing": [
-                -0.8660191012508289,
-                -0.5000109161495444
-              ]
-            },
-            "contour": 0
-          },
-          {
-            "kind": "curvature_jump",
-            "segment": 30,
-            "s": 3490.16226,
+            "s": 3487.74706,
             "xy": [
               237.44717,
               53.36981
@@ -1862,8 +1695,8 @@
           },
           {
             "kind": "curvature_jump",
-            "segment": 31,
-            "s": 3504.0553,
+            "segment": 29,
+            "s": 3501.6401,
             "xy": [
               227.71887,
               54.76414
@@ -1878,8 +1711,8 @@
           },
           {
             "kind": "curvature_jump",
-            "segment": 32,
-            "s": 3889.65214,
+            "segment": 30,
+            "s": 3887.23694,
             "xy": [
               211.03773,
               440.0
@@ -1894,8 +1727,8 @@
           },
           {
             "kind": "curvature_jump",
-            "segment": 33,
-            "s": 3980.26157,
+            "segment": 31,
+            "s": 3977.84636,
             "xy": [
               174.60075,
               516.0
@@ -1910,8 +1743,8 @@
           },
           {
             "kind": "curvature_jump",
-            "segment": 34,
-            "s": 4077.7168,
+            "segment": 32,
+            "s": 4075.30159,
             "xy": [
               109.74226,
               452.0
@@ -1926,8 +1759,8 @@
           },
           {
             "kind": "curvature_jump",
-            "segment": 35,
-            "s": 4533.017,
+            "segment": 33,
+            "s": 4530.6018,
             "xy": [
               -7.29736,
               12.0
@@ -1956,28 +1789,14 @@
           },
           {
             "kind": "near_straight_bend",
-            "segment": 28,
-            "s": 3091.33732,
+            "segment": 30,
+            "s": 3889.22835,
             "xy": [
-              366.13123,
-              430.88072
+              210.9417,
+              441.99773
             ],
             "metrics": {
-              "deviation": 0.79753,
-              "window": 80
-            },
-            "contour": 0
-          },
-          {
-            "kind": "near_straight_bend",
-            "segment": 32,
-            "s": 3890.64785,
-            "xy": [
-              210.99202,
-              441.00099
-            ],
-            "metrics": {
-              "deviation": 0.4005,
+              "deviation": 0.57192,
               "window": 80
             },
             "contour": 0
@@ -1987,14 +1806,14 @@
     },
     "Italic woff2": {
       "path": "fonts/webfonts/VeryPeriSerif-Italic.woff2",
-      "sha256": "7fa2bfe00e633b50a21b69e24fe41891a840a8fe004eb46d62bcd6ad535a0803",
+      "sha256": "b474da2df7b1b365fc0ca32f4540f9b7a9626644763d73946927658ab2bdf206",
       "changed_glyphs": [
         "uni043C"
       ],
       "ots_returncode": 0,
       "shaping_cases": 609,
       "shaping_mismatches": [],
-      "source_Hausdorff_error": 0.5097484619701844,
+      "source_Hausdorff_error": 0.47453896138443574,
       "geometry": {
         "contours": 1,
         "closed": true,
@@ -2198,78 +2017,33 @@
           },
           {
             "kind": "curvature_jump",
-            "segment": 19,
-            "s": 1500.53892,
+            "segment": 20,
+            "s": 1507.11975,
             "xy": [
               382.0,
-              468.5
+              475.5
             ],
             "metrics": {
-              "incoming": -0.0034232,
-              "outgoing": -0.009238,
-              "absolute": 0.0058148,
-              "relative": 0.51742
+              "incoming": -0.0061819,
+              "outgoing": -0.0137208,
+              "absolute": 0.0075389,
+              "relative": 0.47955
             },
-            "contour": 0
-          },
-          {
-            "kind": "short_segment",
-            "segment": 21,
-            "s": 1551.69962,
-            "xy": [
-              415.0,
-              506.25
-            ],
-            "metrics": {
-              "length": 1.0
-            },
-            "contour": 0
-          },
-          {
-            "kind": "tangent_break",
-            "segment": 21,
-            "s": 1551.19962,
-            "xy": [
-              415.0,
-              506.0
-            ],
-            "metrics": {
-              "degrees": 59.03624,
-              "incoming": [
-                0.8574929257125441,
-                0.5144957554275265
-              ],
-              "outgoing": [
-                0.0,
-                1.0
-              ]
-            },
-            "contour": 0
-          },
-          {
-            "kind": "singular_endpoint",
-            "segment": 21,
-            "s": 1551.19962,
-            "xy": [
-              415.0,
-              506.0
-            ],
-            "metrics": {},
             "contour": 0
           },
           {
             "kind": "tangent_break",
             "segment": 22,
-            "s": 1552.19962,
+            "s": 1541.20055,
             "xy": [
-              415.0,
-              507.0
+              404.0,
+              501.0
             ],
             "metrics": {
-              "degrees": 63.43495,
+              "degrees": 8.97263,
               "incoming": [
-                0.0,
-                1.0
+                0.813733471206735,
+                0.5812381937190965
               ],
               "outgoing": [
                 0.8944271909999159,
@@ -2280,69 +2054,37 @@
           },
           {
             "kind": "curvature_jump",
-            "segment": 23,
-            "s": 1562.72579,
-            "xy": [
-              425.0,
-              510.0
-            ],
-            "metrics": {
-              "incoming": -0.09375,
-              "outgoing": 0.0,
-              "absolute": 0.09375,
-              "relative": 0.97911
-            },
-            "contour": 0
-          },
-          {
-            "kind": "curvature_jump",
             "segment": 24,
-            "s": 1585.72579,
+            "s": 1580.64117,
             "xy": [
-              448.0,
+              442.0,
               510.0
             ],
             "metrics": {
-              "incoming": 0.0,
-              "outgoing": -0.0347222,
-              "absolute": 0.0347222,
-              "relative": 0.94554
-            },
-            "contour": 0
-          },
-          {
-            "kind": "curvature_jump",
-            "segment": 27,
-            "s": 1618.13465,
-            "xy": [
-              471.5,
-              491.0
-            ],
-            "metrics": {
-              "incoming": -0.0377858,
-              "outgoing": -0.0667842,
-              "absolute": 0.0289984,
-              "relative": 0.42159
+              "incoming": -0.01,
+              "outgoing": -0.0306122,
+              "absolute": 0.0206122,
+              "relative": 0.63204
             },
             "contour": 0
           },
           {
             "kind": "tangent_break",
             "segment": 28,
-            "s": 1629.32205,
+            "s": 1640.144,
             "xy": [
-              471.0,
-              480.0
+              468.0,
+              467.0
             ],
             "metrics": {
-              "degrees": 5.53948,
+              "degrees": 3.80729,
               "incoming": [
-                -0.31622776601683794,
-                -0.9486832980505138
+                -0.2873478855663454,
+                -0.9578262852211513
               ],
               "outgoing": [
-                -0.22317305051716435,
-                -0.9747788413393386
+                -0.22311327542218992,
+                -0.9747925247612345
               ]
             },
             "contour": 0
@@ -2350,7 +2092,7 @@
           {
             "kind": "short_segment",
             "segment": 29,
-            "s": 2019.65406,
+            "s": 2017.13437,
             "xy": [
               383.5,
               100.0
@@ -2363,16 +2105,16 @@
           {
             "kind": "tangent_break",
             "segment": 29,
-            "s": 2019.15406,
+            "s": 2016.63437,
             "xy": [
               384.0,
               100.0
             ],
             "metrics": {
-              "degrees": 77.10453,
+              "degrees": 77.10804,
               "incoming": [
-                -0.22317305051716435,
-                -0.9747788413393386
+                -0.22311327542218992,
+                -0.9747925247612345
               ],
               "outgoing": [
                 -1.0,
@@ -2384,14 +2126,14 @@
           {
             "kind": "transverse_step",
             "segment": 29,
-            "s": 2019.65406,
+            "s": 2017.13437,
             "xy": [
               383.5,
               100.0
             ],
             "metrics": {
               "length": 1.0,
-              "before_degrees": -77.10453,
+              "before_degrees": -77.10804,
               "after_degrees": 78.69007
             },
             "contour": 0
@@ -2399,7 +2141,7 @@
           {
             "kind": "tangent_break",
             "segment": 30,
-            "s": 2020.15406,
+            "s": 2017.63437,
             "xy": [
               383.0,
               100.0
@@ -2420,7 +2162,7 @@
           {
             "kind": "tangent_break",
             "segment": 31,
-            "s": 2025.25308,
+            "s": 2022.73339,
             "xy": [
               382.0,
               95.0
@@ -2441,7 +2183,7 @@
           {
             "kind": "tangent_break",
             "segment": 34,
-            "s": 2245.42152,
+            "s": 2242.90182,
             "xy": [
               487.0,
               175.0
@@ -2462,7 +2204,7 @@
           {
             "kind": "tangent_break",
             "segment": 36,
-            "s": 2276.8857,
+            "s": 2274.36601,
             "xy": [
               510.0,
               183.0
@@ -2483,7 +2225,7 @@
           {
             "kind": "tangent_break",
             "segment": 37,
-            "s": 2290.21623,
+            "s": 2287.69654,
             "xy": [
               509.0,
               170.0
@@ -2504,7 +2246,7 @@
           {
             "kind": "curvature_jump",
             "segment": 41,
-            "s": 2670.42557,
+            "s": 2667.90587,
             "xy": [
               319.0,
               96.0
@@ -2520,7 +2262,7 @@
           {
             "kind": "tangent_break",
             "segment": 43,
-            "s": 3043.99216,
+            "s": 3041.47247,
             "xy": [
               403.0,
               460.0
@@ -2541,7 +2283,7 @@
           {
             "kind": "short_segment",
             "segment": 44,
-            "s": 3048.67884,
+            "s": 3046.15915,
             "xy": [
               401.875,
               463.875
@@ -2554,7 +2296,7 @@
           {
             "kind": "curvature_jump",
             "segment": 44,
-            "s": 3047.20856,
+            "s": 3044.68887,
             "xy": [
               403.0,
               463.0
@@ -2570,7 +2312,7 @@
           {
             "kind": "curvature_jump",
             "segment": 46,
-            "s": 3053.20049,
+            "s": 3050.68079,
             "xy": [
               397.5,
               464.5
@@ -2586,7 +2328,7 @@
           {
             "kind": "tangent_break",
             "segment": 47,
-            "s": 3056.34233,
+            "s": 3053.82264,
             "xy": [
               396.0,
               462.0
@@ -2607,7 +2349,7 @@
           {
             "kind": "curvature_jump",
             "segment": 48,
-            "s": 3498.12622,
+            "s": 3495.60652,
             "xy": [
               253.0,
               44.0
@@ -2623,7 +2365,7 @@
           {
             "kind": "curvature_jump",
             "segment": 52,
-            "s": 3581.52337,
+            "s": 3579.00368,
             "xy": [
               195.0,
               -9.0
@@ -2639,7 +2381,7 @@
           {
             "kind": "curvature_jump",
             "segment": 56,
-            "s": 3665.32679,
+            "s": 3662.8071,
             "xy": [
               162.0,
               62.0
@@ -2655,7 +2397,7 @@
           {
             "kind": "short_segment",
             "segment": 57,
-            "s": 4059.11027,
+            "s": 4056.59058,
             "xy": [
               144.75,
               455.625
@@ -2668,7 +2410,7 @@
           {
             "kind": "tangent_break",
             "segment": 57,
-            "s": 4057.69524,
+            "s": 4055.17555,
             "xy": [
               145.0,
               454.0
@@ -2689,7 +2431,7 @@
           {
             "kind": "short_segment",
             "segment": 58,
-            "s": 4061.56319,
+            "s": 4059.04349,
             "xy": [
               143.0,
               456.75
@@ -2702,7 +2444,7 @@
           {
             "kind": "curvature_jump",
             "segment": 58,
-            "s": 4060.52529,
+            "s": 4058.0056,
             "xy": [
               144.0,
               456.5
@@ -2718,7 +2460,7 @@
           {
             "kind": "short_segment",
             "segment": 59,
-            "s": 4063.55358,
+            "s": 4061.03388,
             "xy": [
               141.25,
               455.875
@@ -2731,7 +2473,7 @@
           {
             "kind": "tangent_break",
             "segment": 60,
-            "s": 4064.50607,
+            "s": 4061.98638,
             "xy": [
               141.0,
               455.0
@@ -2752,7 +2494,7 @@
           {
             "kind": "tangent_break",
             "segment": 61,
-            "s": 4524.17661,
+            "s": 4521.65692,
             "xy": [
               22.0,
               11.0
@@ -2773,7 +2515,7 @@
           {
             "kind": "curvature_jump",
             "segment": 62,
-            "s": 4542.16803,
+            "s": 4539.64834,
             "xy": [
               10.0,
               0.0
@@ -2802,42 +2544,42 @@
           },
           {
             "kind": "near_straight_bend",
-            "segment": 55,
-            "s": 3664.35045,
+            "segment": 40,
+            "s": 2656.94704,
             "xy": [
-              162.06759,
-              61.0204
+              316.71308,
+              85.27012
             ],
             "metrics": {
-              "deviation": 0.47307,
+              "deviation": 0.43683,
               "window": 32
             },
             "contour": 0
           },
           {
             "kind": "near_straight_bend",
-            "segment": 17,
-            "s": 1461.39727,
+            "segment": 56,
+            "s": 3662.8071,
             "xy": [
-              367.09035,
-              432.33113
+              162.0,
+              62.0
             ],
             "metrics": {
-              "deviation": 0.83731,
+              "deviation": 0.58434,
               "window": 80
             },
             "contour": 0
           },
           {
             "kind": "near_straight_bend",
-            "segment": 56,
-            "s": 3665.32679,
+            "segment": 17,
+            "s": 1439.86823,
             "xy": [
-              162.0,
-              62.0
+              360.0,
+              412.0
             ],
             "metrics": {
-              "deviation": 0.71555,
+              "deviation": 0.43027,
               "window": 80
             },
             "contour": 0
@@ -2860,17 +2602,17 @@
   "warnings": [
     {
       "font": "Italic ttf",
-      "contour_diagnostic_count": 49,
+      "contour_diagnostic_count": 44,
       "interpretation": "Author source contains intentional corners and sub-unit shoulder/foot segments; no generic smoothing gate."
     },
     {
       "font": "Italic otf",
-      "contour_diagnostic_count": 33,
+      "contour_diagnostic_count": 29,
       "interpretation": "Author source contains intentional corners and sub-unit shoulder/foot segments; no generic smoothing gate."
     },
     {
       "font": "Italic woff2",
-      "contour_diagnostic_count": 49,
+      "contour_diagnostic_count": 44,
       "interpretation": "Author source contains intentional corners and sub-unit shoulder/foot segments; no generic smoothing gate."
     }
   ],

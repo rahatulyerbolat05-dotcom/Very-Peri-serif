@@ -1,6 +1,6 @@
 {
   "platform": "Linux",
-  "engine": "Chromium 156.0.8078.79",
+  "engine": "Chromium 159.0.8154.112",
   "checks": [
     "All six formats loaded",
     "CSS Regular/Italic loaded",
@@ -10,12 +10,12 @@
     "Russian/Kazakh PDF text roundtrip"
   ],
   "fonts": {
-    "fonts/ttf/VeryPeriSerif-Regular.ttf": "72d27547f3fbc6ef8680ac21cf07552768d6a37d9ef7477f8d515223c7222b7f",
-    "fonts/ttf/VeryPeriSerif-Italic.ttf": "6a6bdcf3367443c55df3ddd983e3d0f24a9aa6a10c855d48b387f761c380dfc4",
-    "fonts/otf/VeryPeriSerif-Regular.otf": "96d98571fd07fddce4e4992810c87ca5eaf775e1ca0f13d1054e9f06ac25164b",
-    "fonts/otf/VeryPeriSerif-Italic.otf": "780124895abb9f5b1600b315d3fd4f9aaa222aafaa35d2f7dc07d2ae3944546c",
-    "fonts/webfonts/VeryPeriSerif-Regular.woff2": "6f84c3412ae1a51c76bb4cff3d702ade709bff2f7c9eb132c6029f334e5ef9b9",
-    "fonts/webfonts/VeryPeriSerif-Italic.woff2": "7fa2bfe00e633b50a21b69e24fe41891a840a8fe004eb46d62bcd6ad535a0803"
+    "fonts/ttf/VeryPeriSerif-Regular.ttf": "b9ccbbff9df655f7e029fba69de689de283e8c78010b4a2cc2d0b7ddfefa8687",
+    "fonts/ttf/VeryPeriSerif-Italic.ttf": "9f32d68ba6aa619858fdd5743c4a8296dd5f20602b6fb2a190fe9f8c88528d30",
+    "fonts/otf/VeryPeriSerif-Regular.otf": "8688d58851c6993ef86c5b4799ccd2df5f975382a9da3e4386705d85382c0af7",
+    "fonts/otf/VeryPeriSerif-Italic.otf": "d1aa8debf39c7b0b041db4f8c878a1032e9435ea7b64ab569e6b81b1b21d88e3",
+    "fonts/webfonts/VeryPeriSerif-Regular.woff2": "e49fc9c87482b61d5458f3cfbefc1055f9138fbeeca64f87f5efc93b42423b53",
+    "fonts/webfonts/VeryPeriSerif-Italic.woff2": "b474da2df7b1b365fc0ca32f4540f9b7a9626644763d73946927658ab2bdf206"
   },
   "results": {
     "results": [
@@ -142,7 +142,7 @@
       "моя · яркая · земля": 2
     },
     "pdf_text_roundtrip": true,
-    "pdf_font_table": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nAAAAAA+NotoSans-Bold                 CID TrueType      Identity-H       yes yes yes      4  0\nBAAAAA+VeryPeriSerif-Regular         CID TrueType      Identity-H       yes yes yes      5  0\nCAAAAA+VeryPeriSerif-Italic          CID TrueType      Identity-H       yes yes yes      8  0\n"
+    "pdf_font_table": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nAAAAAA+Inter-Bold                    Type 3            Custom           yes yes yes      4  0\nAAAAAA+Inter-Bold                    Type 3            Custom           yes yes yes      5  0\nAAAAAA+Inter-Bold                    Type 3            Custom           yes yes yes      6  0\nAAAAAA+Inter-Bold                    Type 3            Custom           yes yes yes      7  0\nAAAAAA+Inter-Bold                    Type 3            Custom           yes yes yes      8  0\nBAAAAA+VeryPeriSerif-Regular         CID TrueType      Identity-H       yes yes yes      9  0\nAAAAAA+Inter-Bold                    Type 3            Custom           yes yes yes     10  0\nCAAAAA+VeryPeriSerif-Italic          CID TrueType      Identity-H       yes yes yes     13  0\nAAAAAA+Inter-Bold                    Type 3            Custom           yes yes yes     14  0\n"
   },
   "failed": 0,
   "not_tested": [

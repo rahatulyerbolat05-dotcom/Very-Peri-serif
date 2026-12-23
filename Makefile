@@ -30,8 +30,8 @@ italic: regular
 family: $(REF)
 	$(PY) tools/author_em.py
 
-# 1.117 is a reproducible delta from the SHA-pinned immutable 1.116 archive.
-# Only the author SVG for italic em and its derived LSB change.
+# The release is a reproducible delta from the previous archive; version, baseline and
+# SHA256 are in data/italic-author-em/manifest.json. Only italic em and its derived LSB change.
 release: family
 	$(PY) tools/check_author_em.py
 	$(PY) tools/check_family.py

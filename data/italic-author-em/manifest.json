@@ -1,11 +1,14 @@
 {
-  "version": "1.117",
-  "date": "2026-11-11",
-  "baseline_archive": "dist/VeryPeriSerif-1.116.zip",
-  "baseline_sha256": "ea93f22b17b3faf3e3531c3e8371d9b136144c82a4d1c77b1d519514ea3e8ef4",
-  "baseline_commit": "c28303b00d188f8913fa1aec4e030447d9e64d2a",
-  "svg": "data/italic-author-em/Vector.svg",
-  "svg_sha256": "14bcccb7ea410050586e6ddc39e57e085717d28c162fa8a8a639d4a91f48c6c8",
+  "version": "1.118",
+  "date": "2026-12-23",
+  "baseline_version": "1.117",
+  "baseline_archive": "dist/VeryPeriSerif-1.117.zip",
+  "baseline_sha256": "6486ac84b1e63e8a90ed336cd95eceeb1d10c7a6ea652e4a4be1430421c38db3",
+  "baseline_commit": "857df0e3c6ae30f6cebc03f4b03e1e490e999d35",
+  "svg": "data/italic-author-em/Vector-1.118.svg",
+  "svg_sha256": "b4e12a8bb9ec5c1a50c7c6f26a9a07668bd729492022d2a584bd05ce8d030a88",
+  "cubic_glif": "data/italic-author-em/uni043C-1.118.cubic.glif",
+  "quadratic_glif": "data/italic-author-em/uni043C-1.118.glif",
   "glyph": "uni043C",
   "advance": 523,
   "mapping": {
@@ -18,8 +21,20 @@
     "rounding": "fontTools TTGlyphPen integer grid"
   },
   "otf": "Original transformed cubic controls at 16.16 precision",
-  "spacing": "Unchanged 1.116 GPOS and advance; LSB follows TTF control bbox",
-  "provenance": "Author uploaded corrected Vector.svg after withdrawing м.svg. No artistic edits.",
+  "spacing": "Unchanged 1.117 GPOS and advance; LSB follows TTF control bbox",
+  "provenance": "Author's final em, author-em-final.svg from branch claude/blissful-mayer-rp8s4x (data/author-em-italic-2026-10), byte-identical. No artistic edits.",
+  "previous_releases": [
+    {
+      "version": "1.117",
+      "date": "2026-11-11",
+      "baseline_archive": "dist/VeryPeriSerif-1.116.zip",
+      "baseline_sha256": "ea93f22b17b3faf3e3531c3e8371d9b136144c82a4d1c77b1d519514ea3e8ef4",
+      "baseline_commit": "c28303b00d188f8913fa1aec4e030447d9e64d2a",
+      "svg": "data/italic-author-em/Vector.svg",
+      "svg_sha256": "14bcccb7ea410050586e6ddc39e57e085717d28c162fa8a8a639d4a91f48c6c8",
+      "provenance": "Author uploaded corrected Vector.svg after withdrawing м.svg. No artistic edits."
+    }
+  ],
   "native_cyrillic_clones": {
     "uni0412": "B",
     "uni041C": "M",

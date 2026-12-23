@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""Outline proof of the author's Vector.svg in serialized release 1.117.
+"""Outline proof of the author's italic em in the serialized current release.
 
 Both columns are drawn and shaped from actual font bytes, including kerning.
-The immutable 1.116 archive is the reference; no intermediate study is used.
+The previous release archive pinned in the manifest is the reference; no intermediate study is used.
 """
 import argparse
 import datetime
 import hashlib
 import io
+import json
 from pathlib import Path
 import sys
 import zipfile
@@ -23,13 +24,15 @@ from fontTools.ttLib import TTFont
 import uharfbuzz as hb
 from family_proof import Proof,page
 from alphabet_sheet import MplPen
-matplotlib.rcParams['svg.hashsalt']='VeryPeriSerifAuthorEm1117'
+CFG=json.loads(Path('data/italic-author-em/manifest.json').read_text())
+VERSION,BASE=CFG['version'],CFG['baseline_version']
+matplotlib.rcParams['svg.hashsalt']='VeryPeriSerifAuthorEm'+VERSION.replace('.','')
 
 BG,INK,OLD='#f5f2ec','#8c3949','#a6a09a'
 MUTED,RULE='#77716d','#ddd6cd'
-DATE=datetime.datetime(2026,11,11,tzinfo=datetime.timezone.utc)
-ARCHIVE=Path('dist/VeryPeriSerif-1.116.zip')
-ARCHIVE_SHA='ea93f22b17b3faf3e3531c3e8371d9b136144c82a4d1c77b1d519514ea3e8ef4'
+DATE=datetime.datetime.fromisoformat(CFG['date']).replace(tzinfo=datetime.timezone.utc)
+ARCHIVE=Path(CFG['baseline_archive'])
+ARCHIVE_SHA=CFG['baseline_sha256']
 
 class MemoryProof(Proof):
     def __init__(self,raw):
@@ -53,8 +56,8 @@ def crop(ax,proof,box,title,color):
     ax.set_title(title,fontsize=13,color=MUTED,pad=14)
 
 def hero(old,new):
-    fig,ax=page('Very Peri Serif · авторская курсивная м · 1.117',1560,1130)
-    for i,(proof,title,color) in enumerate(((old,'До · 1.116',OLD),(new,'Авторский Vector.svg · 1.117',INK))):
+    fig,ax=page('Very Peri Serif · авторская курсивная м · '+VERSION,1560,1130)
+    for i,(proof,title,color) in enumerate(((old,'До · '+BASE,OLD),(new,'Авторский SVG · '+VERSION,INK))):
         x=65+i*770
         label(ax,x,125,title,18)
         ax.plot([x,x+650],[630,630],color=RULE,lw=.7)
@@ -64,22 +67,22 @@ def hero(old,new):
         line(proof,ax,'мимо · мир',x+45,960,135,x+680,color)
     ax.plot([45,1515],[1010,1010],color=RULE,lw=.8)
     label(ax,65,1060,'Форма из авторского SVG. Сохранены пропорции и ширина набора.',14,'#575150')
-    label(ax,65,1100,'Предыдущие доработки окончаний и я сохранены. Сравнение построено из файлов TTF.',12)
+    label(ax,65,1100,'Остальные буквы и кернинг не менялись. Сравнение построено из файлов TTF.',12)
     return fig
 
 def details(old,new):
-    fig,ax=page('м · верхние переходы и нижний поворот · 1.116 / 1.117',1560,1320)
+    fig,ax=page('м · верхние переходы и нижний поворот · '+BASE+' / '+VERSION,1560,1320)
     rows=[((90,395,245,535),'Левое плечо',.66),
           ((345,410,485,530),'Правое плечо',.365),
           ((140,-30,285,130),'Средний нижний поворот',.07)]
     for box,title,y in rows:
         for i,(proof,color) in enumerate(((old,OLD),(new,INK))):
             axis=fig.add_axes([.06+i*.5,y,.38,.235])
-            crop(axis,proof,box,title+' · '+('1.116' if i==0 else '1.117'),color)
+            crop(axis,proof,box,title+' · '+(BASE if i==0 else VERSION),color)
     return fig
 
 def context(new):
-    fig,ax=page('1.117 · авторская м в словах и рядом с другими буквами',1560,1380)
+    fig,ax=page(VERSION+' · авторская м в словах и рядом с другими буквами',1560,1380)
     label(ax,60,120,'Различие м / н / и / т',14)
     line(new,ax,'м н и т · тм мт · ми им',60,260,145)
     label(ax,60,350,'Русский набор',14)
@@ -94,7 +97,7 @@ def context(new):
     return fig
 
 def sizes(new,dark=False):
-    fig,ax=page('1.117 · размеры и ритм'+(' · тёмный фон' if dark else ''),1560,1260,dark=dark)
+    fig,ax=page(VERSION+' · размеры и ритм'+(' · тёмный фон' if dark else ''),1560,1260,dark=dark)
     color=BG if dark else INK;muted='#c5becb' if dark else MUTED
     y=125
     for size,value in [(24,'Мама помнит музыку. Мягкий дым и мимолётная мысль.'),
@@ -116,28 +119,28 @@ def main():
     args=parser.parse_args()
     raw=ARCHIVE.read_bytes();assert hashlib.sha256(raw).hexdigest()==ARCHIVE_SHA
     with zipfile.ZipFile(io.BytesIO(raw)) as archive:
-        old=MemoryProof(archive.read('VeryPeriSerif-1.116/fonts/ttf/VeryPeriSerif-Italic.ttf'))
+        old=MemoryProof(archive.read(f'VeryPeriSerif-{BASE}/fonts/ttf/VeryPeriSerif-Italic.ttf'))
     new=Proof(args.font)
-    assert old.font['name'].getDebugName(5)=='Version 1.116'
-    assert new.font['name'].getDebugName(5)=='Version 1.117','Build the current release first'
+    assert old.font['name'].getDebugName(5)=='Version '+BASE
+    assert new.font['name'].getDebugName(5)=='Version '+VERSION,'Build the current release first'
     for proof in (old,new):
-        assert proof.font['hmtx']['uni043C'][0]==523
+        assert proof.font['hmtx']['uni043C'][0]==CFG['advance']
     images=Path('docs/img');specimen=Path('docs/specimen')
     for folder in (images,specimen):folder.mkdir(parents=True,exist_ok=True)
-    pdf=specimen/'VeryPeriSerif-Author-Em-1.117.pdf'
-    metadata={'Title':'Very Peri Serif 1.117 — авторская курсивная м',
+    pdf=specimen/f'VeryPeriSerif-Author-Em-{VERSION}.pdf'
+    metadata={'Title':f'Very Peri Serif {VERSION} — авторская курсивная м',
               'Author':'Very Peri Serif project','CreationDate':DATE,'ModDate':DATE}
     with PdfPages(pdf,metadata=metadata) as pages:
         fig=hero(old,new);pages.savefig(fig)
-        fig.savefig(images/'author-em-comparison.png',dpi=96)
-        fig.savefig(images/'author-em-comparison.svg',metadata={'Date':DATE.isoformat()})
+        fig.savefig(images/f'author-em-{VERSION}-comparison.png',dpi=96)
+        fig.savefig(images/f'author-em-{VERSION}-comparison.svg',metadata={'Date':DATE.isoformat()})
         plt.close(fig)
         for name,make in [('details',lambda:details(old,new)),
                           ('context',lambda:context(new)),
                           ('words-light',lambda:sizes(new)),
                           ('words-dark',lambda:sizes(new,True))]:
-            fig=make();pages.savefig(fig);fig.savefig(images/('author-em-'+name+'.png'),dpi=96);plt.close(fig)
+            fig=make();pages.savefig(fig);fig.savefig(images/f'author-em-{VERSION}-{name}.png',dpi=96);plt.close(fig)
     print(pdf)
-    print(images/'author-em-comparison.png')
+    print(images/f'author-em-{VERSION}-comparison.png')
 
 if __name__=='__main__':main()
