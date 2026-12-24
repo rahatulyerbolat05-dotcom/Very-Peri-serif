@@ -72,6 +72,8 @@ Italic arched л is the default; ss10 restores the previous diagonal form.
 Курсивная л с округлой аркой — основная; ss10 включает прежнюю диагональную форму.
 Capital ligatures: dlig. Regular upright forms: ss11.
 Лигатуры прописных: dlig. Прямые формы в Regular: ss11.
+After a letter with a tail (қ ң ц щ) the у takes a shorter hook by itself: calt, contextual alternates.
+После буквы с хвостом (қ ң ц щ) у сама берёт короткий крючок: calt, контекстные варианты.
 family.html is a live-font specimen. Family-Specimen.pdf contains outline examples of both styles and features.
 family.html — образец с живым текстом; Family-Specimen.pdf — векторные образцы обоих начертаний и функций.
 

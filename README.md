@@ -2,11 +2,11 @@
 
 **[СКАЧАТЬ / DOWNLOAD — Very Peri Serif: Regular + Italic](dist/VeryPeriSerif-latest.zip)**
 
-This link serves **1.117**, the release the author keeps for download. Releases 1.118 to 1.122 are kept separately in `dist/`.
+This link serves **1.117**, the release the author keeps for download. Releases 1.118 to 1.123 are kept separately in `dist/`.
 The single working/default branch is `claude/upbeat-faraday-mzabid`.
 [Repository and archive guide](docs/repository.md).
 
-[What changed in release 1.122](docs/release-1.122.md).
+[What changed in release 1.123](docs/release-1.123.md).
 
 [Client presentation: PDF, PowerPoint and posters](docs/presentation/README.md).
 
@@ -25,27 +25,28 @@ original, it is made for large sizes.
 
 | | |
 |---|---|
-| [`dist/VeryPeriSerif-1.122.zip`](dist/VeryPeriSerif-1.122.zip) | everything below with the licence, in one archive |
+| [`dist/VeryPeriSerif-1.123.zip`](dist/VeryPeriSerif-1.123.zip) | everything below with the licence, in one archive |
 | [`fonts/ttf`](fonts/ttf) | TrueType, for desktop apps (Windows, macOS, Linux, Figma, Adobe, Office) |
 | [`fonts/otf`](fonts/otf) | OpenType CFF, the same design with cubic outlines (install TTF or OTF, not both) |
 | [`fonts/webfonts`](fonts/webfonts) | WOFF2 and [`very-peri-serif.css`](fonts/webfonts/very-peri-serif.css) for websites |
 | [`docs/specimen`](docs/specimen) | specimen PDF |
 
-Regular and Italic share release **1.122**, dated 24 December 2026. It changes spacing only: the
-lowercase after У now follows the Latin Y, letters no longer slide deep under the arm of the
-Regular Г and Ғ, and punctuation stands clear of the Italic tails of қ ң ц щ. All drawings, the
-120 characters added in 1.121, the 41 capital ligatures in `dlig` and the upright lowercase of
-Regular in `ss11` are kept. The Latin is unchanged. The author’s own Italic м from 1.118 is kept
+Regular and Italic share release **1.123**, dated 24 December 2026. After a letter with a tail
+(қ ң ц щ) the у now takes a shorter hook by itself, so the two tails stand apart. Italic capitals
+are spaced like the Regular ones and their serifs no longer touch in НА or МА, and tight pairs
+such as ОЭ, ӨЗ, Гр and әр are opened. All existing drawings, the 120 characters added in 1.121,
+the 41 capital ligatures in `dlig` and the upright lowercase of Regular in `ss11` are kept.
+The Latin is unchanged. The author’s own Italic м from 1.118 is kept
 in [`data/italic-author-em`](data/italic-author-em).
-[Changes, checks and limits](docs/release-1.122.md).
+[Changes, checks and limits](docs/release-1.123.md).
 
 The rounded-arch Cyrillic **л with an exit stroke remains the default in Italic**;
 **ss10** and `aalt` retain its previous diagonal form.
 [The 1.115 change](docs/el-default-1.115.md).
 
-[Renamed installation copy of 1.122](dist/VeryPeriSerif-T1122.zip): two TTFs under
-**Very Peri Serif T1122**, for installation alongside the main family.
-Earlier releases, including 1.117 to 1.121, remain archived.
+[Renamed installation copy of 1.123](dist/VeryPeriSerif-T1123.zip): two TTFs under
+**Very Peri Serif T1123**, for installation alongside the main family.
+Earlier releases, including 1.117 to 1.122, remain archived.
 
 [Contour roughness review is ongoing](docs/final-1.113.md): new detectors,
 a complete outline atlas and a candidate queue inspect the current release.
@@ -67,7 +68,7 @@ Cyrillic letters are not included.
 | Feature | Regular | Italic |
 |---|---|---|
 | `kern` | Cyrillic kerning, every Cyrillic and mixed pair checked in HarfBuzz | Cyrillic kerning, tails below the line kept clear |
-| `calt` | п, к, қ, н change their foot by the next letter | — |
+| `calt` | п, к, қ, н change their foot by the next letter; у shortens its hook after қ ң ц щ | у shortens its hook after қ ң ц щ ү ұ |
 | `ss01` | а с е ё from the native ss01 set of a c e ë | the same, from the native Italic set |
 | `ss02`–`ss06` | — | д with an ascender, printed т, printed г, к and ж with an ascender, э from the native c |
 | `ss07` `ss08` `ss09` | printed д, alternate т, previous tail style | — |
@@ -87,8 +88,8 @@ python -m pip install -r requirements.txt -r requirements-quality.txt
 make
 ```
 
-For 1.122, `make family` reproduces both styles from the SHA-pinned masters in
-[`data/release-1.122`](data/release-1.122) and the 1.121 archive through
+For 1.123, `make family` reproduces both styles from the SHA-pinned masters in
+[`data/release-1.123`](data/release-1.123) and the 1.122 archive through
 `tools/refined_release.py`. `make` then checks the family, creates proofs and packages
 `fonts/`, [`docs/qa`](docs/qa) and `dist/`. `latest_pinned` in `data/params.json` keeps
 the download link at 1.117.
@@ -96,6 +97,7 @@ Steps and checks: [font/README.md](font/README.md).
 
 ## Changelog
 
+- 24.12.2026: family 1.123, a shorter hook of у after қ ң ц щ, Italic capitals spaced like the Regular, tight pairs opened (ОЭ, ӨЗ, Гр, әр); no existing drawing changed.
 - 24.12.2026: family 1.122, even spacing after У and under the arm of Г and Ғ, punctuation clear of the Italic tails; no drawing changed.
 - 24.12.2026: family 1.121, Cyrillic spacing levelled to the Latin pairs, 120 new characters, fractions and case punctuation, even letter heights at small sizes.
 - 24.12.2026: family 1.120, closer upper heads in Italic м, contours of the constructed letters cleaned, new outline rules in the checks.

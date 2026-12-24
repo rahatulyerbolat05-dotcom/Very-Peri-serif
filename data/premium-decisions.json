@@ -1,8 +1,8 @@
 {
   "date": "2026-12-24",
-  "baseline_commit": "8a514de39c74f17ad66a0be264fa9505e4d66899",
-  "release": "1.122",
-  "scope": "Pinned masters: spacing after Г, Ғ, Ѓ and У and after the Italic tails over 1.121; outlines, advances, hinting and Latin unchanged.",
+  "baseline_commit": "1f1da2bda9adcbcac24447d5eeffc205f60c492d",
+  "release": "1.123",
+  "scope": "Pinned masters: a contextual у with a shorter hook after letters with a tail, Italic capitals spaced like the Regular, tight pairs opened over 1.122; existing outlines, advances, hinting and Latin unchanged.",
   "decisions": [
     {
       "status": "measured",
@@ -157,23 +157,43 @@
       "item": "Contour distance does not see the Ghe defect: 4 units before and after, as in native Ty. check_refined.py now measures mean white, overhang and tail clearance from the manifest and finds 51 known defects in the 1.121 files."
     },
     {
+      "status": "closed",
+      "item": "Italic Гр and Ғр stood 26 units apart, native Tp 54; the author saw trial 14 and the pairs stand 47 apart in 1.123."
+    },
+    {
+      "status": "author_request",
+      "item": "The author saw two pictures of trial 14, lowercase and capitals, with five numbered proposals, and asked for release 1.123 with all of them: the shorter hook of у after қ ң ц щ, the space after ә, Italic По Де Ше Да as close as Но, Italic capitals spaced like the Regular, tight capital pairs of the Regular opened."
+    },
+    {
+      "status": "measured",
+      "item": "Trial 14 had a defect in the short form of ў: the shift hit two points of the breve and missed the end of the tail. It was not on the pictures. Fixed in the masters; check_refined.py now compares every short form with its source above the line."
+    },
+    {
+      "status": "measured",
+      "item": "check_refined.py measures the space under the line between a tail and the hook of у, and the smallest gap of all 6241 capital pairs per style. With the new spacing samples it finds 297 known defects in the 1.122 files."
+    },
+    {
+      "status": "measured",
+      "item": "Italic pairs in which both letters are shared with the Latin or copied from it change only in the Cyrillic lookup; Latin kerning of the copies equals Instrument Serif."
+    },
+    {
       "status": "open",
-      "item": "Italic Гр and Ғр stand 26 units apart, native Tp 54; unchanged from earlier releases. Show the author a picture before changing it."
+      "item": "The short hook depends on contextual alternates (calt). Checked in HarfBuzz and Chromium only; Word and InDesign were not tested."
     }
   ],
   "approved_fonts": {
-    "Regular": "da1bd223725e89d512f70e261f21e1603051d624915dcd1eb9d23b59a00ef4eb",
-    "Italic": "fe40155a7b7c4013255606c91ddd8fb0da0dc010e0071cd35880c3d8ed7e7a9b"
+    "Regular": "4d0689e2451ac0cb5a8a9f425925d3077ec38c3d72b78923a441d4c6c1a928b1",
+    "Italic": "fb2078803d3fd536daee75c4be7f2fe2a4abc8fcd0ec312f3dc9b716d0e82c57"
   },
   "optical_acceptance": {
     "date": "2026-12-24",
-    "reviewer": "Claude; the author saw pictures of trial 13 and of the У row on screen and requested the release",
-    "scope": "Screen comparison only. The author saw pictures of trial 13 and a try-on of the У row, not this final build; the narrower Regular Ул, the Italic pairs Уб Ух Уъ Уь Уэ Уя Уә, letters with marks and stylistic sets were seen by Claude only. No print, no Kazakh-reading designer, no native readers of the added languages.",
+    "reviewer": "Claude; the author saw pictures of trial 14 on screen and requested the release",
+    "scope": "Screen comparison only. The author saw pictures of trial 14, not this final build; the repaired short form of ў, the letters ӯ ӱ ӳ, Italic ұу and үу, Serbian ду, the Regular pairs РЖ ГО ЬЗ ЭТ ЯМ АЗ and some Italic capitals before lowercase were seen by Claude only. No print, no Kazakh-reading designer, no native readers of the added languages.",
     "viewed": [
-      "docs/img/refined-1.122-regular-comparison.png",
-      "docs/img/refined-1.122-regular-alphabet.png",
-      "docs/img/refined-1.122-italic-comparison.png",
-      "docs/img/refined-1.122-italic-alphabet.png"
+      "docs/img/refined-1.123-regular-comparison.png",
+      "docs/img/refined-1.123-regular-alphabet.png",
+      "docs/img/refined-1.123-italic-comparison.png",
+      "docs/img/refined-1.123-italic-alphabet.png"
     ]
   },
   "previous_approved_fonts": {
@@ -264,6 +284,10 @@
     "1.121": {
       "Regular": "eb9fec59821e3bd55cb607be98533cf05cf05121282e24a9cb0789e8e7188979",
       "Italic": "058f43aebdedf846d5cf750d25eb2bc87d2bf49e419f98265de3a5a7d9b802f9"
+    },
+    "1.122": {
+      "Regular": "da1bd223725e89d512f70e261f21e1603051d624915dcd1eb9d23b59a00ef4eb",
+      "Italic": "fe40155a7b7c4013255606c91ddd8fb0da0dc010e0071cd35880c3d8ed7e7a9b"
     }
   },
   "previous_optical_acceptance": {
@@ -722,6 +746,17 @@
         "docs/img/refined-1.121-italic-alphabet.png",
         "docs/img/refined-1.121-italic-letters.png",
         "docs/img/refined-1.121-italic-signs.png"
+      ]
+    },
+    "1.122": {
+      "date": "2026-12-24",
+      "reviewer": "Claude; the author saw pictures of trial 13 and of the У row on screen and requested the release",
+      "scope": "Screen comparison only. The author saw pictures of trial 13 and a try-on of the У row, not this final build; the narrower Regular Ул, the Italic pairs Уб Ух Уъ Уь Уэ Уя Уә, letters with marks and stylistic sets were seen by Claude only. No print, no Kazakh-reading designer, no native readers of the added languages.",
+      "viewed": [
+        "docs/img/refined-1.122-regular-comparison.png",
+        "docs/img/refined-1.122-regular-alphabet.png",
+        "docs/img/refined-1.122-italic-comparison.png",
+        "docs/img/refined-1.122-italic-alphabet.png"
       ]
     }
   }

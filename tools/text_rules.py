@@ -80,6 +80,11 @@ class Setter:
         band = box(-5000, bottom, 5000, top)
         return translate(self.edge(right), dx, dy).intersection(band).bounds[0] - self.edge(left).intersection(band).bounds[2]
 
+    def under(self, text, bottom=-330, top=-12):
+        left, right, dx, dy = self.placed(text)
+        band = box(-5000, bottom, 5000, top)
+        return self.edge(left).intersection(band).distance(translate(self.edge(right), dx, dy).intersection(band))
+
     def side(self, name):
         if name not in self.sides:
             low, high = np.full(len(LEVELS), np.nan), np.full(len(LEVELS), np.nan)

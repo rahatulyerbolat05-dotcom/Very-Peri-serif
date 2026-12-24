@@ -22,7 +22,7 @@ FEATURES = ({}, {'dlig': True}, {'ss11': True}, {'ss10': True}, {'tnum': True}, 
 
 
 KINDS = ('new characters', 'new glyphs', 'changed glyphs', 'contour direction', 'other direction', 'changed pairs', 'kerning matrix', 'native kerning', 'spacing', 'row', 'overhang', 'tail clearance',
-         'feature', 'height', 'new letters', 'notdef', 'master', 'hinting', 'left side bearing', 'advances', 'version', 'dents', 'breaks', 'tilted', 'corners', 'doubles')
+         'under the line', 'capitals too close', 'short form', 'feature', 'height', 'new letters', 'notdef', 'master', 'hinting', 'left side bearing', 'advances', 'version', 'dents', 'breaks', 'tilted', 'corners', 'doubles')
 
 
 def shaper(path):
@@ -158,14 +158,34 @@ def verify(style, root):
         want = setter.gap(reference) if isinstance(reference, str) else reference
         for text in followers.split():
             ck(abs(setter.gap(text) - want) <= tolerance, (style, text, 'spacing', round(setter.gap(text)), round(want)))
-    for rule, measure in (('row', setter.white), ('overhang', setter.overhang), ('tail clearance', setter.clearance)):
+    for rule, measure in (('row', setter.white), ('overhang', setter.overhang), ('tail clearance', setter.clearance), ('under the line', setter.under)):
         for reference, tolerance, followers in cfg['rows'][style].get(rule, []):
             want = measure(reference) if isinstance(reference, str) else reference
             for text in followers.split():
                 ck(abs(measure(text) - want) <= tolerance, (style, text, rule, round(measure(text)), round(want)))
+    capitals = [chr(c) for c in sorted(cmap) if 0x400 <= c < 0x530 and unicodedata.category(chr(c)) == 'Lu' and len(shape(chr(c))) == 1]
+    for a, b in itertools.product(capitals, repeat=2):
+        space = setter.gap(a + b)
+        ck(space >= cfg['capital_floor'][style], (style, a + b, 'capitals too close', round(space, 1)))
+    twins, index = cfg['short_forms'][style], font.getReverseGlyphMap()
+    matrices = kerning(font, 'latn'), kerning(font, 'cyrl')
+    for short, source in twins.items():
+        ck(short in present, (style, short, 'short form', 'missing'))
+        if short not in present:
+            continue
+        a, b = index[short], index[source]
+        ck(font['hmtx'][short][0] == font['hmtx'][source][0], (style, short, 'short form', 'advance'))
+        ck(all((m[a] == m[b]).all() and (m[:, a] == m[:, b]).all() for m in matrices), (style, short, 'short form', 'kerning'))
+        ck(instructions(font, short) == instructions(font, source), (style, short, 'short form', 'hinting'))
+        upper = [[p for p in font['glyf'][n].getCoordinates(font['glyf'])[0] if p[1] > cfg['short_form_top']] for n in (short, source)]
+        ck(upper[0] == upper[1], (style, short, 'short form', 'drawing above the line'))
+    for text in cfg['short_form_texts']:
+        for ext in paths:
+            on, off = opened[ext][1](text), opened[ext][1](text, {'calt': False})
+            ck([g[1:] for g in on if g[0] in twins] == [g[1:] for g in off if g[0] in twins.values()] != [], (style, ext, text, 'short form', 'place in the text'))
     for case in cfg['shaping']:
         for ext in paths:
-            found = [g[0] for g in opened[ext][1](case['text'], {f: True for f in case['features']}, case['language'])]
+            found = [g[0] for g in opened[ext][1](case['text'], {f.lstrip('-'): f[0] != '-' for f in case['features']}, case['language'])]
             ck(found == case['glyphs'][style], (style, ext, case['text'], case['language'], 'feature', found))
     rule = cfg['pixel_heights']
     for size, want in rule['sizes'].items():

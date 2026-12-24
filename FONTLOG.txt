@@ -257,3 +257,24 @@ data/release-1.122/kerning-changes.json. The checks measure these three places a
 51 known defects in the 1.121 files.
 Built from SHA-pinned masters in data/release-1.122 over the immutable 1.121 archive.
 Not proofed on paper or by a Kazakh-reading designer. See docs/release-1.122.md.
+
+2026-12-24 — Version 1.123 / Italic I047
+-------------------------------------
+No existing outline, advance or hint changes, and the Latin is untouched. Each style gains
+five contextual forms: у ў ӯ ӱ ӳ with a shorter hook.
+After қ ң ц щ ҷ Қ Д (in the Regular also Ң Ц Щ, in the Italic ұ ү) the у takes this form
+by itself (calt). The ball of the hook moves 16 units away from the tail in the Regular and 40 in the
+Italic; the rest of the letter, its width and its kerning are those of the plain у. Space
+under the line in қу: 36 to 51 units in the Regular, 20 to 50 in the Italic.
+Italic capitals are spaced like the Regular ones. НА АН АМ МА touched at the serifs and now
+stand 10 units apart; loose pairs close up: УД 159 to 74, ОД 112 to 70, ГО 76 to 38.
+Italic capitals with a straight right stem stand as close to a lowercase letter as the
+native H: По Де Ше 124 to 96, as in Но.
+Opened pairs: Italic Гр Ғр 26 to 47 and ә before the next letter (әр 58 to 70); Regular
+ОЭ 30 to 72, ӨЗ 65 to 85, ВЗ 33 to 49, ЯТ 21 to 41, ТҮ 3 to 10. Regular әс әе әо close up
+from 78 to 56.
+239 character pairs change in the Regular and 8393 in the Italic, all listed in
+data/release-1.123/kerning-changes.json. The checks measure these places and find 297 known
+defects in the 1.122 files.
+Built from SHA-pinned masters in data/release-1.123 over the immutable 1.122 archive.
+Not proofed on paper or by a Kazakh-reading designer. See docs/release-1.123.md.

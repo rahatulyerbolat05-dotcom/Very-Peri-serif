@@ -1,5 +1,5 @@
 {
- "version": "0.46",
+ "version": "0.47",
  "log": {
   "0.1": "caps, plain shear",
   "0.2": "caps, round correction and node tidy",
@@ -46,6 +46,7 @@
   "0.43": "Family 1.119: redrawn schwa, short i, Ef, italic zhe and em; softened corners; Cyrillic spacing; capital ligatures in dlig. Built from pinned masters in data/release-1.119.",
   "0.44": "Family 1.120: italic em with closer upper heads (author chose variant B), advance 559; contours of the constructed letters cleaned of dents, breaks and doubled nodes. Built from pinned masters in data/release-1.120.",
   "0.45": "Family 1.121: Cyrillic spacing levelled to the matching Instrument Serif pairs, 74 Cyrillic letters and 46 signs added, almost-equal, dagger, currency and schwa signs redrawn, Cyrillic hinted for even heights. Built from pinned masters in data/release-1.121.",
-  "0.46": "Family 1.122: spacing only. The row after У follows the native Y row, and punctuation, closing brackets and the slash stand clear of the tails of қ ң ц щ ҷ ҳ. No drawing changed. Built from pinned masters in data/release-1.122."
+  "0.46": "Family 1.122: spacing only. The row after У follows the native Y row, and punctuation, closing brackets and the slash stand clear of the tails of қ ң ц щ ҷ ҳ. No drawing changed. Built from pinned masters in data/release-1.122.",
+  "0.47": "Family 1.123: a contextual у with a shorter hook after қ ң ц щ ҷ ү ұ Қ Д, capitals spaced like the Regular, all-capital pairs 10 units clear at the serifs, По Де Ше like Но, ә and Гр Ғр opened. No existing drawing changed. Built from pinned masters in data/release-1.123."
  }
 }

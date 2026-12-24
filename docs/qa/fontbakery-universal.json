@@ -4770,7 +4770,7 @@
                         {
                             "message": {
                                 "code": "size-impact",
-                                "message": "Hinting filesize impact:\n\n |               | build/release/VeryPeriSerif-Regular.ttf     |\n |:------------- | ---------------:|\n | Dehinted Size | 536.3kb |\n | Hinted Size   | 565.4kb   |\n | Increase      | 29.1kb      |\n | Change        | 5.4 %  |\n"
+                                "message": "Hinting filesize impact:\n\n |               | build/release/VeryPeriSerif-Regular.ttf     |\n |:------------- | ---------------:|\n | Dehinted Size | 538.2kb |\n | Hinted Size   | 567.5kb   |\n | Increase      | 29.3kb      |\n | Change        | 5.4 %  |\n"
                             },
                             "status": "INFO"
                         }
@@ -4802,7 +4802,7 @@
                         {
                             "message": {
                                 "code": "size-impact",
-                                "message": "Hinting filesize impact:\n\n |               | build/release/VeryPeriSerif-Italic.ttf     |\n |:------------- | ---------------:|\n | Dehinted Size | 408.3kb |\n | Hinted Size   | 439.1kb   |\n | Increase      | 30.9kb      |\n | Change        | 7.6 %  |\n"
+                                "message": "Hinting filesize impact:\n\n |               | build/release/VeryPeriSerif-Italic.ttf     |\n |:------------- | ---------------:|\n | Dehinted Size | 429.0kb |\n | Hinted Size   | 460.1kb   |\n | Increase      | 31.1kb      |\n | Change        | 7.3 %  |\n"
                             },
                             "status": "INFO"
                         }

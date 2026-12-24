@@ -3764,10 +3764,10 @@
   }
  },
  "regular_release": {
-  "status": "Cyrillic spacing after Г, Ғ, Ѓ and У, and punctuation after the Italic tails қ ң ц щ, levelled over 1.121; no drawing changed",
+  "status": "Short hook of у after the tailed letters қ ң ц щ, Italic capitals spaced like the Regular, tight pairs opened over 1.122; no existing drawing changed",
   "family": "Very Peri Serif",
   "style": "Regular",
-  "version": "1.122",
+  "version": "1.123",
     "latest_pinned": "1.117",
   "postscript_name": "VeryPeriSerif-Regular",
   "vendor_id": "VPER",

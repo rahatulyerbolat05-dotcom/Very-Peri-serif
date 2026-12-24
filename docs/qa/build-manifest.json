@@ -1,29 +1,41 @@
 {
   "family": "Very Peri Serif",
-  "version": "1.122",
+  "version": "1.123",
   "method": "Pinned masters over the pinned previous release",
-  "baseline_archive": "dist/VeryPeriSerif-1.121.zip",
-  "baseline_sha256": "7e78255f54c27765b8771b951c7b4ed9ca22830fbd4ab11f9c3add6a3ff8748b",
+  "baseline_archive": "dist/VeryPeriSerif-1.122.zip",
+  "baseline_sha256": "4514333092bdb24b0a502bb4b492639039d28c6511633a76054128ff32652c30",
   "masters": {
     "Regular": {
-      "path": "data/release-1.122/masters/Regular.ttf",
-      "sha256": "b56ca043c4dab8a12655a0d66f7af53262f8bbed73d9dd22cb4b11ba7a670f25"
+      "path": "data/release-1.123/masters/Regular.ttf",
+      "sha256": "1191ef60dec5c9a6f20c365af24bc7bf476b07233fc3c77d973b8c559d1be64b"
     },
     "Italic": {
-      "path": "data/release-1.122/masters/Italic.ttf",
-      "sha256": "89da65178be821ae4a554fb4dd3696f3a90dbdfb903b96e1082dedc86334eb10"
+      "path": "data/release-1.123/masters/Italic.ttf",
+      "sha256": "4793c0f336da8d61ed9fc6c4975e83b6a2282e1ca3f0c9e7c83e2c987b50136c"
     }
   },
   "changed_or_new_drawings": {
-    "Regular": [],
-    "Italic": []
+    "Regular": [
+      "uni0443.tuck",
+      "uni045E.tuck",
+      "uni04EF.tuck",
+      "uni04F1.tuck",
+      "uni04F3.tuck"
+    ],
+    "Italic": [
+      "uni0443.tuck",
+      "uni045E.tuck",
+      "uni04EF.tuck",
+      "uni04F1.tuck",
+      "uni04F3.tuck"
+    ]
   },
   "fonts": {
-    "VeryPeriSerif-Italic.otf": "50ab38caba8b2baeb7672776ac181630ec1229bf3ab960e882f6be86e0f2523f",
-    "VeryPeriSerif-Italic.ttf": "fe40155a7b7c4013255606c91ddd8fb0da0dc010e0071cd35880c3d8ed7e7a9b",
-    "VeryPeriSerif-Italic.woff2": "d396d43b4ad1becea439ffc63c368309d88d822449dfdbcd117b1730f50d7056",
-    "VeryPeriSerif-Regular.otf": "bf75cf99cdd6c87ecdaf7c2e63660ee432295959246c884b457b3d5724002c53",
-    "VeryPeriSerif-Regular.ttf": "da1bd223725e89d512f70e261f21e1603051d624915dcd1eb9d23b59a00ef4eb",
-    "VeryPeriSerif-Regular.woff2": "89640eec1c2d97eae9a9aa22a3cd081c08d57278cc0a001b0ee86beb22bb84e5"
+    "VeryPeriSerif-Italic.otf": "8d97c0052f0292603daf71419b6264b1439d85b8ab03d2591eea9b1150385ded",
+    "VeryPeriSerif-Italic.ttf": "fb2078803d3fd536daee75c4be7f2fe2a4abc8fcd0ec312f3dc9b716d0e82c57",
+    "VeryPeriSerif-Italic.woff2": "c95cfcc74c0eea55195fb25a122377be5e51c510b5c8f6469498a9fd9488b3f6",
+    "VeryPeriSerif-Regular.otf": "ccc72cb72dc77d137cc5eb3dd41c7946629c1472fb50ab2be6e948229521485a",
+    "VeryPeriSerif-Regular.ttf": "4d0689e2451ac0cb5a8a9f425925d3077ec38c3d72b78923a441d4c6c1a928b1",
+    "VeryPeriSerif-Regular.woff2": "8a38b0d21999db22b930b841879295b92aa895ab6791d7db982b72600fa861c9"
   }
 }
