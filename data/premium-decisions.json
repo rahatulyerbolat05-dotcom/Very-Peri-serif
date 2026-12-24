@@ -1,8 +1,8 @@
 {
   "date": "2026-12-24",
-  "baseline_commit": "a9226b4e4aac4ef3b3209253cb07a9c5a4008e03",
-  "release": "1.120",
-  "scope": "Pinned masters: redrawn Italic em and contour cleaning over 1.119; Latin unchanged.",
+  "baseline_commit": "0def910e3abf82020efc1b051cfbeebf3b8abcc5",
+  "release": "1.121",
+  "scope": "Pinned masters: Cyrillic spacing, 120 new characters, redrawn signs and Cyrillic hinting over 1.120; Latin unchanged.",
   "decisions": [
     {
       "status": "measured",
@@ -123,21 +123,45 @@
     {
       "status": "measured",
       "item": "The node levelling before 1.119 hid small breaks in corners and added dents. Contours of the constructed letters are cleaned again; tools/outline_rules.py counts dents, breaks, tilted lines, sharp corners and doubled nodes, 213 to 21 dents in both styles, and the remaining places are listed in the manifest."
+    },
+    {
+      "status": "author_request",
+      "item": "Finish the font as a whole. Trial 12 levels the Cyrillic spacing to the matching hand-set Latin pairs of Instrument Serif and completes the character set; the author saw its pictures and asked for release 1.121."
+    },
+    {
+      "status": "scope",
+      "item": "Supersedes the earlier scope note on language expansion: 74 Cyrillic letters and 46 signs added, 66 Cyrillic languages pass the Hyperglot 0.8.1 character and shaping check. Native readers have not reviewed the new letters; small caps, Abkhaz and rarer letters remain separate work."
+    },
+    {
+      "status": "measured",
+      "item": "Trial 12 had moved 79 Italic pairs with the native AE and re-hinted the Latin. Both are restored to Instrument Serif; pairs of glyphs shared with the Latin change only in script cyrl. check_refined.py now compares native kerning and hinting programs with the reference."
+    },
+    {
+      "status": "measured",
+      "item": "Letters of equal design height differed by up to 0.88 px (lowercase) and 1.36 px (capitals) at 12 px. Cyrillic glyphs carry ttfautohint programs that run on the unchanged native cvt, fpgm and prep tables; heights agree at 12 to 24 px in FreeType."
+    },
+    {
+      "status": "open",
+      "item": "Regular Ghe with flat-topped lowercase (Гу 147 units under the arm, Го 90) is unchanged from earlier releases; show the author a picture before changing it."
     }
   ],
   "approved_fonts": {
-    "Regular": "f7c1aaaf778a977f4c3bdd26982ceaa3c541ac6f0d32ca109869ad478cf80e2b",
-    "Italic": "f5e71f66fb0ad1689adda4d1f0c020bb53231f06224aad5aef3c5aab0b9d5673"
+    "Regular": "eb9fec59821e3bd55cb607be98533cf05cf05121282e24a9cb0789e8e7188979",
+    "Italic": "058f43aebdedf846d5cf750d25eb2bc87d2bf49e419f98265de3a5a7d9b802f9"
   },
   "optical_acceptance": {
     "date": "2026-12-24",
-    "reviewer": "Claude; the author chose the em head distance on screen and requested the release",
-    "scope": "Screen comparison only. The author saw pictures of trial 11 and four em variants, not this final build; the last contour cleaning (up to 2 units) was seen by Claude only. No print or Kazakh reader review.",
+    "reviewer": "Claude; the author saw pictures of trial 12 on screen and requested the release",
+    "scope": "Screen comparison only. The author saw pictures of trial 12, not this final build; the corrections made after it (stress marks on Ѕ ѕ Ӕ ӕ, new letters next to Latin letters, signs and the Serbian be, native Latin kerning and hinting restored, Ţ ţ removed) were seen by Claude only. No print, no Kazakh-reading designer, no native readers of the added languages.",
     "viewed": [
-      "docs/img/refined-1.120-regular-comparison.png",
-      "docs/img/refined-1.120-regular-alphabet.png",
-      "docs/img/refined-1.120-italic-comparison.png",
-      "docs/img/refined-1.120-italic-alphabet.png"
+      "docs/img/refined-1.121-regular-comparison.png",
+      "docs/img/refined-1.121-regular-alphabet.png",
+      "docs/img/refined-1.121-regular-letters.png",
+      "docs/img/refined-1.121-regular-signs.png",
+      "docs/img/refined-1.121-italic-comparison.png",
+      "docs/img/refined-1.121-italic-alphabet.png",
+      "docs/img/refined-1.121-italic-letters.png",
+      "docs/img/refined-1.121-italic-signs.png"
     ]
   },
   "previous_approved_fonts": {
@@ -220,6 +244,10 @@
     "1.119": {
       "Regular": "8abf64749a537cf68f327606790a7f71b6236c0aa5732b08d4f200fc2f4d80de",
       "Italic": "eb7493f347671c7970767743ba3e2997bf35882dce884c9bcc5b6fc78cb68071"
+    },
+    "1.120": {
+      "Regular": "f7c1aaaf778a977f4c3bdd26982ceaa3c541ac6f0d32ca109869ad478cf80e2b",
+      "Italic": "f5e71f66fb0ad1689adda4d1f0c020bb53231f06224aad5aef3c5aab0b9d5673"
     }
   },
   "previous_optical_acceptance": {
@@ -653,6 +681,17 @@
         "docs/img/refined-1.119-italic-alphabet.png"
       ],
       "correction": "The reviewer line overstates the author review: explicit approval is recorded for trial 4 and for variant A of Italic zhe and em; the other trials were sent as pictures and the release was then requested."
+    },
+    "1.120": {
+      "date": "2026-12-24",
+      "reviewer": "Claude; the author chose the em head distance on screen and requested the release",
+      "scope": "Screen comparison only. The author saw pictures of trial 11 and four em variants, not this final build; the last contour cleaning (up to 2 units) was seen by Claude only. No print or Kazakh reader review.",
+      "viewed": [
+        "docs/img/refined-1.120-regular-comparison.png",
+        "docs/img/refined-1.120-regular-alphabet.png",
+        "docs/img/refined-1.120-italic-comparison.png",
+        "docs/img/refined-1.120-italic-alphabet.png"
+      ]
     }
   }
 }

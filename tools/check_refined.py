@@ -1,18 +1,28 @@
 #!/usr/bin/env python3
-import argparse, concurrent.futures, hashlib, io, itertools, json, os, sys
+import argparse, collections, concurrent.futures, hashlib, io, itertools, json, os, sys, unicodedata
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import numpy as np
 import ots
 import uharfbuzz as hb
 from fontTools.ttLib import TTFont
 from italic_rules_measure import polys, runs
 from outline_rules import breaks, dents, drawn, survey
 from refined_release import STYLES, baseline, build, changed, config, outline
+from text_rules import Setter, heights, kerning, points, signed_area
 
 UP = 'АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯӘҒҚҢӨҰҮҺІ'
 TEXTS = ('Съешь же ещё этих мягких французских булок', 'Қазақ тілі, Ұлы дала, Өнер және ғылым', '«Утро» 5 000 ₸ № 47 — „мысль“',
-         'НЕ ТЕ АЛ КА ТТ ОО', 'AVATAR KAKAO office', 'за\u0301мок ға\u0301', 'по-казахски из-ю')
-FEATURES = ({}, {'dlig': True}, {'ss11': True}, {'ss10': True}, {'tnum': True}, {'ss01': True}, {'kern': False})
+         'НЕ ТЕ АЛ КА ТТ ОО', 'AVATAR KAKAO office', 'за\u0301мок ға\u0301', 'по-казахски из-ю',
+         'З’їзд ґанку, їжак і єнот', 'Ўсё добра, дзе ўзгоркі', 'Љубав, њива, ђак, ћуприја, џеп', 'Ѓорѓи ќе дојде, ѕвезда',
+         'Җиңү көне, һава, өмет', 'Ҡурай ҙур, ҫәскә, ғаилә', 'Ҷаҳон, қонун, ӣд, ӯро', 'Ӗмӗр, ҫӗршыв, ӑста, ӳсӗм',
+         'Ӧтнӧ, ӵуш, ӟеч, ӝыт', 'Ҳақ, мӣнавад; Ӕхсӕв', '1/2 13/25 м² H₂O ½ ¾ x³ y₁', '± ≠ ≤ ≥ ∞ ¬ ¤ ¦ µ ƒ100', '← → ↔ ↑ ↓ ↗ ↘ ↙ ↖ ↕')
+FEATURES = ({}, {'dlig': True}, {'ss11': True}, {'ss10': True}, {'tnum': True}, {'ss01': True}, {'kern': False},
+            {'frac': True}, {'case': True}, {'sups': True}, {'subs': True})
+
+
+KINDS = ('new characters', 'new glyphs', 'changed glyphs', 'contour direction', 'other direction', 'changed pairs', 'kerning matrix', 'native kerning', 'spacing',
+         'feature', 'height', 'new letters', 'notdef', 'master', 'hinting', 'left side bearing', 'advances', 'version', 'dents', 'breaks', 'tilted', 'corners', 'doubles')
 
 
 def shaper(path):
@@ -26,18 +36,37 @@ def shaper(path):
     face = hb.Font(hb.Face(raw))
     order = font.getGlyphOrder()
 
-    def shape(text, features=None):
+    def shape(text, features=None, language=None):
         buffer = hb.Buffer()
         buffer.add_str(text)
         buffer.guess_segment_properties()
+        if language:
+            buffer.language = language
         hb.shape(face, buffer, features or {})
         return [(order[i.codepoint], p.x_advance, p.x_offset, p.y_offset) for i, p in zip(buffer.glyph_infos, buffer.glyph_positions)]
     return font, shape
 
 
+def instructions(font, name):
+    program = getattr(font['glyf'][name], 'program', None)
+    return program.getBytecode() if program else b''
+
+
 def whites(font, name, height):
     ink = runs(polys(font, name, 0), height)
     return [b[0] - a[1] for a, b in zip(ink, ink[1:])]
+
+
+def changes(font, old, script):
+    before, after = kerning(old, 'latn'), kerning(font, script)
+    size = len(before)
+    moved = after[:size, :size] - before
+    cmap, index = old.getBestCmap(), old.getReverseGlyphMap()
+    codes = [c for c in sorted(cmap) if c >= 32]
+    rows = np.array([index[cmap[c]] for c in codes])
+    pairs = {chr(codes[i]) + chr(codes[j]): [int(before[rows[i], rows[j]]), int(after[rows[i], rows[j]])]
+             for i, j in zip(*np.nonzero(moved[np.ix_(rows, rows)]))}
+    return pairs, {'changed_pairs': int(np.count_nonzero(moved)), 'sha256': hashlib.sha256(after.astype('<i4').tobytes()).hexdigest()}
 
 
 def verify(style, root):
@@ -63,6 +92,7 @@ def verify(style, root):
     old = TTFont(io.BytesIO(baseline(style)))
     native = TTFont(f'reference/instrument-serif/fonts/ttf/InstrumentSerif-{style}.ttf')
     expected = build(style)
+    added = [int(c[2:], 16) for c in cfg['new_characters']]
     masters = expected.getGlyphSet()
     natives = native.getGlyphSet()
     glyphs, before = font.getGlyphSet(), old.getGlyphSet()
@@ -73,17 +103,27 @@ def verify(style, root):
         ck(f['name'].getDebugName(5) == 'Version ' + config()['version'], (style, ext, 'version'))
         ck(f['name'].getDebugName(1) == 'Very Peri Serif' and f['name'].getDebugName(6) == f'VeryPeriSerif-{style}', (style, ext, 'names'))
         ck(f.getGlyphOrder() == font.getGlyphOrder(), (style, ext, 'glyph order'))
-        ck(f.getBestCmap() == old.getBestCmap(), (style, ext, 'cmap'))
-    for name in font.getGlyphOrder():
-        ck(outline(font, glyphs, name) == outline(expected, masters, name) and font['hmtx'][name] == expected['hmtx'][name], (style, name, 'master'))
+        reached = f.getBestCmap()
+        ck({c: reached.get(c) for c in old.getBestCmap()} == old.getBestCmap(), (style, ext, 'cmap kept'))
+        ck(sorted(set(reached) - set(old.getBestCmap())) == added, (style, ext, 'new characters'))
+    ck(font.getGlyphOrder() == old.getGlyphOrder() + cfg['new_glyphs'][style], (style, 'new glyphs'))
+    present = set(font.getGlyphOrder())
+    for name in expected.getGlyphOrder():
+        ck(name in present and outline(font, glyphs, name) == outline(expected, masters, name) and font['hmtx'][name] == expected['hmtx'][name], (style, name, 'master'))
     for name in native.getGlyphOrder():
         ck(outline(font, glyphs, name) == outline(native, natives, name) and font['hmtx'][name] == native['hmtx'][name], (style, name, 'native'))
     cmap = font.getBestCmap()
-    advances = [n for n in font.getGlyphOrder() if font['hmtx'][n][0] != old['hmtx'][n][0]]
+    shared = set(old.getGlyphOrder())
+    advances = [n for n in font.getGlyphOrder() if n in shared and font['hmtx'][n][0] != old['hmtx'][n][0]]
     ck(advances == cfg['changed_advances'][style], (style, 'advances', advances))
-    scope = sorted(changed(font, old))
-    ck(scope == cfg['changed_glyphs'][style], (style, 'changed glyphs', sorted(set(scope) ^ set(cfg['changed_glyphs'][style]))))
+    scope = {n for n in changed(font, old) if n in shared}
+    known = set(cfg['changed_glyphs'][style]) | set(cfg['reoriented_glyphs'][style])
+    ck(scope == known, (style, 'changed glyphs', sorted(scope ^ known)))
+    for name in cfg['reoriented_glyphs'][style]:
+        ck(points(font, name) == points(old, name) and signed_area(font, name) < signed_area(old, name), (style, name, 'same contour, other direction'))
     own = drawn(font, native)
+    for name in own:
+        ck(signed_area(font, name) < 0, (style, name, 'contour direction'))
     for rule, rows in survey(font, own).items():
         for name in own:
             spots = [list(s) for s in rows.get(name, [])]
@@ -95,17 +135,58 @@ def verify(style, root):
         ck(abs(max(top) - want['head_gap']) <= 1.5, (style, 'em head gap', max(top)))
         ck(max(top) / low[0] <= want['gap_to_left_counter'], (style, 'em head gap to left counter', round(max(top) / low[0], 2)))
         ck(not breaks(font, em, 5, 1.5) and not dents(font, em), (style, 'em smooth contour'))
+    record = json.loads(Path(cfg['kerning']['changes']).read_text())[style]
+    ck(hashlib.sha256(Path(cfg['kerning']['changes']).read_bytes()).hexdigest() == cfg['kerning']['sha256'], (style, 'list of changed pairs'))
+    for script, listed in (('latn', record['all_scripts']), ('cyrl', record['all_scripts'] | record['cyrillic_only'])):
+        pairs, matrix = changes(font, old, script)
+        ck(pairs == listed, (style, script, 'changed pairs', len(pairs), len(listed)))
+        ck(matrix == cfg['kerning']['matrices'][style][script], (style, script, 'kerning matrix', matrix['changed_pairs']))
+    for ext in ('ttf', 'woff2'):
+        f = opened[ext][0]
+        for tag in ('cvt ', 'fpgm', 'prep'):
+            ck(f.getTableData(tag) == native.getTableData(tag), (style, ext, tag.strip(), 'hinting'))
+        for name in native.getGlyphOrder():
+            ck(instructions(f, name) == instructions(native, name), (style, ext, name, 'hinting'))
+        for name in f.getGlyphOrder():
+            glyph = f['glyf'][name]
+            ck(not glyph.numberOfContours or f['hmtx'][name][1] == glyph.xMin, (style, ext, name, 'left side bearing'))
+    size = len(native.getGlyphOrder())
+    ck(not (kerning(font, 'latn')[:size, :size] - kerning(native, 'latn')).any(), (style, 'native kerning'))
+    raw = paths['ttf'].read_bytes()
+    setter = Setter(raw)
+    for reference, tolerance, followers in cfg['spacing'][style]:
+        want = setter.gap(reference) if isinstance(reference, str) else reference
+        for text in followers.split():
+            ck(abs(setter.gap(text) - want) <= tolerance, (style, text, 'spacing', round(setter.gap(text)), round(want)))
+    for case in cfg['shaping']:
+        for ext in paths:
+            found = [g[0] for g in opened[ext][1](case['text'], {f: True for f in case['features']}, case['language'])]
+            ck(found == case['glyphs'][style], (style, ext, case['text'], case['language'], 'feature', found))
+    rule = cfg['pixel_heights']
+    for size, want in rule['sizes'].items():
+        for key, height in zip(('lowercase', 'capitals'), want):
+            reachable = [c for c in rule[key] if ord(c) in cmap]
+            off = {c: round(top, 2) for c, top in heights(raw, reachable, int(size)).items() if abs(top - height) > rule['tolerance']}
+            ck(not off and len(reachable) == len(rule[key]), (style, size + ' px', key, 'height', off))
     for text, features in itertools.product(TEXTS + tuple(a + b for a, b in itertools.product(UP, UP.lower())), FEATURES):
         want = shape(text, features)
         ck('.notdef' not in {g[0] for g in want}, (style, text, features, 'notdef'))
         for ext in ('otf', 'woff2'):
             ck(opened[ext][1](text, features) == want, (style, ext, text, features))
-    single = {c: cmap[ord(c)] for c in UP}
+    letters = [chr(c) for c in cmap if 0x400 <= c < 0x530]
+    fresh = [chr(c) for c in added if 0x400 <= c < 0x530]
+    for a, b in itertools.chain(itertools.product(fresh, letters), itertools.product(letters, fresh)):
+        want = shape(a + b)
+        ck('.notdef' not in {g[0] for g in want}, (style, a + b, 'notdef'))
+        for ext in ('otf', 'woff2'):
+            ck(opened[ext][1](a + b) == want, (style, ext, a + b, 'new letters'))
     formed = [a + b for a, b in itertools.product(UP, UP) if len(shape(a + b, {'dlig': True})) == 1]
     ck(len(formed) == 41, (style, 'dlig count', len(formed)))
     ck(all(len(shape(a + b)) == 2 for a, b in itertools.product(UP, UP)), (style, 'ligature without dlig'))
     ck(('uni043D.ss11' in {g[0] for g in shape('н', {'ss11': True})}) == (style == 'Regular'), (style, 'ss11'))
     for a, b in itertools.product(UP.lower(), UP.lower()):
+        if len(unicodedata.normalize('NFC', a + '\u0301')) == 1:
+            continue
         plain = [g for g in shape(a + b)]
         marked = [g for g in shape(a + '\u0301' + b)]
         if len(plain) == 2:
@@ -117,6 +198,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--root', default='build/release')
     parser.add_argument('--report', default='build/release/refined.json')
+    parser.add_argument('--summary', action='store_true')
     args = parser.parse_args()
     hashes, passed, failed = {}, 0, []
     with concurrent.futures.ProcessPoolExecutor(2) as pool:
@@ -129,6 +211,8 @@ def main():
     print(json.dumps({'passed': passed, 'failed': len(failed)}))
     for item in failed[:15]:
         print('FAIL', item)
+    if args.summary:
+        print(json.dumps(collections.Counter(next((k for k in KINDS if repr(k)[1:-1] in item), 'other') for item in failed), ensure_ascii=False, indent=1))
     if failed:
         sys.exit(1)
 

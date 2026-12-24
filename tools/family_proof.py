@@ -300,8 +300,12 @@ body{margin:48px;background:#f5f2ec;color:#272333;font-family:system-ui}main{max
                      'глина город дорога · гүл ертеңгі',
                      'дело вода дождь · ғылым ғарыш ағаш тоғыз',
                      'моя · яркая · земля',
-                     'о́ я́ ы́ э́ ю́ ә́ ү́ і́ ё́ · О́ Я́ Ы́ Э́ Ю́ Ә́ Ү́','office affine final · 12 500 ₸']:
+                     'о́ я́ ы́ э́ ю́ ә́ ү́ і́ ё́ · О́ Я́ Ы́ Э́ Ю́ Ә́ Ү́','office affine final · 12 500 ₸',
+                     'Їжак, ґанок · Ўсё добра · Љубав, њива, ђак','Җиңү көне · Ҡурай, ҫәскә · Ҷаҳон, ӯро · Ӗмӗр',
+                     'м² H₂O ½ ¾ · ± ≠ ≤ ≥ ∞ · ← → ↑ ↓']:
             blocks.append('<p class="'+klass+'">'+html.escape(text)+'</p>')
+        blocks.append('<p class="'+klass+'" style="font-feature-settings: &quot;frac&quot; 1">1/2 13/25 7/16</p>')
+        blocks.append('<p class="'+klass+'" style="font-feature-settings: &quot;case&quot; 1">«АЛМА-АТА» ('+version+')</p>')
         blocks.append('<p class="'+klass+' tabular">0123456789 · 111 000 · 888 000</p>')
         if style == 'Italic':
             blocks.append('<h3>ss10 — л: прежняя диагональная форма</h3>')

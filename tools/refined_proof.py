@@ -13,8 +13,13 @@ from refined_release import baseline, config
 CFG = config()
 matplotlib.rcParams['svg.hashsalt'] = 'VeryPeriSerifRefined' + CFG['version']
 INK, OLD = '#272333', '#8b8580'
-WORDS = {'Regular': ('Жаңа мәтін', 'Үлкен Ұлттық', 'Счастье Ключ', '«Заря» 5000₸', 'Удача Туман'),
-         'Italic': ('мама мимо', 'шумим темп', 'мягкий жук', 'Қазақ тілі мен', 'Алма Аманат')}
+WORDS = {'Regular': ('Это Өзен', 'глаз, моря, ночь.', 'Қазақ, Қыран', 'Голос Гүлдер', 'это — эхо, э-эй'),
+         'Italic': ('Он, Өтеген, Ой', 'Әкем, Этот', 'нужно, вдруг', 'лучше, гусь', 'Қазақ, Қала')}
+LETTERS = ('ҐЄІЇЂЃЅЈЉЊЋЌЎЏЀҔҖҘҜҠҤ', 'ҪҲҶҸӀӐӔӖӢӮӲӴӜӞӤӦӰӘҒҚҢ', 'ґєіїђѓѕјљњћќўџѐҕҗҙҝҡҥ', 'ҫҳҷҹӏӑӕӗӣӯӳӵӝӟӥӧӱәғқң')
+SAMPLES = (('Їжак, ґанок, мрія', 'uk'), ('Ўсё добра, воўк', 'be'), ('Љубав, њива, ђак', 'sr'), ('Ѓорѓи ќе дојде', 'mk'),
+           ('Җиңү көне, һава', 'tt'), ('Ҡурай ҙур, ҫәскә', 'ba'), ('Ҷаҳон, қонун, ӯро', 'tg'), ('Ӗмӗр, ҫӗршыв, ӑста', 'cv'))
+SIGNS = (('Н⁰¹²³⁴⁵⁶⁷⁸⁹ Н₀₁₂₃₄₅₆₇₈₉', {}), ('½ ¼ ¾ ⅓ ⅔  13/25  7/16', {'frac': True}), ('± ≠ ≤ ≥ ∞ ≈ ¬ ¤ ¦ µ ƒ100', {}),
+         ('← → ↑ ↓ ↔ ↕ ↖ ↗ ↘ ↙ † ‡', {}), ('1500₽ 900₴ 700₸ Ə ə', {}), ('«А-Б» (Н) ¿Ю? [Е]', {'case': True}))
 
 
 def comparison(style, old, new):
@@ -39,6 +44,22 @@ def alphabet(style, new):
     return fig
 
 
+def letters(style, new):
+    fig, ax = page(f'{style} · {CFG["version"]}', 1700, 1180)
+    for i, text in enumerate(LETTERS):
+        assert new.line(ax, text, 60, 180 + i * 130, 105, color=INK) < 1690, text
+    for i, (text, language) in enumerate(SAMPLES):
+        assert new.line(ax, text, 60 + i % 2 * 820, 720 + i // 2 * 130, 96, color=INK, language=language) < 860 + i % 2 * 830, text
+    return fig
+
+
+def signs(style, new):
+    fig, ax = page(f'{style} · {CFG["version"]}', 1700, 1040)
+    for i, (text, features) in enumerate(SIGNS):
+        assert new.line(ax, text, 60, 190 + i * 150, 110, features=features, color=INK) < 1690, text
+    return fig
+
+
 def main():
     images = Path('docs/img')
     target = Path(f'docs/specimen/VeryPeriSerif-Refined-{CFG["version"]}.pdf')
@@ -47,7 +68,8 @@ def main():
         for style in ('Regular', 'Italic'):
             old = MemoryProof(baseline(style))
             new = MemoryProof(Path(f'build/release/VeryPeriSerif-{style}.ttf').read_bytes())
-            for name, fig in (('comparison', comparison(style, old, new)), ('alphabet', alphabet(style, new))):
+            for name, fig in (('comparison', comparison(style, old, new)), ('alphabet', alphabet(style, new)),
+                              ('letters', letters(style, new)), ('signs', signs(style, new))):
                 fig.savefig(images / f'refined-{CFG["version"]}-{style.lower()}-{name}.png', dpi=150, metadata={'Software': None})
                 pdf.savefig(fig)
                 plt.close(fig)

@@ -1,7 +1,7 @@
 {
   "font": "Very Peri Serif",
-  "statement": "The Cyrillic extension of this font (Russian and Kazakh letters, their alternates, spacing and kerning) was made with the assistance of AI systems under the direction of Yerbolat Rakhatuly (DEW). The Latin is Instrument Serif, drawn by people, and is unchanged.",
-  "statement_ru": "Кириллическое расширение шрифта (русские и казахские буквы, их альтернативы, поля и кернинг) сделано с помощью систем искусственного интеллекта под руководством автора-человека. Латиница — Instrument Serif, нарисована людьми, не изменена.",
+  "statement": "The Cyrillic extension of this font (Russian, Kazakh and other Cyrillic letters, their alternates, the added signs, spacing and kerning) was made with the assistance of AI systems under the direction of Yerbolat Rakhatuly (DEW). The Latin is Instrument Serif, drawn by people, and is unchanged.",
+  "statement_ru": "Кириллическое расширение шрифта (русские, казахские и другие кириллические буквы, их альтернативы, добавленные знаки, поля и кернинг) сделано с помощью систем искусственного интеллекта под руководством автора-человека. Латиница — Instrument Serif, нарисована людьми, не изменена.",
   "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
   "ai_systems": [
     {
@@ -19,7 +19,8 @@
     "the brief and the design instruction (docs/instruction.md)",
     "the choice among variants, every rejection and correction, recorded with the author's words in CLAUDE.md",
     "own drawings sent as SVG: the vertical capital Tse with its tail and the drop-shaped tails (corners softened with AI assistance in 1.119); the Italic em of 1.117 and 1.118, replaced in 1.119",
-    "the distance between the upper heads of the Italic em in 1.120, marked on a screenshot and chosen among four variants"
+    "the distance between the upper heads of the Italic em in 1.120, marked on a screenshot and chosen among four variants",
+    "the request to finish the whole font and the go-ahead for release 1.121 after seeing pictures of trial 12"
   ],
   "unchanged_human_work": "Instrument Serif Latin by Rodrigo Fuenzalida with direction from Instrument (https://github.com/Instrument/instrument-serif)",
   "where_marked": [

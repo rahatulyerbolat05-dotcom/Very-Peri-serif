@@ -7,6 +7,14 @@ import subprocess
 import sys
 from pathlib import Path
 from hyperglot.checker import FontChecker
+from hyperglot.languages import Languages
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from refined_release import baseline,config
+
+
+def supported(path):
+    checker=FontChecker(str(path))
+    return {iso for iso in Languages().keys() if checker.supports_language(iso)}
 
 
 def main():
@@ -27,15 +35,18 @@ def main():
                'messages':[l['message'] for l in c['logs'] if l['status']=='WARN']}
               for section in fb['sections'] for c in section['checks']
               if any(l['status']=='WARN' for l in c['logs'])]
-    languages={}
+    languages={};counts={};wanted=config()['cyrillic_languages']
     for path in fonts:
-        checker=FontChecker(str(path))
-        languages[path.name]={iso:bool(checker.supports_language(iso)) for iso in ('rus','kaz')}
-        assert all(languages[path.name].values()),languages
+        previous=root/('previous-'+path.name);previous.write_bytes(baseline(path.stem.split('-')[1]))
+        before,found=supported(previous),supported(path);previous.unlink()
+        languages[path.name]={iso:iso in found for iso in wanted}
+        assert all(languages[path.name].values()),sorted(set(wanted)-found)
+        assert not before-found,sorted(before-found)
+        counts[path.name]={'previous_release':len(before),'this_release':len(found)}
     summary={'fonts':{p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in fonts},
              'tools':{m:importlib.metadata.version(m) for m in ('fonttools','fontbakery','hyperglot','uharfbuzz')},
              'fontbakery_profile':'universal','network_checks':'SKIPPED','fontbakery':fb['result'],
-             'warnings':warnings,'hyperglot_primary_with_shaping':languages,'failed':0}
+             'warnings':warnings,'hyperglot_primary_with_shaping':languages,'hyperglot_languages':counts,'failed':0}
     (root/'quality-summary.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2)+'\n')
     print(json.dumps(summary,ensure_ascii=False))
 

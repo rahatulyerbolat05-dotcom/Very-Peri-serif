@@ -20,7 +20,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageChops
 from build_draft_font import native_kern
 from contour_contacts import Auditor
 from author_em import accepted as author_em_accepted, is_current as is_author_em_release
-from refined_release import is_current as is_refined_release
+from refined_release import config as refined_config,is_current as is_refined_release
 
 CHARS = 'АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯӘҒҚҢӨҰҮҺІ'
 CHARS += CHARS.lower()
@@ -93,7 +93,7 @@ def check(path, exhaustive=True):
                for a,b in profiles), 'Barred ghe preserves default body outside crossbar')
         a,b=runs(body,251.1)[0],runs(with_bar,251.1)[0]
         ck(a[0]-b[0]>30 and b[1]-a[1]>25, 'Barred ghe crossbar projects on both sides')
-        ck(shape('г\u0301')[-1][1:]==shape('ғ\u0301')[-1][1:], 'Ghe and barred ghe share stress anchors')
+        ck(shape('г\u0300')[-1][1:]==shape('ғ\u0300')[-1][1:], 'Ghe and barred ghe share stress anchors')
         de=f.getBestCmap()[ord('д')]
         ck(f['hmtx'][de][0]==432, 'De preserves accepted advance after bowl repair')
         bowl,donor=polys(f,de,0),polys(native,'q',0)
@@ -171,8 +171,16 @@ def check(path, exhaustive=True):
     if style == 'Italic':
         features.append({'ss10':1})
     mark_count = 0
+    added=[chr(int(c[2:],16)) for c in refined_config()['new_characters']] if refined else []
+    fresh=[c for c in added if 0x400<=ord(c)<0x530]
+    signs=[c for c in added if c not in fresh and c not in '⁄ƒ']
+    vowels=[c for c in fresh if unicodedata.normalize('NFD',c)[0].lower() in 'аеёиоуыэюяєіїәөүұӕ']
     for mode,language in itertools.product(features,('ru','kk','sr','mk')):
-        for ch in CHARS + 'Əə':
+        for ch in CHARS + 'Əə' + ''.join(vowels):
+            composed=unicodedata.normalize('NFC',ch+'\u0301')
+            if refined and len(composed)==1:
+                ck(shape(composed,mode,language)==shape(ch+'\u0301',mode,language) and len(shape(composed,mode,language))==1,f'Letter with acute {composed} {mode} {language}')
+                continue
             on = shape(ch+'\u0301', mode, language)
             off = shape(ch+'\u0301', dict(mode,mark=False,mkmk=False), language)
             ck(on != off and on[-1][1] == 0, f'Attached stress {ch} {mode} {language}')
@@ -185,6 +193,7 @@ def check(path, exhaustive=True):
         ck(shape(text)==shape(unicodedata.normalize('NFD',text)), 'Stressed i NFC/NFD '+text)
     for text in ('жа','дж','яд','ыж','эж','юн','әп','үк','нк','пн','кн','қн','гл','нг','гТ','Тг','гү','ға','ағ','ғұ','ғТ','Тғ','дд','нд'):
         accented=text[0]+'\u0301'+text[1]
+        if len(unicodedata.normalize('NFC',accented))==2:continue
         ck(sum(x[1] for x in shape(text))==sum(x[1] for x in shape(accented)), 'Accents preserve contextual forms and kerning '+text)
     for ch in 'яыэюәүЯЫЭЮӘҮ':
         single=shape(ch+'\u0308\u0301', {'mkmk':True})
@@ -235,11 +244,13 @@ def check(path, exhaustive=True):
             pairs+=1
             return
         assert len(names)==2,('Unexpected glyph count',style,text,on)
-        if names not in expected:
-            expected[names]=native_kern(f,*names)
+        run=hb.Buffer();run.add_str(text);run.guess_segment_properties()
+        script='cyrl' if refined and run.script=='Cyrl' else 'latn'
+        if (names,script) not in expected:
+            expected[names,script]=native_kern(f,*names,script)
         delta=sum(x[1] for x in on)-sum(x[1] for x in off)
-        if delta!=expected[names]:
-            raise AssertionError(('Kerning mismatch',style,text,mode,lang,delta,expected[names]))
+        if delta!=expected[names,script]:
+            raise AssertionError(('Kerning mismatch',style,text,mode,lang,delta,expected[names,script]))
         if any(n not in native_names for n in names):
             audit.check(*names,f['hmtx'][names[0]][0]+delta,(style,text,mode,lang))
         pairs+=1
@@ -251,6 +262,11 @@ def check(path, exhaustive=True):
     for a in CHARS:
         for b in MIXED:
             pair(a+b,{},'ru');pair(b+a,{},'ru')
+    contacts=refined_config()['native_contacts'][style] if refined else []
+    letters=[chr(c) for c in f.getBestCmap() if 0x400<=c<0x530 and len(shape(chr(c)))==1]
+    around=letters+list(MIXED)+signs
+    for a,b in itertools.chain(itertools.product(fresh+signs,around),itertools.product(around,fresh+signs)):
+        if a+b not in contacts:pair(a+b,{},'uk')
     ligature_texts=['fiЖ','ffiж','Жfi','жffi','flд','дfl']
     if style=='Italic':ligature_texts.append('fіЖ')
     for text in ligature_texts:

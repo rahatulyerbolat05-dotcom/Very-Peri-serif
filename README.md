@@ -2,15 +2,15 @@
 
 **[СКАЧАТЬ / DOWNLOAD — Very Peri Serif: Regular + Italic](dist/VeryPeriSerif-latest.zip)**
 
-This link serves **1.117**, the release the author keeps for download. Releases 1.118 to 1.120 are kept separately in `dist/`.
+This link serves **1.117**, the release the author keeps for download. Releases 1.118 to 1.121 are kept separately in `dist/`.
 The single working/default branch is `claude/upbeat-faraday-mzabid`.
 [Repository and archive guide](docs/repository.md).
 
-[What changed in release 1.120](docs/release-1.120.md).
+[What changed in release 1.121](docs/release-1.121.md).
 
 [Client presentation: PDF, PowerPoint and posters](docs/presentation/README.md).
 
-> A Cyrillic extension of [Instrument Serif](https://github.com/Instrument/instrument-serif): Russian and Kazakh, in the Regular and the Italic.
+> A Cyrillic extension of [Instrument Serif](https://github.com/Instrument/instrument-serif): Russian, Kazakh and other Cyrillic alphabets, in the Regular and the Italic.
 
 ![Very Peri Serif: Regular and Italic](docs/img/header.svg)
 
@@ -25,26 +25,27 @@ original, it is made for large sizes.
 
 | | |
 |---|---|
-| [`dist/VeryPeriSerif-1.120.zip`](dist/VeryPeriSerif-1.120.zip) | everything below with the licence, in one archive |
+| [`dist/VeryPeriSerif-1.121.zip`](dist/VeryPeriSerif-1.121.zip) | everything below with the licence, in one archive |
 | [`fonts/ttf`](fonts/ttf) | TrueType, for desktop apps (Windows, macOS, Linux, Figma, Adobe, Office) |
 | [`fonts/otf`](fonts/otf) | OpenType CFF, the same design with cubic outlines (install TTF or OTF, not both) |
 | [`fonts/webfonts`](fonts/webfonts) | WOFF2 and [`very-peri-serif.css`](fonts/webfonts/very-peri-serif.css) for websites |
 | [`docs/specimen`](docs/specimen) | specimen PDF |
 
-Regular and Italic share release **1.120**, dated 24 December 2026: the two upper heads of
-Italic м are closer and the contours of the constructed letters are cleaned of small dents and
-breaks. Drawings, spacing, 41 capital ligatures in `dlig` and upright lowercase forms in Regular
-`ss11` come from [1.119](docs/release-1.119.md). The Latin is unchanged. The author’s own
-Italic м from 1.118 is kept in [`data/italic-author-em`](data/italic-author-em).
-[Changes, checks and limits](docs/release-1.120.md).
+Regular and Italic share release **1.121**, dated 24 December 2026: the Cyrillic spacing is
+levelled to the matching Latin pairs of Instrument Serif, and each style gains 120 characters:
+Cyrillic letters beyond Russian and Kazakh, fractions, superscripts, subscripts, mathematical
+signs and arrows. The drawn letters of 1.120, its 41 capital ligatures in `dlig` and the upright
+lowercase of Regular in `ss11` are kept. The Latin is unchanged. The author’s own Italic м from
+1.118 is kept in [`data/italic-author-em`](data/italic-author-em).
+[Changes, checks and limits](docs/release-1.121.md).
 
 The rounded-arch Cyrillic **л with an exit stroke remains the default in Italic**;
 **ss10** and `aalt` retain its previous diagonal form.
 [The 1.115 change](docs/el-default-1.115.md).
 
-[Renamed installation copy of 1.120](dist/VeryPeriSerif-T1120.zip): two TTFs under
-**Very Peri Serif T1120**, for installation alongside the main family.
-Earlier releases, including 1.117, 1.118 and 1.119, remain archived.
+[Renamed installation copy of 1.121](dist/VeryPeriSerif-T1121.zip): two TTFs under
+**Very Peri Serif T1121**, for installation alongside the main family.
+Earlier releases, including 1.117 to 1.120, remain archived.
 
 [Contour roughness review is ongoing](docs/final-1.113.md): new detectors,
 a complete outline atlas and a candidate queue inspect the current release.
@@ -55,8 +56,11 @@ The rounded Regular д retains its bowl with a quieter lower loop. [Acceptance a
 
 ## Language support
 
-Latin: the 86 languages of Instrument Serif. Cyrillic: **Russian** and **Kazakh**. The alphabets of Bulgarian, Kyrgyz
-and Mongolian are covered too (checked letter by letter); Belarusian, Ukrainian, Serbian, Tatar and Uzbek are not yet.
+Latin: the 86 languages of Instrument Serif. Cyrillic: **Russian** and **Kazakh**, and since 1.121 also Ukrainian,
+Belarusian, Serbian, Macedonian, Bulgarian, Rusyn, Tatar, Bashkir, Kyrgyz, Tajik, Mongolian, Chuvash, Ossetian, Udmurt,
+Komi and others: 66 Cyrillic languages pass the Hyperglot 0.8.1 character and shaping check. That check does not judge
+the drawing, and native readers have not yet reviewed the letters outside Russian and Kazakh. Abkhaz and some rarer
+Cyrillic letters are not included.
 
 ## OpenType features
 
@@ -69,9 +73,12 @@ and Mongolian are covered too (checked letter by letter); Belarusian, Ukrainian,
 | `ss07` `ss08` `ss09` | printed д, alternate т, previous tail style | — |
 | `ss11` | upright lowercase forms | — |
 | `tnum` | tabular lining figures; proportional by default | the same |
-| `locl` | — | Serbian and Macedonian forms of б г д п т |
+| `locl` | Serbian and Macedonian: upright lowercase forms, Serbian б | Serbian and Macedonian forms of г д п т ѓ, Serbian б |
+| `frac` `numr` `dnom` | fractions from digits and a slash | the same |
+| `sups` `subs` `sinf` | superscript and subscript figures | the same |
+| `case` | brackets, guillemets, hyphens, dashes, @ ¡ ¿ raised to the capitals | the same |
 | `dlig` | 41 Cyrillic capital ligatures (НЕ ТЕ АЛ ТТ ОО…) and the native ones | the same |
-| `aalt` `ccmp` `liga` `case` `ordn` `mark` `mkmk` | native Instrument Serif features | native Instrument Serif features |
+| `aalt` `ccmp` `liga` `ordn` `mark` `mkmk` | native Instrument Serif features | native Instrument Serif features |
 
 ## Building
 
@@ -80,8 +87,8 @@ python -m pip install -r requirements.txt -r requirements-quality.txt
 make
 ```
 
-For 1.120, `make family` reproduces both styles from the SHA-pinned masters in
-[`data/release-1.120`](data/release-1.120) and the 1.119 archive through
+For 1.121, `make family` reproduces both styles from the SHA-pinned masters in
+[`data/release-1.121`](data/release-1.121) and the 1.120 archive through
 `tools/refined_release.py`. `make` then checks the family, creates proofs and packages
 `fonts/`, [`docs/qa`](docs/qa) and `dist/`. `latest_pinned` in `data/params.json` keeps
 the download link at 1.117.
@@ -89,6 +96,7 @@ Steps and checks: [font/README.md](font/README.md).
 
 ## Changelog
 
+- 24.12.2026: family 1.121, Cyrillic spacing levelled to the Latin pairs, 120 new characters, fractions and case punctuation, even letter heights at small sizes.
 - 24.12.2026: family 1.120, closer upper heads in Italic м, contours of the constructed letters cleaned, new outline rules in the checks.
 - 23.12.2026: family 1.119, redrawn ә Ә й Й Ф and Italic ж м, softened corners, Cyrillic spacing, capital ligatures in dlig, upright forms in ss11.
 - 23.12.2026: family 1.118, the author’s final Italic м with a round right shoulder; advance, bearings, kerning and all other glyphs retained.

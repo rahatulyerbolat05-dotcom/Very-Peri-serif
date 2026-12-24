@@ -66,9 +66,13 @@ def load(filename):
 def name_for(ch):return f'uni{ord(ch):04X}'
 
 
-def native_kern(font,left,right):
+def native_kern(font,left,right,script=None):
     table=font['GPOS'].table
-    indices=next(r.Feature.LookupListIndex for r in table.FeatureList.FeatureRecord if r.FeatureTag=='kern')
+    records=table.FeatureList.FeatureRecord
+    if script:
+        system=next(r.Script.DefaultLangSys for r in table.ScriptList.ScriptRecord if r.ScriptTag==script)
+        records=[records[i] for i in system.FeatureIndex]
+    indices=next(r.Feature.LookupListIndex for r in records if r.FeatureTag=='kern')
     total=0
     for idx in indices:
         for raw in table.LookupList.Lookup[idx].SubTable:

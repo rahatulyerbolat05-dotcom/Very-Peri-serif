@@ -47,8 +47,8 @@ CSS="""/* Very Peri Serif {version}. SIL Open Font License 1.1, see OFL.txt. */
 README="""Very Peri Serif {version}
 {line}
 
-A Cyrillic extension of Instrument Serif: Russian and Kazakh in the Regular and the Italic.
-Кириллическое расширение Instrument Serif: русский и казахский, начертания Regular и Italic.
+A Cyrillic extension of Instrument Serif: Russian, Kazakh and other Cyrillic alphabets in the Regular and the Italic.
+Кириллическое расширение Instrument Serif: русский, казахский и другие кириллические алфавиты, начертания Regular и Italic.
 Author of the Cyrillic extension / Автор кириллического расширения: {author}.
 
 Install / Установка
@@ -57,8 +57,16 @@ Install / Установка
   Компьютер: установите оба файла из fonts/ttf (или fonts/otf; один формат, не оба).
   Web / сайт: fonts/webfonts, connect very-peri-serif.css.
 
-Versions: Regular {regular}, Italic {italic}. Russian, Kazakh and inherited Latin; designed for display use.
-Версии: Regular {regular}, Italic {italic}. Русский, казахский и исходная латиница; акцидентный шрифт.
+Versions: Regular {regular}, Italic {italic}. Designed for display use.
+Версии: Regular {regular}, Italic {italic}. Акцидентный шрифт.
+Languages: Russian, Kazakh, Ukrainian, Belarusian, Serbian, Macedonian, Bulgarian, Tatar, Bashkir, Kyrgyz, Tajik,
+Mongolian, Chuvash and others; the inherited Latin is unchanged. Letters outside Russian and Kazakh have not yet
+been reviewed by native readers.
+Языки: русский, казахский, украинский, белорусский, сербский, македонский, болгарский, татарский, башкирский,
+киргизский, таджикский, монгольский, чувашский и другие; исходная латиница без изменений. Буквы за пределами
+русского и казахского пока не проверяли носители этих языков.
+Fractions: frac. Superscripts and subscripts: sups, subs, sinf. Punctuation for all-capital text: case.
+Дроби: frac. Верхние и нижние цифры: sups, subs, sinf. Знаки препинания для набора прописными: case.
 Tabular figures: enable tnum. / Табличные цифры: включите tnum.
 Italic arched л is the default; ss10 restores the previous diagonal form.
 Курсивная л с округлой аркой — основная; ss10 включает прежнюю диагональную форму.

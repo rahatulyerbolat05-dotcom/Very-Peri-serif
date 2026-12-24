@@ -5,16 +5,17 @@ This file records the history of this modified version of Instrument Serif, as S
 
 Basic font information
 ----------------------
-Very Peri Serif is a Cyrillic extension of Instrument Serif (Regular and Italic): Russian and Kazakh letters,
-Cyrillic OpenType features (contextual forms, stylistic sets, Serbian and Macedonian italic forms) and the
-punctuation and currency signs these languages need. The Latin of Instrument Serif is kept unchanged.
+Very Peri Serif is a Cyrillic extension of Instrument Serif (Regular and Italic): Russian, Kazakh and other Cyrillic
+letters, Cyrillic OpenType features (contextual forms, stylistic sets, Serbian and Macedonian forms) and the
+punctuation, currency and mathematical signs these languages need. The Latin of Instrument Serif is kept unchanged.
 Licence: SIL Open Font License 1.1 (OFL.txt). No Reserved Font Name is declared.
 
 What was changed against the original
 -------------------------------------
-- Added: 84 Cyrillic letters in Regular and Italic, Cyrillic alternates, tenge, ruble, hryvnia and numero signs,
-  typographic spaces and controls, Latin schwa.
-- Added OpenType: calt, ss01-ss10, locl (Serbian, Macedonian), Cyrillic kerning, a STAT table.
+- Added: 160 Cyrillic letters in Regular and Italic, Cyrillic alternates, tenge, ruble, hryvnia and numero signs,
+  typographic spaces and controls, Latin schwa, fractions, superscripts, subscripts, mathematical signs, arrows.
+- Added OpenType: calt, ss01-ss11, locl (Serbian, Macedonian), dlig capital ligatures, frac, numr, dnom, sups, subs,
+  sinf, case punctuation, tnum, Cyrillic kerning, a STAT table.
 - Renamed: the family is Very Peri Serif; the original name Instrument Serif is not used as a font name.
 - Not changed: the native Latin outlines, spacing and kerning of Instrument Serif.
 - Regular: the Cyrillic de is a modified outline of Cormorant Garamond (SIL OFL 1.1, the same licence; its
@@ -221,3 +222,23 @@ Italic zhe. Two checks of 1.119 that measured nothing are replaced or switched o
 correction in docs/release-1.119.md. The Latin outlines, metrics and kerning are unchanged.
 Built from SHA-pinned masters in data/release-1.120 over the immutable 1.119 archive.
 Not proofed on paper or by a Kazakh-reading designer. See docs/release-1.120.md.
+
+2026-12-24 — Version 1.121 / Italic I045
+-------------------------------------
+Level the Cyrillic spacing. In 1.120 similar pairs stood apart by different amounts; now
+they follow the matching pairs that Instrument Serif sets by hand (Italic Он 71 to 40
+units, native On 41; Regular т-comma 137 to 76, native n-comma 77). 240 pairs of older
+characters change in the Regular and 899 in the Italic, all listed in
+data/release-1.121/kerning-changes.json; 7 and 86 of them apply in Cyrillic text only,
+because their glyphs are shared with the Latin.
+Add 120 characters to each style: 74 Cyrillic letters and 46 signs (fractions,
+superscripts, subscripts, mathematical signs, arrows). 66 Cyrillic languages pass the
+Hyperglot 0.8.1 check, 14 in 1.120; native readers have not reviewed them yet.
+New features frac, numr, dnom, sups, subs, sinf; case for punctuation; locl in the Regular.
+Redraw the hryvnia, ruble, daggers and Latin schwa, and the Italic almost-equal sign.
+Hint the Cyrillic with the unchanged Instrument Serif tables: letter heights that differed
+by up to 0.88 px (lowercase) and 1.36 px (capitals) at 12 px now agree at 12 to 24 px.
+Reverse the contour direction of 68 glyphs without moving a point.
+The Latin outlines, metrics, kerning and hinting are unchanged. Built from SHA-pinned
+masters in data/release-1.121 over the immutable 1.120 archive.
+Not proofed on paper or by a Kazakh-reading designer. See docs/release-1.121.md.

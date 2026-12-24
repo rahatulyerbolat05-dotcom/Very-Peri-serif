@@ -10,12 +10,12 @@
     "Russian/Kazakh PDF text roundtrip"
   ],
   "fonts": {
-    "fonts/ttf/VeryPeriSerif-Regular.ttf": "f7c1aaaf778a977f4c3bdd26982ceaa3c541ac6f0d32ca109869ad478cf80e2b",
-    "fonts/ttf/VeryPeriSerif-Italic.ttf": "f5e71f66fb0ad1689adda4d1f0c020bb53231f06224aad5aef3c5aab0b9d5673",
-    "fonts/otf/VeryPeriSerif-Regular.otf": "b4b36d8a0075a2b6585786bfe4a649518e54117a6c4f5ee990fac9a474c85bd5",
-    "fonts/otf/VeryPeriSerif-Italic.otf": "b7260f94abac42e610b6040858785317b802a52ca51b3db92631a6de19a0c692",
-    "fonts/webfonts/VeryPeriSerif-Regular.woff2": "30ada17f40a2e76d9a2848bfe6d987595baffd265f48d98e9846131ce0a7174d",
-    "fonts/webfonts/VeryPeriSerif-Italic.woff2": "3cf97b3bad04a348d1e722119e941139a82b265777b5d58ab70d75121cd96f37"
+    "fonts/ttf/VeryPeriSerif-Regular.ttf": "eb9fec59821e3bd55cb607be98533cf05cf05121282e24a9cb0789e8e7188979",
+    "fonts/ttf/VeryPeriSerif-Italic.ttf": "058f43aebdedf846d5cf750d25eb2bc87d2bf49e419f98265de3a5a7d9b802f9",
+    "fonts/otf/VeryPeriSerif-Regular.otf": "162f508b390eb80d09f1d8433cf5b1acd0f06a979c947ded0dc5d90cf642d1c8",
+    "fonts/otf/VeryPeriSerif-Italic.otf": "58592d6939f910172ff07ff67a16d3c68842967ab14758291ca9782e0e7cb12e",
+    "fonts/webfonts/VeryPeriSerif-Regular.woff2": "a98aa608521f3810177ac3217961b7d80ea04a1041818d70e7faadd1fba1d1bc",
+    "fonts/webfonts/VeryPeriSerif-Italic.woff2": "64891f4cac9d4491065d65e9b99ec8f8a682abee8022e59eeb6637e6b824414f"
   },
   "results": {
     "results": [
@@ -24,13 +24,16 @@
         "style": "Regular",
         "status": "loaded",
         "widths": [
-          1068.7340087890625,
-          843.1986083984375,
-          723.3265991210938,
+          1071.2940673828125,
+          834.75048828125,
+          726.3346557617188,
           992.38232421875,
           415.231201171875,
           470.2711486816406,
-          568.7670288085938
+          568.7670288085938,
+          925.8223876953125,
+          970.17431640625,
+          670.65478515625
         ]
       },
       {
@@ -39,12 +42,15 @@
         "status": "loaded",
         "widths": [
           1143.93408203125,
-          909.1824340820312,
+          906.6223754882812,
           746.8787231445312,
           1040.126220703125,
           420.47930908203125,
           484.9270935058594,
-          585.4070434570312
+          585.4070434570312,
+          982.8462524414062,
+          1012.4141845703125,
+          673.5347900390625
         ]
       },
       {
@@ -52,13 +58,16 @@
         "style": "Regular",
         "status": "loaded",
         "widths": [
-          1068.7340087890625,
-          843.1986083984375,
-          723.3265991210938,
+          1071.2940673828125,
+          834.75048828125,
+          726.3346557617188,
           992.38232421875,
           415.231201171875,
           470.2711486816406,
-          568.7670288085938
+          568.7670288085938,
+          925.8223876953125,
+          970.17431640625,
+          670.65478515625
         ]
       },
       {
@@ -67,12 +76,15 @@
         "status": "loaded",
         "widths": [
           1143.93408203125,
-          909.1824340820312,
+          906.6223754882812,
           746.8787231445312,
           1040.126220703125,
           420.47930908203125,
           484.9270935058594,
-          585.4070434570312
+          585.4070434570312,
+          982.8462524414062,
+          1012.4141845703125,
+          673.5347900390625
         ]
       },
       {
@@ -80,13 +92,16 @@
         "style": "Regular",
         "status": "loaded",
         "widths": [
-          1068.7340087890625,
-          843.1986083984375,
-          723.3265991210938,
+          1071.2940673828125,
+          834.75048828125,
+          726.3346557617188,
           992.38232421875,
           415.231201171875,
           470.2711486816406,
-          568.7670288085938
+          568.7670288085938,
+          925.8223876953125,
+          970.17431640625,
+          670.65478515625
         ]
       },
       {
@@ -95,12 +110,15 @@
         "status": "loaded",
         "widths": [
           1143.93408203125,
-          909.1824340820312,
+          906.6223754882812,
           746.8787231445312,
           1040.126220703125,
           420.47930908203125,
           484.9270935058594,
-          585.4070434570312
+          585.4070434570312,
+          982.8462524414062,
+          1012.4141845703125,
+          673.5347900390625
         ]
       }
     ],
@@ -139,10 +157,12 @@
       "Қазақ тілі: жаңбыр, үміт, ұлы, өмір.": 2,
       "глина город дорога · гүл ертеңгі": 2,
       "дело вода дождь · ғылым ғарыш ағаш тоғыз": 2,
-      "моя · яркая · земля": 2
+      "моя · яркая · земля": 2,
+      "Їжак, ґанок · Ўсё добра · Љубав, њива, ђак": 2,
+      "Җиңү көне · Ҡурай, ҫәскә · Ҷаҳон, ӯро · Ӗмӗр": 2
     },
     "pdf_text_roundtrip": true,
-    "pdf_font_table": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nAAAAAA+Inter-Bold                    Type 3            Custom           yes yes yes      4  0\nAAAAAA+Inter-Bold                    Type 3            Custom           yes yes yes      5  0\nAAAAAA+Inter-Bold                    Type 3            Custom           yes yes yes      6  0\nAAAAAA+Inter-Bold                    Type 3            Custom           yes yes yes      7  0\nAAAAAA+Inter-Bold                    Type 3            Custom           yes yes yes      8  0\nBAAAAA+VeryPeriSerif-Regular         CID TrueType      Identity-H       yes yes yes      9  0\nAAAAAA+Inter-Bold                    Type 3            Custom           yes yes yes     10  0\nCAAAAA+VeryPeriSerif-Italic          CID TrueType      Identity-H       yes yes yes     13  0\nAAAAAA+Inter-Bold                    Type 3            Custom           yes yes yes     14  0\n"
+    "pdf_font_table": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nAAAAAA+Inter-Bold                    Type 3            Custom           yes yes yes      4  0\nAAAAAA+Inter-Bold                    Type 3            Custom           yes yes yes      5  0\nAAAAAA+Inter-Bold                    Type 3            Custom           yes yes yes      6  0\nAAAAAA+Inter-Bold                    Type 3            Custom           yes yes yes      7  0\nAAAAAA+Inter-Bold                    Type 3            Custom           yes yes yes      8  0\nBAAAAA+VeryPeriSerif-Regular         CID TrueType      Identity-H       yes yes yes      9  0\nAAAAAA+Inter-Bold                    Type 3            Custom           yes yes yes     12  0\nCAAAAA+VeryPeriSerif-Italic          CID TrueType      Identity-H       yes yes yes     13  0\nAAAAAA+Inter-Bold                    Type 3            Custom           yes yes yes     16  0\n"
   },
   "failed": 0,
   "not_tested": [

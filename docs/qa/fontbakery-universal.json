@@ -3980,7 +3980,7 @@
                         {
                             "message": {
                                 "code": "contour-count",
-                                "message": "This check inspects the glyph outlines and detects the total number of contours in each of them. The expected values are infered from the typical ammounts of contours observed in a large collection of reference font families. The divergences listed below may simply indicate a significantly different design on some of your glyphs. On the other hand, some of these may flag actual bugs in the font such as glyphs mapped to an incorrect codepoint. Please consider reviewing the design and codepoint assignment of these to make sure they are correct.\n\nThe following glyphs do not have the recommended number of contours:\n\n\t- Glyph name: aogonek\tContours detected: 3\tExpected: 2\n\n\t- Glyph name: eogonek\tContours detected: 3\tExpected: 2\n\n\t- Glyph name: Uogonek\tContours detected: 2\tExpected: 1\n\n\t- Glyph name: uogonek\tContours detected: 2\tExpected: 1\n\n\t- Glyph name: uni043A\tContours detected: 2\tExpected: 1\n\n\t- Glyph name: Uogonek\tContours detected: 2\tExpected: 1\n\n\t- Glyph name: aogonek\tContours detected: 3\tExpected: 2\n\n\t- Glyph name: eogonek\tContours detected: 3\tExpected: 2\n\n\t- Glyph name: uni043A\tContours detected: 2\tExpected: 1\n\n\t- Glyph name: uogonek\tContours detected: 2\tExpected: 1\n"
+                                "message": "This check inspects the glyph outlines and detects the total number of contours in each of them. The expected values are infered from the typical ammounts of contours observed in a large collection of reference font families. The divergences listed below may simply indicate a significantly different design on some of your glyphs. On the other hand, some of these may flag actual bugs in the font such as glyphs mapped to an incorrect codepoint. Please consider reviewing the design and codepoint assignment of these to make sure they are correct.\n\nThe following glyphs do not have the recommended number of contours:\n\n\t- Glyph name: aogonek\tContours detected: 3\tExpected: 2\n\n\t- Glyph name: eogonek\tContours detected: 3\tExpected: 2\n\n\t- Glyph name: Uogonek\tContours detected: 2\tExpected: 1\n\n\t- Glyph name: uogonek\tContours detected: 2\tExpected: 1\n\n\t- Glyph name: uni043A\tContours detected: 2\tExpected: 1\n\n\t- Glyph name: uni045C\tContours detected: 3\tExpected: 2\n\n\t- Glyph name: uni049D\tContours detected: 2\tExpected: 1\n\n\t- Glyph name: uni04A1\tContours detected: 2\tExpected: 1\n\n\t- Glyph name: Uogonek\tContours detected: 2\tExpected: 1\n\n\t- Glyph name: aogonek\tContours detected: 3\tExpected: 2\n\n\t- 6 more.\n\nUse -F or --full-lists to disable shortening of long lists.\n"
                             },
                             "status": "WARN"
                         }
@@ -4770,7 +4770,7 @@
                         {
                             "message": {
                                 "code": "size-impact",
-                                "message": "Hinting filesize impact:\n\n |               | build/release/VeryPeriSerif-Regular.ttf     |\n |:------------- | ---------------:|\n | Dehinted Size | 333.4kb |\n | Hinted Size   | 349.6kb   |\n | Increase      | 16.2kb      |\n | Change        | 4.8 %  |\n"
+                                "message": "Hinting filesize impact:\n\n |               | build/release/VeryPeriSerif-Regular.ttf     |\n |:------------- | ---------------:|\n | Dehinted Size | 535.5kb |\n | Hinted Size   | 564.6kb   |\n | Increase      | 29.1kb      |\n | Change        | 5.4 %  |\n"
                             },
                             "status": "INFO"
                         }
@@ -4802,7 +4802,7 @@
                         {
                             "message": {
                                 "code": "size-impact",
-                                "message": "Hinting filesize impact:\n\n |               | build/release/VeryPeriSerif-Italic.ttf     |\n |:------------- | ---------------:|\n | Dehinted Size | 200.2kb |\n | Hinted Size   | 218.3kb   |\n | Increase      | 18.2kb      |\n | Change        | 9.1 %  |\n"
+                                "message": "Hinting filesize impact:\n\n |               | build/release/VeryPeriSerif-Italic.ttf     |\n |:------------- | ---------------:|\n | Dehinted Size | 407.6kb |\n | Hinted Size   | 438.5kb   |\n | Increase      | 30.9kb      |\n | Change        | 7.6 %  |\n"
                             },
                             "status": "INFO"
                         }

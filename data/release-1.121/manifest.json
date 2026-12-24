@@ -1,0 +1,239 @@
+{
+ "version": "1.121",
+ "date": "2026-12-24",
+ "baseline_version": "1.120",
+ "baseline_archive": "dist/VeryPeriSerif-1.120.zip",
+ "baseline_sha256": "dc1e0c50508bbacdf859fbccab0e965e0d6c6084e6fa2c2f17b6aa82f62aff69",
+ "masters": {
+  "Regular": {
+   "path": "data/release-1.121/masters/Regular.ttf",
+   "sha256": "870ec9e690fe0c4bc6ea3922fb3a45ebc667723a0ed43aab61c74bf7a6de6955"
+  },
+  "Italic": {
+   "path": "data/release-1.121/masters/Italic.ttf",
+   "sha256": "8f0da815c2cb9e6b259e9f79e42ef453bf54a07f02efae212bc97a813f90ada5"
+  }
+ },
+ "native_cyrillic_clones": {
+  "uni0412": "B",
+  "uni041C": "M",
+  "uni041D": "H",
+  "uni0420": "P",
+  "uni0425": "X",
+  "uni0430": "a",
+  "uni0435": "e",
+  "uni0440": "p",
+  "uni0442": "m",
+  "uni0445": "x",
+  "uni04BB": "h",
+  "uni0434.ss02": "eth",
+  "uni0430.ss01": "a.ss01",
+  "uni0435.ss01": "e.ss01",
+  "uni0434.locl": "g",
+  "uni0434.locl.ss01": "g.ss01"
+ },
+ "new_characters": ["U+00A4", "U+00A6", "U+00AC", "U+00B1", "U+00B2", "U+00B3", "U+00B5", "U+00B9", "U+00BC", "U+00BD", "U+00BE", "U+0192", "U+0400", "U+0402", "U+0403", "U+0404", "U+0405", "U+0407", "U+0408", "U+0409", "U+040A", "U+040B", "U+040C", "U+040E", "U+040F", "U+0450", "U+0452", "U+0453", "U+0454", "U+0455", "U+0457", "U+0458", "U+0459", "U+045A", "U+045B", "U+045C", "U+045E", "U+045F", "U+0490", "U+0491", "U+0494", "U+0495", "U+0496", "U+0497", "U+0498", "U+0499", "U+049C", "U+049D", "U+04A0", "U+04A1", "U+04A4", "U+04A5", "U+04AA", "U+04AB", "U+04B2", "U+04B3", "U+04B6", "U+04B7", "U+04B8", "U+04B9", "U+04C0", "U+04CF", "U+04D0", "U+04D1", "U+04D4", "U+04D5", "U+04D6", "U+04D7", "U+04DC", "U+04DD", "U+04DE", "U+04DF", "U+04E2", "U+04E3", "U+04E4", "U+04E5", "U+04E6", "U+04E7", "U+04EE", "U+04EF", "U+04F0", "U+04F1", "U+04F2", "U+04F3", "U+04F4", "U+04F5", "U+2044", "U+2070", "U+2074", "U+2075", "U+2076", "U+2077", "U+2078", "U+2079", "U+2080", "U+2081", "U+2082", "U+2083", "U+2084", "U+2085", "U+2086", "U+2087", "U+2088", "U+2089", "U+2153", "U+2154", "U+2190", "U+2191", "U+2192", "U+2193", "U+2194", "U+2195", "U+2196", "U+2197", "U+2198", "U+2199", "U+221E", "U+2260", "U+2264", "U+2265"],
+ "new_glyphs": {
+  "Regular": ["uni0404", "uni0454", "uni0490", "uni0491", "uni0402", "uni0452", "uni040B", "uni045B", "uni0409", "uni0459", "uni040A", "uni045A", "uni040F", "uni045F", "uni0496", "uni0497", "uni04B2", "uni04B3", "uni04B6", "uni04B7", "uni04A0", "uni04A1", "uni04A4", "uni04A5", "uni0494", "uni0495", "uni049C", "uni049D", "uni04B8", "uni04B9", "uni049D.ss11", "uni04B9.ss11", "uni0459.ss11", "uni045A.ss11", "uni045F.ss11", "uni04B7.ss11", "uni04A1.ss11", "uni04A5.ss11", "uni0498", "uni0499", "uni04AA", "uni04AB", "uni0408", "uni0458", "uni0405", "uni0455", "uni04C0", "uni04CF", "uni04D4", "uni04D5", "uni0400", "uni0450", "uni0403", "uni0453", "uni040C", "uni045C", "uni04E2", "uni04E3", "uni04EE", "uni04EF", "uni04DC", "uni04DD", "uni04DE", "uni04DF", "uni04E4", "uni04E5", "uni04E6", "uni04E7", "uni04F0", "uni04F1", "uni04F2", "uni04F3", "uni04F4", "uni04F5", "uni04D0", "uni04D1", "uni04D6", "uni04D7", "uni0407", "uni0457", "uni045C.ss11", "uni04E3.ss11", "uni04E5.ss11", "uni04F5.ss11", "uni0450.ss01", "uni04D1.ss01", "uni04D7.ss01", "uni04AB.ss01", "uni040E", "uni045E", "uni0431.srb", "florin", "uni0308.narrow", "uni0308.narrowcase", "uni00B1", "uni2260", "uni2264", "uni2265", "uni00AC", "uni00A6", "uni221E", "uni00A4", "uni00B5", "fraction", "uni2070", "uni00B9", "uni00B2", "uni00B3", "uni2074", "uni2075", "uni2076", "uni2077", "uni2078", "uni2079", "uni2190", "uni2192", "uni2194", "uni2191", "uni2193", "uni2195", "uni2197", "uni2198", "uni2199", "uni2196", "zero.dnom", "uni2080", "one.dnom", "uni2081", "two.dnom", "uni2082", "three.dnom", "uni2083", "four.dnom", "uni2084", "five.dnom", "uni2085", "six.dnom", "uni2086", "seven.dnom", "uni2087", "eight.dnom", "uni2088", "nine.dnom", "uni2089", "uni00BC", "uni00BD", "uni00BE", "uni2153", "uni2154", "hyphen.case", "endash.case", "emdash.case", "uni2015.case", "guillemotleft.case", "guillemotright.case", "guilsinglleft.case", "guilsinglright.case", "exclamdown.case", "questiondown.case", "at.case", "parenleft.case", "parenright.case", "bracketleft.case", "bracketright.case", "braceleft.case", "braceright.case", "uni2010.case", "uni2011.case"],
+  "Italic": ["uni0404", "uni0454", "uni0490", "uni0491", "uni0402", "uni0452", "uni040B", "uni0409", "uni0459", "uni040A", "uni045A", "uni040F", "uni045F", "uni0496", "uni0497", "uni04B2", "uni04B3", "uni04B6", "uni04B7", "uni04A0", "uni04A1", "uni04A4", "uni04A5", "uni0494", "uni0495", "uni049C", "uni04B8", "uni04B9", "uni049D", "uni0498", "uni0499", "uni0403", "uni040C", "uni045C", "uni04E2", "uni04EE", "uni04EF", "uni04DC", "uni04DD", "uni04DE", "uni04DF", "uni04E4", "uni04F0", "uni04F2", "uni04F3", "uni04F4", "uni04F5", "uni04D6", "uni04D7", "uni0453", "uni0453.locl", "uni04D7.ss01", "uni040E", "uni045E", "uni0431.srb", "florin", "uni0308.narrow", "uni0308.narrowcase", "uni0407", "uni0457", "uni00B1", "uni2260", "uni2264", "uni2265", "uni00AC", "uni00A6", "uni221E", "uni00A4", "uni00B5", "fraction", "uni2070", "uni00B9", "uni00B2", "uni00B3", "uni2074", "uni2075", "uni2076", "uni2077", "uni2078", "uni2079", "uni2190", "uni2192", "uni2194", "uni2191", "uni2193", "uni2195", "uni2197", "uni2198", "uni2199", "uni2196", "zero.dnom", "uni2080", "one.dnom", "uni2081", "two.dnom", "uni2082", "three.dnom", "uni2083", "four.dnom", "uni2084", "five.dnom", "uni2085", "six.dnom", "uni2086", "seven.dnom", "uni2087", "eight.dnom", "uni2088", "nine.dnom", "uni2089", "uni00BC", "uni00BD", "uni00BE", "uni2153", "uni2154", "hyphen.case", "endash.case", "emdash.case", "guillemotleft.case", "guillemotright.case", "guilsinglleft.case", "guilsinglright.case", "exclamdown.case", "questiondown.case", "at.case", "parenleft.case", "parenright.case", "bracketleft.case", "bracketright.case", "braceleft.case", "braceright.case"]
+ },
+ "changed_glyphs": {
+  "Regular": ["uni018F", "uni0259", "uni2020", "uni2021", "uni20B4", "uni20BD"],
+  "Italic": ["uni018F", "uni0259", "uni2020", "uni2021", "uni20B4", "uni20BD", "uni2248"]
+ },
+ "reoriented_glyphs": {
+  "Regular": ["uni0418_uni0411", "uni0418_uni0412", "uni0418_uni0415", "uni0418_uni0420", "uni041D_uni0411", "uni041D_uni0412", "uni041D_uni0415", "uni041D_uni0420", "uni041F_uni0411", "uni041F_uni0412", "uni041F_uni0415", "uni041F_uni041A", "uni041F_uni0420", "uni041F_uni049A", "uni0422_uni0415", "uni0422_uni0418", "uni0422_uni041A", "uni0422_uni041D", "uni0422_uni0420", "uni0422_uni0422", "uni0422_uni0423", "uni0422_uni049A", "uni0422_uni04A2", "uni0422_uni04AE", "uni0432.ss11", "uni043A.flag.ss11", "uni043A.short.flag.ss11", "uni043A.short.ss11", "uni043A.ss11", "uni0447.ss11", "uni044A.ss11", "uni044B.ss11", "uni044C.ss11", "uni049B.alternate.ss11", "uni049B.alternate.tail_old.ss11", "uni049B.context.ss11", "uni049B.context.tail_old.ss11", "uni049B.ss11", "uni049B.tail_old.ss11"],
+  "Italic": ["T_E", "T_K", "T_T", "T_uni0418", "T_uni041D", "T_uni0420", "T_uni0423", "T_uni049A", "T_uni04A2", "T_uni04AE", "uni0418_E", "uni0418_uni0411", "uni0418_uni0412", "uni041D_E", "uni041D_uni0412", "uni041D_uni0420", "uni041F_E", "uni041F_K", "uni041F_uni0411", "uni041F_uni0412", "uni041F_uni049A", "uni0434", "uni0439", "uni043B.ss10", "uni0442.srb", "uni0447", "uni0448", "uni044D", "uni04AF"]
+ },
+ "changed_advances": {
+  "Regular": ["uni0259"],
+  "Italic": ["uni0259"]
+ },
+ "italic_em": {
+  "advance": 559,
+  "lsb": 12,
+  "head_gap": 132,
+  "gap_to_left_counter": 1.5
+ },
+ "kerning": {
+  "changes": "data/release-1.121/kerning-changes.json",
+  "sha256": "8a6018ffe4ac02966ab8027186aba63da2f7f0f8b76ec2d5be30c41c519877a4",
+  "matrices": {
+   "Regular": {
+    "latn": {"changed_pairs": 643, "sha256": "5a6dda9a06824f75593382fef294ce23142cd1252c1f5415e219c9fb781aa712"},
+    "cyrl": {"changed_pairs": 650, "sha256": "9c0f47b159b4134d3f9eca0009777439cee54d6590f48c93cd091ef3ba32146c"}
+   },
+   "Italic": {
+    "latn": {"changed_pairs": 976, "sha256": "5e3e60b8b4797617daf0af61373bff515ce1d9699c7d0797cdad9aa4c307f407"},
+    "cyrl": {"changed_pairs": 1054, "sha256": "388bdc0fd376eb033b19006c1e4bf7669a6376dad07a16fd38faca2fc76d81dd"}
+   }
+  }
+ },
+ "spacing": {
+  "Regular": [["n,", 3, "т, я, ч, ы, қ,"], ["n.", 3, "т. я. ч. ы. қ."], ["o,", 3, "ь, ъ, ю,"], ["p,", 3, "в, р,"], ["o-", 3, "э- ю- ө-"], ["Ка", 3, "Қа"], ["От", 3, "Эт Өт"], ["Он", 5, "Эн Өн"], [30, 3, "Га Го Гә Гө Ғо Ға Гл"], [30, 3, "ки кн"], [47, 3, "оз өз"], [57, 3, "гл"], ["кр", 3, "кш"]],
+  "Italic": [["o-", 3, "э- ю- ө-"], ["x-", 3, "х- ж-"], ["On", 4, "Он Ой Өт Әк Ок Өн Эн"], ["ay", 3, "ач ич"], ["ту", 10, "ну му лу гу"], ["ож", 5, "уж дж рж"], ["Во", 3, "Вө"], ["Гн", 3, "Ғы Гы"], ["Тн", 3, "Ты"], [112, 3, "д,"], [79, 3, "Қа"], [49, 3, "Кн Кы"]]
+ },
+ "shaping": [{"text": "1/2", "features": ["frac"], "language": "ru", "glyphs": {"Regular": ["uni00B9", "fraction", "two.dnom"], "Italic": ["uni00B9", "fraction", "two.dnom"]}}, {"text": "13/25", "features": ["frac"], "language": "ru", "glyphs": {"Regular": ["uni00B9", "uni00B3", "fraction", "two.dnom", "five.dnom"], "Italic": ["uni00B9", "uni00B3", "fraction", "two.dnom", "five.dnom"]}}, {"text": "1⁄2", "features": [], "language": "ru", "glyphs": {"Regular": ["uni00B9", "fraction", "two.dnom"], "Italic": ["uni00B9", "fraction", "two.dnom"]}}, {"text": "м23", "features": ["sups"], "language": "ru", "glyphs": {"Regular": ["uni043C", "uni00B2", "uni00B3"], "Italic": ["uni043C", "uni00B2", "uni00B3"]}}, {"text": "Н2О", "features": ["subs"], "language": "ru", "glyphs": {"Regular": ["uni041D", "uni2082", "uni041E"], "Italic": ["uni041D", "uni2082", "O"]}}, {"text": "H2O", "features": ["sinf"], "language": "en", "glyphs": {"Regular": ["H", "uni2082", "O"], "Italic": ["H", "uni2082", "O"]}}, {"text": "123", "features": ["numr"], "language": "ru", "glyphs": {"Regular": ["uni00B9", "uni00B2", "uni00B3"], "Italic": ["uni00B9", "uni00B2", "uni00B3"]}}, {"text": "123", "features": ["dnom"], "language": "ru", "glyphs": {"Regular": ["one.dnom", "two.dnom", "three.dnom"], "Italic": ["one.dnom", "two.dnom", "three.dnom"]}}, {"text": "«А-Б»", "features": ["case"], "language": "ru", "glyphs": {"Regular": ["guillemotleft.case", "uni0410", "hyphen.case", "uni0411", "guillemotright.case"], "Italic": ["guillemotleft.case", "A", "hyphen.case", "uni0411", "guillemotright.case"]}}, {"text": "(1)@¿¡—–[2]{3}‹›", "features": ["case"], "language": "ru", "glyphs": {"Regular": ["parenleft.case", "one", "parenright.case", "at.case", "questiondown.case", "exclamdown.case", "emdash.case", "endash.case", "bracketleft.case", "two", "bracketright.case", "braceleft.case", "three", "braceright.case", "guilsinglleft.case", "guilsinglright.case"], "Italic": ["parenleft.case", "one", "parenright.case", "at.case", "questiondown.case", "exclamdown.case", "emdash.case", "endash.case", "bracketleft.case", "two", "bracketright.case", "braceleft.case", "three", "braceright.case", "guilsinglleft.case", "guilsinglright.case"]}}, {"text": "бгдпт", "features": [], "language": "sr", "glyphs": {"Regular": ["uni0431.srb", "uni0433", "uni0434.ss11", "uni043F.ss11", "uni0442.ss08"], "Italic": ["uni0431.srb", "imacron", "uni0434.locl", "umacron", "uni0442.srb"]}}, {"text": "гдѓ", "features": [], "language": "mk", "glyphs": {"Regular": ["uni0433", "uni0434.ss11", "uni0453"], "Italic": ["imacron", "uni0434.locl", "uni0453.locl"]}}, {"text": "Ґєї", "features": [], "language": "uk", "glyphs": {"Regular": ["uni0490", "uni0454", "uni0457"], "Italic": ["uni0490", "uni0454", "uni0457"]}}, {"text": "Ӏӏ", "features": [], "language": "ru", "glyphs": {"Regular": ["uni04C0", "uni04CF"], "Italic": ["I", "I"]}}],
+ "pixel_heights": {
+  "sizes": {
+   "12": [7, 10],
+   "13": [7, 10],
+   "14": [8, 11],
+   "15": [8, 11],
+   "16": [8, 11],
+   "17": [9, 13],
+   "18": [9, 13],
+   "19": [10, 14],
+   "20": [10, 14],
+   "21": [11, 15],
+   "22": [11, 15],
+   "23": [12, 17],
+   "24": [13, 18]
+  },
+  "lowercase": "аеосухвгджзиклмнптцчшщъыьэюяәғқңөұүєљњџѕҡҙҫҷҳ",
+  "capitals": "АБВГДЕЖЗИКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯӘҒҚҢӨҰҮҺІЄЉЊЏЈЅҠҘҪҶҲ",
+  "tolerance": 0.1
+ },
+ "native_contacts": {
+  "Regular": [],
+  "Italic": ["ХҲ", "ҠХ", "ҠҲ", "ҲХ", "ҲҲ"]
+ },
+ "cyrillic_languages": ["abq", "ady", "agx", "alt", "ani", "aqc", "atv", "ava", "azj", "bak", "bdk", "bel", "bul", "bxm", "bxr", "bxu", "che", "chv", "cji", "cjs", "cnr", "crh", "dar", "ddo", "dng", "ess", "inh", "jct", "jdt", "kap", "kaz", "kbd", "kdr", "khk", "kir", "kjj", "koi", "kpv", "krc", "kum", "lbe", "lez", "mdf", "mhr", "mkd", "myv", "nog", "oss", "rue", "rus", "rut", "sah", "sgh", "srp", "tab", "tat", "tgk", "tkr", "ttt", "tyv", "udi", "udm", "ukr", "uum", "xal", "yux"],
+ "outline_exceptions": {
+  "Regular": {
+   "dents": {
+    "uni042D": [[36, 614, 9]],
+    "uni0432": [[137, 509, 16]],
+    "uni0436": [[297, 295, 7], [400, 23, 6]],
+    "uni04D8": [[146, 613, 7]],
+    "uni04A3": [[424, -57, 6]],
+    "uni0427_uni0415": [[317, 691, 7]],
+    "uni04B7": [[377, -57, 6]],
+    "uni00B3": [[63, 518, 6]],
+    "uni2075": [[193, 726, 10]],
+    "uni2077": [[37, 671, 9]]
+   },
+   "breaks": {},
+   "tilted": {
+    "uni0404": [[428, 682, 3], [440, 201, 3]],
+    "uni0454": [[298, 476, 2]]
+   },
+   "corners": {
+    "uni20B8": [[195, 600, 90], [266, 600, 90]],
+    "uni20BD": [[89, 210, 90], [89, 240, 90], [89, 326, 90], [89, 351, 90], [160, 240, 90], [160, 210, 90]],
+    "uni20B4": [[91, 300, 126], [117, 330, 47], [187, 390, 145], [226, 420, 40], [319, 420, 129], [293, 390, 47], [223, 330, 145], [184, 300, 40]],
+    "uni2020": [[148, 491, 95], [149, 505, 91], [161, 505, 89], [162, 491, 98]],
+    "uni2021": [[149, 193, 89], [148, 207, 96], [148, 513, 94], [149, 527, 91], [161, 527, 89], [162, 513, 96], [162, 207, 94], [161, 193, 88]],
+    "uniFFFD": [[375, 730, 90], [740, 365, 90], [375, 0, 90], [10, 365, 90], [310, 495, 90], [340, 495, 90], [360, 345, 90], [390, 345, 90]],
+    "uni0410_uni041B": [[213, 561, 32], [206, 561, 31]],
+    "uni041B_uni0410": [[589, 561, 32], [582, 561, 31]],
+    "uni0410_uni0410": [[213, 561, 32], [206, 561, 31], [656, 561, 32], [649, 561, 31]],
+    "uni0410_uni041D": [[213, 561, 32], [206, 561, 31]],
+    "uni041D_uni0410": [[708, 561, 32], [701, 561, 31]],
+    "uni0410_uni041A": [[213, 561, 32], [206, 561, 31]],
+    "uni041A_uni0410": [[697, 561, 32], [690, 561, 31]],
+    "uni0410_uni041C": [[213, 561, 32], [206, 561, 31]],
+    "uni041C_uni0410": [[832, 561, 32], [825, 561, 31]],
+    "uni0410_uni0425": [[213, 561, 32], [206, 561, 31]],
+    "uni0425_uni0410": [[708, 561, 32], [701, 561, 31]],
+    "uni0452": [[74, 578, 90], [74, 606, 90], [142, 606, 90], [142, 578, 90]],
+    "uni049C": [[191, 399, 32], [219, 444, 147], [219, 335, 152], [191, 346, 148]],
+    "uni049D": [[175, 266, 135], [201, 331, 137], [201, 265, 153]],
+    "uni04B8": [[246, 361, 78], [218, 358, 87], [218, 400, 98], [246, 399, 98]],
+    "uni04B9": [[207, 238, 63], [181, 227, 108], [181, 267, 90], [207, 273, 112]],
+    "uni049D.ss11": [[175, 266, 135], [201, 331, 137], [201, 265, 153]],
+    "uni04B9.ss11": [[207, 238, 63], [181, 227, 108], [181, 267, 90], [207, 273, 112]],
+    "uni00B1": [[248, 394, 90], [248, 428, 90], [284, 428, 90], [284, 394, 90]],
+    "uni2260": [[198, 254, 113], [212, 288, 67], [281, 454, 113], [295, 488, 67], [333, 488, 113], [319, 454, 67], [250, 288, 113], [235, 254, 67]],
+    "uni2264": [[107, 423, 139]],
+    "uni2265": [[424, 423, 139]],
+    "uni00A4": [[114, 280, 77], [114, 424, 75], [138, 448, 88], [282, 448, 88], [306, 424, 75], [306, 280, 77], [282, 256, 88], [138, 256, 88]],
+    "uni2190": [[126, 388, 139], [126, 354, 139]],
+    "uni2192": [[531, 354, 139], [529, 388, 139]],
+    "uni2194": [[126, 388, 139], [587, 388, 139], [587, 354, 139], [126, 354, 139]],
+    "uni2191": [[159, 609, 139], [193, 610, 139]],
+    "uni2193": [[159, 111, 139], [193, 111, 139]],
+    "uni2195": [[160, 80, 139], [160, 640, 139], [193, 640, 139], [193, 81, 139]],
+    "uni2197": [[416, 500, 139], [392, 525, 139]],
+    "uni2198": [[392, 217, 139], [418, 241, 139]],
+    "uni2199": [[96, 242, 139], [121, 217, 139]],
+    "uni2196": [[96, 500, 139], [121, 525, 139]]
+   },
+   "doubles": {}
+  },
+  "Italic": {
+   "dents": {
+    "uni0414": [[525, 38, 11]],
+    "uni042D": [[144, 613, 8]],
+    "uni04D8": [[222, 613, 8]],
+    "uni049A": [[288, -130, 7]],
+    "uni044A": [[57, 444, 10]],
+    "uni049B": [[385, -3, 7]],
+    "uni2116": [[118, 24, 6]],
+    "uni043B.ss10": [[19, 14, 6]],
+    "uni041C_E": [[557, 695, 8]],
+    "uni041C_uni0420": [[557, 695, 8]],
+    "uni041F_K": [[438, 28, 7]],
+    "uni041F_uni049A": [[594, -147, 7], [440, 28, 9]],
+    "T_uni049A": [[672, -147, 7]],
+    "uni045F": [[111, -9, 10]],
+    "uni0496": [[534, -130, 7]],
+    "uni04B2": [[298, -130, 7]],
+    "uni2075": [[299, 726, 8]],
+    "uni2077": [[134, 671, 6]]
+   },
+   "breaks": {
+    "uni0433": [[286, 169, 4.1]]
+   },
+   "tilted": {
+    "uni041D_E": [[583, 252, 1]],
+    "uni0418_E": [[592, 252, 1]],
+    "uni041C_E": [[246, 26, 10], [305, 690, 6], [705, 252, 1]],
+    "uni041C_uni0420": [[246, 26, 10], [305, 690, 6]],
+    "uni041F_E": [[592, 252, 1]],
+    "uni0427_E": [[532, 252, 1]],
+    "T_E": [[668, 252, 1]],
+    "A_uni041B": [[293, 67, 2], [350, 714, 11], [290, 295, 2]],
+    "uni041B_A": [[786, 714, 11], [729, 67, 2], [726, 295, 2]],
+    "A_A": [[350, 714, 11], [794, 714, 11], [737, 67, 2], [293, 67, 2], [290, 295, 2], [734, 295, 2]],
+    "A_uni041D": [[350, 714, 11], [293, 67, 2], [290, 295, 2]],
+    "uni041D_A": [[844, 714, 11], [787, 67, 2], [784, 295, 2]],
+    "A_K": [[350, 714, 11], [293, 67, 2], [290, 295, 2]],
+    "K_A": [[837, 714, 11], [780, 67, 2], [777, 295, 2]],
+    "A_uni041C": [[350, 714, 11], [718, 690, 6], [659, 26, 10], [293, 67, 2], [290, 295, 2]],
+    "uni041C_A": [[246, 26, 10], [305, 690, 6], [969, 714, 11], [912, 67, 2], [909, 295, 2]],
+    "A_uni0425": [[350, 714, 11], [293, 67, 2], [290, 295, 2]],
+    "uni0425_A": [[845, 714, 11], [788, 67, 2], [785, 295, 2]]
+   },
+   "corners": {
+    "uniFFFD": [[375, 730, 90], [740, 365, 90], [375, 0, 90], [10, 365, 90], [310, 495, 90], [340, 495, 90], [360, 345, 90], [390, 345, 90]],
+    "uni2020": [[217, 491, 82], [202, 491, 110], [206, 505, 77], [219, 505, 101]],
+    "uni2021": [[222, 513, 80], [151, 207, 106], [147, 193, 76], [134, 193, 101], [137, 207, 83], [207, 513, 108], [211, 527, 74], [224, 527, 101]],
+    "uni20B4": [[118, 300, 130], [147, 330, 44], [222, 390, 147], [265, 420, 37], [354, 420, 132], [325, 390, 44], [250, 330, 147], [207, 300, 37]],
+    "uni20B8": [[275, 600, 103], [346, 600, 77]],
+    "uni20BD": [[79, 210, 103], [86, 240, 77], [106, 326, 103], [111, 351, 77], [157, 240, 103], [150, 210, 77]],
+    "uni0452": [[139, 578, 103], [145, 606, 77], [211, 606, 103], [205, 578, 77]],
+    "uni049C": [[262, 442, 153], [242, 357, 141], [212, 342, 152]],
+    "uni04B8": [[259, 362, 68], [231, 359, 103], [240, 399, 93], [268, 398, 113]],
+    "uni04B9": [[236, 235, 46], [207, 225, 115], [217, 267, 77], [244, 271, 116]],
+    "uni049D": [[211, 231, 130], [186, 241, 109], [221, 274, 118]],
+    "uni00B1": [[280, 394, 103], [288, 428, 77], [324, 428, 103], [316, 394, 77]],
+    "uni2260": [[197, 254, 123], [219, 288, 57], [327, 454, 123], [349, 488, 57], [387, 488, 123], [365, 454, 57], [257, 288, 123], [235, 254, 57]],
+    "uni2264": [[145, 420, 139]],
+    "uni2265": [[462, 420, 139]],
+    "uni00A4": [[343, 424, 80], [311, 280, 80], [281, 256, 90], [137, 256, 87], [120, 280, 76], [153, 424, 78], [182, 447, 92], [327, 447, 87]],
+    "uni2190": [[126, 388, 139], [126, 354, 139]],
+    "uni2192": [[531, 354, 139], [529, 388, 139]],
+    "uni2194": [[126, 388, 139], [587, 388, 139], [587, 354, 139], [126, 354, 139]],
+    "uni2191": [[159, 609, 139], [193, 610, 139]],
+    "uni2193": [[159, 111, 139], [193, 111, 139]],
+    "uni2195": [[160, 80, 139], [160, 640, 139], [193, 640, 139], [193, 81, 139]],
+    "uni2197": [[416, 500, 139], [392, 525, 139]],
+    "uni2198": [[392, 217, 139], [418, 241, 139]],
+    "uni2199": [[96, 242, 139], [121, 217, 139]],
+    "uni2196": [[96, 500, 139], [121, 525, 139]]
+   },
+   "doubles": {}
+  }
+ }
+}
