@@ -1,5 +1,5 @@
 {
- "version": "0.47",
+ "version": "0.48",
  "log": {
   "0.1": "caps, plain shear",
   "0.2": "caps, round correction and node tidy",
@@ -47,6 +47,7 @@
   "0.44": "Family 1.120: italic em with closer upper heads (author chose variant B), advance 559; contours of the constructed letters cleaned of dents, breaks and doubled nodes. Built from pinned masters in data/release-1.120.",
   "0.45": "Family 1.121: Cyrillic spacing levelled to the matching Instrument Serif pairs, 74 Cyrillic letters and 46 signs added, almost-equal, dagger, currency and schwa signs redrawn, Cyrillic hinted for even heights. Built from pinned masters in data/release-1.121.",
   "0.46": "Family 1.122: spacing only. The row after У follows the native Y row, and punctuation, closing brackets and the slash stand clear of the tails of қ ң ц щ ҷ ҳ. No drawing changed. Built from pinned masters in data/release-1.122.",
-  "0.47": "Family 1.123: a contextual у with a shorter hook after қ ң ц щ ҷ ү ұ Қ Д, capitals spaced like the Regular, all-capital pairs 10 units clear at the serifs, По Де Ше like Но, ә and Гр Ғр opened. No existing drawing changed. Built from pinned masters in data/release-1.123."
+  "0.47": "Family 1.123: a contextual у with a shorter hook after қ ң ц щ ҷ ү ұ Қ Д, capitals spaced like the Regular, all-capital pairs 10 units clear at the serifs, По Де Ше like Но, ә and Гр Ғр opened. No existing drawing changed. Built from pinned masters in data/release-1.123.",
+  "0.48": "Family 1.125: Э and Ә end in the native beak of C (the foot of Э follows S), fuller drop on з, the entry of ш щ ц н ч й ү ұ taken exactly from n and u, narrow slits at the joins opened, pairs of the Russian and Kazakh alphabets placed by the rule measured on the native Latin pairs. Built from pinned masters in data/release-1.125."
  }
 }
