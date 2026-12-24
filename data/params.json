@@ -3764,10 +3764,10 @@
   }
  },
  "regular_release": {
-  "status": "Cyrillic spacing levelled to the Instrument Serif pairs and 120 new characters over 1.120; display ligatures in dlig, upright forms in ss11",
+  "status": "Cyrillic spacing after Г, Ғ, Ѓ and У, and punctuation after the Italic tails қ ң ц щ, levelled over 1.121; no drawing changed",
   "family": "Very Peri Serif",
   "style": "Regular",
-  "version": "1.121",
+  "version": "1.122",
     "latest_pinned": "1.117",
   "postscript_name": "VeryPeriSerif-Regular",
   "vendor_id": "VPER",

@@ -1,8 +1,8 @@
 {
   "date": "2026-12-24",
-  "baseline_commit": "0def910e3abf82020efc1b051cfbeebf3b8abcc5",
-  "release": "1.121",
-  "scope": "Pinned masters: Cyrillic spacing, 120 new characters, redrawn signs and Cyrillic hinting over 1.120; Latin unchanged.",
+  "baseline_commit": "8a514de39c74f17ad66a0be264fa9505e4d66899",
+  "release": "1.122",
+  "scope": "Pinned masters: spacing after Г, Ғ, Ѓ and У and after the Italic tails over 1.121; outlines, advances, hinting and Latin unchanged.",
   "decisions": [
     {
       "status": "measured",
@@ -141,27 +141,39 @@
       "item": "Letters of equal design height differed by up to 0.88 px (lowercase) and 1.36 px (capitals) at 12 px. Cyrillic glyphs carry ttfautohint programs that run on the unchanged native cvt, fpgm and prep tables; heights agree at 12 to 24 px in FreeType."
     },
     {
+      "status": "closed",
+      "item": "Regular Ghe with flat-topped lowercase (Гу 147 units under the arm, Го 90) was unchanged in 1.121; the author saw trial 13 and the pairs changed in 1.122."
+    },
+    {
+      "status": "author_request",
+      "item": "The author saw trial 13 next to 1.121, then asked for the row after У and release 1.122. Regular: flat-topped lowercase go 88 units under the arm of Г Ғ Ѓ, next to 90 in Го. Italic: punctuation stands 66 units clear of the tails of қ ң ц щ ҷ ҳ."
+    },
+    {
+      "status": "author_request",
+      "item": "The row after У Ў Ӯ Ӱ Ӳ follows the mean white of the native Y row in both styles. Every pair of the try-on picture is released within 4 units, except Regular Ул: 14 units wider instead of 41, because the wider gap looked like a hole at display size."
+    },
+    {
+      "status": "measured",
+      "item": "Contour distance does not see the Ghe defect: 4 units before and after, as in native Ty. check_refined.py now measures mean white, overhang and tail clearance from the manifest and finds 51 known defects in the 1.121 files."
+    },
+    {
       "status": "open",
-      "item": "Regular Ghe with flat-topped lowercase (Гу 147 units under the arm, Го 90) is unchanged from earlier releases; show the author a picture before changing it."
+      "item": "Italic Гр and Ғр stand 26 units apart, native Tp 54; unchanged from earlier releases. Show the author a picture before changing it."
     }
   ],
   "approved_fonts": {
-    "Regular": "eb9fec59821e3bd55cb607be98533cf05cf05121282e24a9cb0789e8e7188979",
-    "Italic": "058f43aebdedf846d5cf750d25eb2bc87d2bf49e419f98265de3a5a7d9b802f9"
+    "Regular": "da1bd223725e89d512f70e261f21e1603051d624915dcd1eb9d23b59a00ef4eb",
+    "Italic": "fe40155a7b7c4013255606c91ddd8fb0da0dc010e0071cd35880c3d8ed7e7a9b"
   },
   "optical_acceptance": {
     "date": "2026-12-24",
-    "reviewer": "Claude; the author saw pictures of trial 12 on screen and requested the release",
-    "scope": "Screen comparison only. The author saw pictures of trial 12, not this final build; the corrections made after it (stress marks on Ѕ ѕ Ӕ ӕ, new letters next to Latin letters, signs and the Serbian be, native Latin kerning and hinting restored, Ţ ţ removed) were seen by Claude only. No print, no Kazakh-reading designer, no native readers of the added languages.",
+    "reviewer": "Claude; the author saw pictures of trial 13 and of the У row on screen and requested the release",
+    "scope": "Screen comparison only. The author saw pictures of trial 13 and a try-on of the У row, not this final build; the narrower Regular Ул, the Italic pairs Уб Ух Уъ Уь Уэ Уя Уә, letters with marks and stylistic sets were seen by Claude only. No print, no Kazakh-reading designer, no native readers of the added languages.",
     "viewed": [
-      "docs/img/refined-1.121-regular-comparison.png",
-      "docs/img/refined-1.121-regular-alphabet.png",
-      "docs/img/refined-1.121-regular-letters.png",
-      "docs/img/refined-1.121-regular-signs.png",
-      "docs/img/refined-1.121-italic-comparison.png",
-      "docs/img/refined-1.121-italic-alphabet.png",
-      "docs/img/refined-1.121-italic-letters.png",
-      "docs/img/refined-1.121-italic-signs.png"
+      "docs/img/refined-1.122-regular-comparison.png",
+      "docs/img/refined-1.122-regular-alphabet.png",
+      "docs/img/refined-1.122-italic-comparison.png",
+      "docs/img/refined-1.122-italic-alphabet.png"
     ]
   },
   "previous_approved_fonts": {
@@ -248,6 +260,10 @@
     "1.120": {
       "Regular": "f7c1aaaf778a977f4c3bdd26982ceaa3c541ac6f0d32ca109869ad478cf80e2b",
       "Italic": "f5e71f66fb0ad1689adda4d1f0c020bb53231f06224aad5aef3c5aab0b9d5673"
+    },
+    "1.121": {
+      "Regular": "eb9fec59821e3bd55cb607be98533cf05cf05121282e24a9cb0789e8e7188979",
+      "Italic": "058f43aebdedf846d5cf750d25eb2bc87d2bf49e419f98265de3a5a7d9b802f9"
     }
   },
   "previous_optical_acceptance": {
@@ -691,6 +707,21 @@
         "docs/img/refined-1.120-regular-alphabet.png",
         "docs/img/refined-1.120-italic-comparison.png",
         "docs/img/refined-1.120-italic-alphabet.png"
+      ]
+    },
+    "1.121": {
+      "date": "2026-12-24",
+      "reviewer": "Claude; the author saw pictures of trial 12 on screen and requested the release",
+      "scope": "Screen comparison only. The author saw pictures of trial 12, not this final build; the corrections made after it (stress marks on Ѕ ѕ Ӕ ӕ, new letters next to Latin letters, signs and the Serbian be, native Latin kerning and hinting restored, Ţ ţ removed) were seen by Claude only. No print, no Kazakh-reading designer, no native readers of the added languages.",
+      "viewed": [
+        "docs/img/refined-1.121-regular-comparison.png",
+        "docs/img/refined-1.121-regular-alphabet.png",
+        "docs/img/refined-1.121-regular-letters.png",
+        "docs/img/refined-1.121-regular-signs.png",
+        "docs/img/refined-1.121-italic-comparison.png",
+        "docs/img/refined-1.121-italic-alphabet.png",
+        "docs/img/refined-1.121-italic-letters.png",
+        "docs/img/refined-1.121-italic-signs.png"
       ]
     }
   }

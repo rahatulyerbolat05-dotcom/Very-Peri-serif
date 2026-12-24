@@ -6,9 +6,11 @@ import uharfbuzz as hb
 from fontTools.pens.basePen import BasePen
 from fontTools.ttLib import TTFont
 from shapely.affinity import translate
-from shapely.geometry import MultiLineString
+from shapely.geometry import MultiLineString, box
 
 STEPS = 8
+LEVELS = np.arange(1, 510, 7.0)
+REACH = 60
 
 
 class Lines(BasePen):
@@ -39,6 +41,8 @@ class Setter:
         self.order = self.font.getGlyphOrder()
         self.face = hb.Font(hb.Face(raw))
         self.edges = {}
+        self.slant = np.tan(np.radians(-self.font['post'].italicAngle))
+        self.sides = {}
 
     def set(self, text, features=None, language=None):
         buffer = hb.Buffer()
@@ -66,6 +70,34 @@ class Setter:
     def gap(self, text):
         left, right, dx, dy = self.placed(text)
         return self.edge(left).distance(translate(self.edge(right), dx, dy))
+
+    def overhang(self, text):
+        left, right, dx, _ = self.placed(text)
+        return self.edge(left).bounds[2] - self.edge(right).bounds[0] - dx
+
+    def clearance(self, text, bottom=-300, top=-15):
+        left, right, dx, dy = self.placed(text)
+        band = box(-5000, bottom, 5000, top)
+        return translate(self.edge(right), dx, dy).intersection(band).bounds[0] - self.edge(left).intersection(band).bounds[2]
+
+    def side(self, name):
+        if name not in self.sides:
+            low, high = np.full(len(LEVELS), np.nan), np.full(len(LEVELS), np.nan)
+            for line in self.edge(name).geoms:
+                spots = np.array(line.coords)
+                for (x0, y0), (x1, y1) in zip(spots, spots[1:]):
+                    hit = (LEVELS >= min(y0, y1)) & (LEVELS <= max(y0, y1)) if y0 != y1 else np.zeros(len(LEVELS), bool)
+                    x = x0 + (LEVELS[hit] - y0) * (x1 - x0) / (y1 - y0) - LEVELS[hit] * self.slant if hit.any() else []
+                    low[hit], high[hit] = np.fmin(low[hit], x), np.fmax(high[hit], x)
+            self.sides[name] = low, high
+        return self.sides[name]
+
+    def white(self, text):
+        left, right, dx, _ = self.placed(text)
+        a, b = self.side(left)[1], self.side(right)[0] + dx
+        a = np.fmax(a, np.nanmax(a) - 250)
+        b = np.fmin(b, np.nanmin(b) + REACH)
+        return float(np.mean(np.clip(b - a, -40, None)))
 
 
 def scripts(font):

@@ -21,7 +21,7 @@ FEATURES = ({}, {'dlig': True}, {'ss11': True}, {'ss10': True}, {'tnum': True}, 
             {'frac': True}, {'case': True}, {'sups': True}, {'subs': True})
 
 
-KINDS = ('new characters', 'new glyphs', 'changed glyphs', 'contour direction', 'other direction', 'changed pairs', 'kerning matrix', 'native kerning', 'spacing',
+KINDS = ('new characters', 'new glyphs', 'changed glyphs', 'contour direction', 'other direction', 'changed pairs', 'kerning matrix', 'native kerning', 'spacing', 'row', 'overhang', 'tail clearance',
          'feature', 'height', 'new letters', 'notdef', 'master', 'hinting', 'left side bearing', 'advances', 'version', 'dents', 'breaks', 'tilted', 'corners', 'doubles')
 
 
@@ -58,7 +58,7 @@ def whites(font, name, height):
 
 
 def changes(font, old, script):
-    before, after = kerning(old, 'latn'), kerning(font, script)
+    before, after = kerning(old, script), kerning(font, script)
     size = len(before)
     moved = after[:size, :size] - before
     cmap, index = old.getBestCmap(), old.getReverseGlyphMap()
@@ -158,6 +158,11 @@ def verify(style, root):
         want = setter.gap(reference) if isinstance(reference, str) else reference
         for text in followers.split():
             ck(abs(setter.gap(text) - want) <= tolerance, (style, text, 'spacing', round(setter.gap(text)), round(want)))
+    for rule, measure in (('row', setter.white), ('overhang', setter.overhang), ('tail clearance', setter.clearance)):
+        for reference, tolerance, followers in cfg['rows'][style].get(rule, []):
+            want = measure(reference) if isinstance(reference, str) else reference
+            for text in followers.split():
+                ck(abs(measure(text) - want) <= tolerance, (style, text, rule, round(measure(text)), round(want)))
     for case in cfg['shaping']:
         for ext in paths:
             found = [g[0] for g in opened[ext][1](case['text'], {f: True for f in case['features']}, case['language'])]
@@ -174,7 +179,7 @@ def verify(style, root):
         for ext in ('otf', 'woff2'):
             ck(opened[ext][1](text, features) == want, (style, ext, text, features))
     letters = [chr(c) for c in cmap if 0x400 <= c < 0x530]
-    fresh = [chr(c) for c in added if 0x400 <= c < 0x530]
+    fresh = [c for c in cfg['extension_characters'] if 0x400 <= ord(c) < 0x530]
     for a, b in itertools.chain(itertools.product(fresh, letters), itertools.product(letters, fresh)):
         want = shape(a + b)
         ck('.notdef' not in {g[0] for g in want}, (style, a + b, 'notdef'))

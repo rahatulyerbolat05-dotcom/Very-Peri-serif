@@ -2,11 +2,11 @@
 
 **[СКАЧАТЬ / DOWNLOAD — Very Peri Serif: Regular + Italic](dist/VeryPeriSerif-latest.zip)**
 
-This link serves **1.117**, the release the author keeps for download. Releases 1.118 to 1.121 are kept separately in `dist/`.
+This link serves **1.117**, the release the author keeps for download. Releases 1.118 to 1.122 are kept separately in `dist/`.
 The single working/default branch is `claude/upbeat-faraday-mzabid`.
 [Repository and archive guide](docs/repository.md).
 
-[What changed in release 1.121](docs/release-1.121.md).
+[What changed in release 1.122](docs/release-1.122.md).
 
 [Client presentation: PDF, PowerPoint and posters](docs/presentation/README.md).
 
@@ -25,27 +25,27 @@ original, it is made for large sizes.
 
 | | |
 |---|---|
-| [`dist/VeryPeriSerif-1.121.zip`](dist/VeryPeriSerif-1.121.zip) | everything below with the licence, in one archive |
+| [`dist/VeryPeriSerif-1.122.zip`](dist/VeryPeriSerif-1.122.zip) | everything below with the licence, in one archive |
 | [`fonts/ttf`](fonts/ttf) | TrueType, for desktop apps (Windows, macOS, Linux, Figma, Adobe, Office) |
 | [`fonts/otf`](fonts/otf) | OpenType CFF, the same design with cubic outlines (install TTF or OTF, not both) |
 | [`fonts/webfonts`](fonts/webfonts) | WOFF2 and [`very-peri-serif.css`](fonts/webfonts/very-peri-serif.css) for websites |
 | [`docs/specimen`](docs/specimen) | specimen PDF |
 
-Regular and Italic share release **1.121**, dated 24 December 2026: the Cyrillic spacing is
-levelled to the matching Latin pairs of Instrument Serif, and each style gains 120 characters:
-Cyrillic letters beyond Russian and Kazakh, fractions, superscripts, subscripts, mathematical
-signs and arrows. The drawn letters of 1.120, its 41 capital ligatures in `dlig` and the upright
-lowercase of Regular in `ss11` are kept. The Latin is unchanged. The author’s own Italic м from
-1.118 is kept in [`data/italic-author-em`](data/italic-author-em).
-[Changes, checks and limits](docs/release-1.121.md).
+Regular and Italic share release **1.122**, dated 24 December 2026. It changes spacing only: the
+lowercase after У now follows the Latin Y, letters no longer slide deep under the arm of the
+Regular Г and Ғ, and punctuation stands clear of the Italic tails of қ ң ц щ. All drawings, the
+120 characters added in 1.121, the 41 capital ligatures in `dlig` and the upright lowercase of
+Regular in `ss11` are kept. The Latin is unchanged. The author’s own Italic м from 1.118 is kept
+in [`data/italic-author-em`](data/italic-author-em).
+[Changes, checks and limits](docs/release-1.122.md).
 
 The rounded-arch Cyrillic **л with an exit stroke remains the default in Italic**;
 **ss10** and `aalt` retain its previous diagonal form.
 [The 1.115 change](docs/el-default-1.115.md).
 
-[Renamed installation copy of 1.121](dist/VeryPeriSerif-T1121.zip): two TTFs under
-**Very Peri Serif T1121**, for installation alongside the main family.
-Earlier releases, including 1.117 to 1.120, remain archived.
+[Renamed installation copy of 1.122](dist/VeryPeriSerif-T1122.zip): two TTFs under
+**Very Peri Serif T1122**, for installation alongside the main family.
+Earlier releases, including 1.117 to 1.121, remain archived.
 
 [Contour roughness review is ongoing](docs/final-1.113.md): new detectors,
 a complete outline atlas and a candidate queue inspect the current release.
@@ -87,8 +87,8 @@ python -m pip install -r requirements.txt -r requirements-quality.txt
 make
 ```
 
-For 1.121, `make family` reproduces both styles from the SHA-pinned masters in
-[`data/release-1.121`](data/release-1.121) and the 1.120 archive through
+For 1.122, `make family` reproduces both styles from the SHA-pinned masters in
+[`data/release-1.122`](data/release-1.122) and the 1.121 archive through
 `tools/refined_release.py`. `make` then checks the family, creates proofs and packages
 `fonts/`, [`docs/qa`](docs/qa) and `dist/`. `latest_pinned` in `data/params.json` keeps
 the download link at 1.117.
@@ -96,6 +96,7 @@ Steps and checks: [font/README.md](font/README.md).
 
 ## Changelog
 
+- 24.12.2026: family 1.122, even spacing after У and under the arm of Г and Ғ, punctuation clear of the Italic tails; no drawing changed.
 - 24.12.2026: family 1.121, Cyrillic spacing levelled to the Latin pairs, 120 new characters, fractions and case punctuation, even letter heights at small sizes.
 - 24.12.2026: family 1.120, closer upper heads in Italic м, contours of the constructed letters cleaned, new outline rules in the checks.
 - 23.12.2026: family 1.119, redrawn ә Ә й Й Ф and Italic ж м, softened corners, Cyrillic spacing, capital ligatures in dlig, upright forms in ss11.

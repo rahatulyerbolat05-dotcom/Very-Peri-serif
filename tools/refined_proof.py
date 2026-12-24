@@ -13,8 +13,8 @@ from refined_release import baseline, config
 CFG = config()
 matplotlib.rcParams['svg.hashsalt'] = 'VeryPeriSerifRefined' + CFG['version']
 INK, OLD = '#272333', '#8b8580'
-WORDS = {'Regular': ('Это Өзен', 'глаз, моря, ночь.', 'Қазақ, Қыран', 'Голос Гүлдер', 'это — эхо, э-эй'),
-         'Italic': ('Он, Өтеген, Ой', 'Әкем, Этот', 'нужно, вдруг', 'лучше, гусь', 'Қазақ, Қала')}
+WORDS = {'Regular': ('Гүлнар, Гусев', 'Гжель, Где, Го', 'Уже, Ухо, Уом', 'Уақыт, Умар', 'Ғұмыр, Улица'),
+         'Italic': ('Қазақ, таң. ақ;', '(қазақ) отец,', 'Умный, Уом', 'Уақыт, Усть', 'Улица, Удар')}
 LETTERS = ('ҐЄІЇЂЃЅЈЉЊЋЌЎЏЀҔҖҘҜҠҤ', 'ҪҲҶҸӀӐӔӖӢӮӲӴӜӞӤӦӰӘҒҚҢ', 'ґєіїђѓѕјљњћќўџѐҕҗҙҝҡҥ', 'ҫҳҷҹӏӑӕӗӣӯӳӵӝӟӥӧӱәғқң')
 SAMPLES = (('Їжак, ґанок, мрія', 'uk'), ('Ўсё добра, воўк', 'be'), ('Љубав, њива, ђак', 'sr'), ('Ѓорѓи ќе дојде', 'mk'),
            ('Җиңү көне, һава', 'tt'), ('Ҡурай ҙур, ҫәскә', 'ba'), ('Ҷаҳон, қонун, ӯро', 'tg'), ('Ӗмӗр, ҫӗршыв, ӑста', 'cv'))
@@ -68,8 +68,10 @@ def main():
         for style in ('Regular', 'Italic'):
             old = MemoryProof(baseline(style))
             new = MemoryProof(Path(f'build/release/VeryPeriSerif-{style}.ttf').read_bytes())
-            for name, fig in (('comparison', comparison(style, old, new)), ('alphabet', alphabet(style, new)),
-                              ('letters', letters(style, new)), ('signs', signs(style, new))):
+            sheets = [('comparison', comparison(style, old, new)), ('alphabet', alphabet(style, new))]
+            if CFG['new_characters']:
+                sheets += [('letters', letters(style, new)), ('signs', signs(style, new))]
+            for name, fig in sheets:
                 fig.savefig(images / f'refined-{CFG["version"]}-{style.lower()}-{name}.png', dpi=150, metadata={'Software': None})
                 pdf.savefig(fig)
                 plt.close(fig)

@@ -242,3 +242,18 @@ Reverse the contour direction of 68 glyphs without moving a point.
 The Latin outlines, metrics, kerning and hinting are unchanged. Built from SHA-pinned
 masters in data/release-1.121 over the immutable 1.120 archive.
 Not proofed on paper or by a Kazakh-reading designer. See docs/release-1.121.md.
+
+2026-12-24 — Version 1.122 / Italic I046
+-------------------------------------
+Spacing only; no outline, advance or hint changes, and the Latin is untouched.
+Level the row after У Ў Ӯ Ӱ Ӳ to the native Y row of Instrument Serif: mean white of Уо
+119 to 155 units in the Regular (native Yo 155) and 218 to 182 in the Italic (native 175).
+Regular Уж and Ух stood 9 and 10 units apart, now 37 and 36 (native Yx 38).
+In the Regular, flat-topped lowercase after Г Ғ Ѓ went up to 153 units under the arm while
+Го went 90; all of them now go 88. In the Italic, punctuation stands 66 units clear of the
+tails of қ ң ц щ ҷ ҳ, where it stood 9 to 44.
+258 character pairs change in the Regular and 252 in the Italic, all listed in
+data/release-1.122/kerning-changes.json. The checks measure these three places and find
+51 known defects in the 1.121 files.
+Built from SHA-pinned masters in data/release-1.122 over the immutable 1.121 archive.
+Not proofed on paper or by a Kazakh-reading designer. See docs/release-1.122.md.

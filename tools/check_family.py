@@ -171,7 +171,7 @@ def check(path, exhaustive=True):
     if style == 'Italic':
         features.append({'ss10':1})
     mark_count = 0
-    added=[chr(int(c[2:],16)) for c in refined_config()['new_characters']] if refined else []
+    added=list(refined_config()['extension_characters']) if refined else []
     fresh=[c for c in added if 0x400<=ord(c)<0x530]
     signs=[c for c in added if c not in fresh and c not in '⁄ƒ']
     vowels=[c for c in fresh if unicodedata.normalize('NFD',c)[0].lower() in 'аеёиоуыэюяєіїәөүұӕ']

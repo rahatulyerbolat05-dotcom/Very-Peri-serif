@@ -2,9 +2,9 @@
   "fonts": [
     {
       "file": "build/release/VeryPeriSerif-Regular.ttf",
-      "sha256": "eb9fec59821e3bd55cb607be98533cf05cf05121282e24a9cb0789e8e7188979",
+      "sha256": "da1bd223725e89d512f70e261f21e1603051d624915dcd1eb9d23b59a00ef4eb",
       "style": "Regular",
-      "version": "Version 1.121",
+      "version": "Version 1.122",
       "passed": 1994,
       "failed": 0,
       "checks": [
@@ -2041,9 +2041,9 @@
     },
     {
       "file": "build/release/VeryPeriSerif-Italic.ttf",
-      "sha256": "058f43aebdedf846d5cf750d25eb2bc87d2bf49e419f98265de3a5a7d9b802f9",
+      "sha256": "fe40155a7b7c4013255606c91ddd8fb0da0dc010e0071cd35880c3d8ed7e7a9b",
       "style": "Italic",
-      "version": "Version 1.121",
+      "version": "Version 1.122",
       "passed": 3623,
       "failed": 0,
       "checks": [
