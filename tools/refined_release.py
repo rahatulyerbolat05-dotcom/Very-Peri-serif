@@ -3,12 +3,13 @@ import copy, datetime, hashlib, io, json, sys, zipfile
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from fontTools.ttLib import TTFont
+from fontTools.ttLib.tables.DefaultTable import DefaultTable
 from fontTools.pens.recordingPen import DecomposingRecordingPen
 from fontTools.pens.reverseContourPen import ReverseContourPen
 from fontTools.pens.t2CharStringPen import T2CharStringPen
 from fontTools.misc.timeTools import timestampSinceEpoch
 
-MANIFEST = Path('data/release-1.124/manifest.json')
+MANIFEST = Path('data/release-1.125/manifest.json')
 STYLES = ('Regular', 'Italic')
 SHARED = ('GSUB', 'GPOS', 'GDEF', 'name', 'cmap', 'STAT', 'meta', 'OS/2')
 
@@ -80,8 +81,10 @@ def convert(src, dst):
                 top.charset.append(name)
     top.version = config()['version']
     otf.setGlyphOrder(order)
-    for tag in SHARED + ('hmtx',):
-        otf[tag] = copy.deepcopy(tt[tag])
+    otf['hmtx'] = copy.deepcopy(tt['hmtx'])
+    for tag in SHARED:
+        otf[tag] = DefaultTable(tag)
+        otf[tag].data = tt.getTableData(tag)
     for field in ('created', 'modified', 'fontRevision'):
         setattr(otf['head'], field, getattr(tt['head'], field))
     otf['maxp'].numGlyphs = len(order)

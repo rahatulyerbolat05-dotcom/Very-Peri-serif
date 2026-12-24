@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
 import math
+import numpy as np
+from shapely import maximum_inscribed_circle
+from shapely.affinity import scale, skew, translate
+from shapely.geometry import Polygon, box
+from shapely.ops import unary_union
 from polish_audit import contours, segments, tangent_out
 
 DENT_SPAN, DENT_TURN = 16, 6
@@ -7,6 +12,9 @@ ARM, BREAK = 20, 4
 LINE, SLOPE = 36, .022
 CORNER = 30
 ENTRY = (444, 450, 458, 466, 474, 482, 490, 498)
+SLIT_SPAN, SLIT_TURN, SLIT_ARM, SLIT_DEPTH, SLIT = 11, 115, 26, 3, 6
+BEAK_ENDS = {'top': (530, 660), 'bottom': (-50, 200)}
+BEAK_REACH = 60
 
 
 def turn(a, b, c):
@@ -127,6 +135,63 @@ def notch(font, name):
     spots = [p[0] for contour in contours(font, name) for p in contour]
     tops = [max(crossings(font, name, x + .5, 0), default=0) for x in range(round(min(spots)), round(max(spots)))]
     return max(min(max(tops[:i + 1]), max(tops[i:])) - top for i, top in enumerate(tops))
+
+
+def slits(font, name, limit=SLIT):
+    found = set()
+    for contour in contours(font, name):
+        points = trace(contour)
+        ring = np.array(points + points[:1])
+        way = np.r_[0, np.cumsum(np.hypot(*np.diff(ring, axis=0).T))]
+        count = int(way[-1])
+        if count < 60:
+            continue
+        spots = np.linspace(0, way[-1], count, endpoint=False)
+        path = np.c_[np.interp(spots, way, ring[:, 0]), np.interp(spots, way, ring[:, 1])]
+        step = np.roll(path, -1, 0) - path
+        course = np.arctan2(step[:, 1], step[:, 0])
+        bend = (course - np.roll(course, 1) + math.pi) % (2 * math.pi) - math.pi
+        total = sum(np.roll(bend, k) for k in range(-SLIT_SPAN, SLIT_SPAN + 1))
+        smooth = sum(np.roll(total, k) for k in range(-2, 3))
+        for i in np.nonzero(total > math.radians(SLIT_TURN))[0]:
+            around = [(i + k) % count for k in range(-16, 17)]
+            if smooth[i] < smooth[around].max():
+                continue
+            arms = [path[(i + k) % count] - path[i] for k in (-SLIT_ARM, SLIT_ARM)]
+            axis = sum(a / np.hypot(*a) for a in arms)
+            axis /= np.hypot(*axis)
+            near = [(i + k) % count for k in range(-22, 23)]
+            tip = min(near, key=lambda k: path[k] @ axis)
+            sides = [next((path[(tip + way * k) % count] for k in range(1, 60)
+                           if (path[(tip + way * k) % count] - path[tip]) @ axis >= SLIT_DEPTH), None) for way in (-1, 1)]
+            if any(s is None for s in sides):
+                continue
+            across = sides[1] - sides[0]
+            if abs(axis[0] * across[1] - axis[1] * across[0]) < limit:
+                found.add((round(float(path[tip][0])), round(float(path[tip][1]))))
+    return sorted(found)
+
+
+def ink(font, name):
+    parts = {True: [], False: []}
+    for contour in contours(font, name):
+        area = sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(contour, contour[1:] + contour[:1]))
+        parts[area < 0].append(Polygon(trace(contour)).buffer(0))
+    return unary_union(parts[True]).difference(unary_union(parts[False]))
+
+
+def drop(font, name, frame):
+    return 2 * maximum_inscribed_circle(ink(font, name).intersection(box(*frame)), 1).length
+
+
+def beak(font, name, end, native, source, mirrored):
+    angle, band = font['post'].italicAngle, BEAK_ENDS[end]
+    shapes = [skew(ink(f, n), angle, 0, origin=(0, 0)) for f, n in ((font, name), (native, source))]
+    if mirrored:
+        shapes[1] = scale(shapes[1], -1, 1, origin=(0, 0))
+    shapes = [s.intersection(box(-5000, band[0], 5000, band[1])) for s in shapes]
+    shapes = [translate(s, -s.bounds[0], 0).intersection(box(-1, -1000, BEAK_REACH, 2000)) for s in shapes]
+    return shapes[0].symmetric_difference(shapes[1]).area
 
 
 RULES = {'dents': dents, 'breaks': breaks, 'tilted': tilted, 'corners': corners, 'doubles': doubles}

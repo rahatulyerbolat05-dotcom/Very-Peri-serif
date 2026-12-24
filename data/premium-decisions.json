@@ -1,8 +1,8 @@
 {
   "date": "2026-12-24",
-  "baseline_commit": "a51c7e2cfacbdfacdcfa5b5ef2db25b4b17c3f6a",
-  "release": "1.124",
-  "scope": "Pinned masters, Regular only: the native slanted entry stroke on г ғ ґ ҕ ѓ and к қ ҝ ќ, a notch in в, г spaced like н, аз яз тз opened over 1.123; the former flat г ғ ґ ҕ ѓ kept in ss11 and in Serbian and Macedonian text; Latin, capitals, ь ъ ы and the whole Italic unchanged.",
+  "baseline_commit": "7df5a5b4727f7b560f7bbb2d74ef49cee9529e56",
+  "release": "1.125",
+  "scope": "Pinned masters, both styles: sharp beaks of Э Ә, fuller drops of з and б, native entry strokes in the Italic, opened slits at the joints, and the pairs of the Russian and Kazakh alphabets spaced by a rule measured on the native Latin over 1.124; Latin, ь ъ ы and the tails of the author unchanged.",
   "decisions": [
     {
       "status": "measured",
@@ -203,21 +203,53 @@
     {
       "status": "open",
       "item": "Eleven open serif families with Cyrillic keep flat heads on these letters, slanted ones are closer to Bulgarian Cyrillic. No Kazakh-reading designer has seen г ғ к қ with the new heads; the question is on the print sheet."
+    },
+    {
+      "status": "author_request",
+      "item": "The author saw two pictures of trial 15, letters and spacing, with ten numbered edits, and asked for release 1.125 with all of them."
+    },
+    {
+      "status": "measured",
+      "item": "The ends of Э and Ә differed from the native C by about 4000 to 4700 square units and now by 0 to 96; the drops of з are 72 and 70 units instead of 58 and 62 (native 3 68, y 76), of Regular б 75 instead of 68 (f 75); 18 Italic letters begin exactly like the native n or u."
+    },
+    {
+      "status": "measured",
+      "item": "tools/author_rule.py learns the place of a pair from the Latin pairs of the same style. Of 7056 Russian and Kazakh pairs per style 1305 (Regular) and 1776 (Italic) stood more than 15 units away in 1.124, 37 and 19 do in 1.125, each listed in the manifest. With a whole Latin letter hidden the rule finds its pairs with a typical error of 2 to 4 units, sometimes above 10."
+    },
+    {
+      "status": "closed",
+      "item": "In 1.122 Regular Гу and Гү were moved 88 units under the arm, although the native Ty goes 26 and Tu 13; they go 32 units in 1.125."
+    },
+    {
+      "status": "measured",
+      "item": "The note given with trial 15 said that кә opens from 11 to 38. That was measured on a form that does not occur in text; in text кә stands 36 units apart before and after. Docs and notes of 1.125 are measured in shaped text."
+    },
+    {
+      "status": "measured",
+      "item": "Changes after the trial: Regular Қу and the comma after қ keep the spacing of 1.124, Italic үў ұў open by 7 units, і with a stress mark is spaced like і, small rounded joints are smoothed by at most 2 units."
+    },
+    {
+      "status": "measured",
+      "item": "check_refined.py compares ends, drops, slits, entry strokes and every pair of the alphabet with the native Latin and finds 3198 known defects in the 1.124 files."
+    },
+    {
+      "status": "open",
+      "item": "The author asked whether some Cyrillic letters are too wide for Instrument Serif. Measured against 23 serif families with Cyrillic: Regular т, Д, Ә, Ъ, Г and з are wider than usual, ж ш щ ю ы ф м narrower. Widths are unchanged in 1.125; narrower drawings are shown separately."
     }
   ],
   "approved_fonts": {
-    "Regular": "8c91aa7e888d334f48447bc224123e5510a94a3f0daa1869fd58c7aabe258a14",
-    "Italic": "5f38f113afd7430e2a514d4d8afae68aa9b4f0143d3496976af53bdd556f3b16"
+    "Regular": "739578c7bd463baff5cb183f8538ef2cbd3363143dbef45b47d8368e71871954",
+    "Italic": "58d79d102ff69dd9805cc8b686b7b2cfa89611b8e75995d3d623886f47034f05"
   },
   "optical_acceptance": {
     "date": "2026-12-24",
-    "reviewer": "Claude; the author saw a picture of trial outlines on screen and requested the release",
-    "scope": "Screen comparison only. The author saw a picture with trial outlines of г ғ к қ в, not this final build. The same stroke on ґ ҕ ѓ ќ ҝ, the new left margin of г and the spacing before г were seen by Claude only. No print, no Kazakh-reading designer, no native readers of the added languages.",
+    "reviewer": "Claude; the author saw two pictures of trial 15 on screen and requested the release",
+    "scope": "Screen comparison only. The author saw pictures of trial 15, not this final build; the smoothed joints, the spacing of і with a stress mark, Italic үў and ұў and the letters outside Russian and Kazakh were seen by Claude only. No print, no Kazakh-reading designer, no native readers of the added languages.",
     "viewed": [
-      "docs/img/refined-1.124-regular-comparison.png",
-      "docs/img/refined-1.124-regular-alphabet.png",
-      "docs/img/refined-1.124-italic-comparison.png",
-      "docs/img/refined-1.124-italic-alphabet.png"
+      "docs/img/refined-1.125-regular-comparison.png",
+      "docs/img/refined-1.125-regular-alphabet.png",
+      "docs/img/refined-1.125-italic-comparison.png",
+      "docs/img/refined-1.125-italic-alphabet.png"
     ]
   },
   "previous_approved_fonts": {
@@ -316,6 +348,10 @@
     "1.123": {
       "Regular": "4d0689e2451ac0cb5a8a9f425925d3077ec38c3d72b78923a441d4c6c1a928b1",
       "Italic": "fb2078803d3fd536daee75c4be7f2fe2a4abc8fcd0ec312f3dc9b716d0e82c57"
+    },
+    "1.124": {
+      "Regular": "8c91aa7e888d334f48447bc224123e5510a94a3f0daa1869fd58c7aabe258a14",
+      "Italic": "5f38f113afd7430e2a514d4d8afae68aa9b4f0143d3496976af53bdd556f3b16"
     }
   },
   "previous_optical_acceptance": {
@@ -796,6 +832,17 @@
         "docs/img/refined-1.123-regular-alphabet.png",
         "docs/img/refined-1.123-italic-comparison.png",
         "docs/img/refined-1.123-italic-alphabet.png"
+      ]
+    },
+    "1.124": {
+      "date": "2026-12-24",
+      "reviewer": "Claude; the author saw a picture of trial outlines on screen and requested the release",
+      "scope": "Screen comparison only. The author saw a picture with trial outlines of г ғ к қ в, not this final build. The same stroke on ґ ҕ ѓ ќ ҝ, the new left margin of г and the spacing before г were seen by Claude only. No print, no Kazakh-reading designer, no native readers of the added languages.",
+      "viewed": [
+        "docs/img/refined-1.124-regular-comparison.png",
+        "docs/img/refined-1.124-regular-alphabet.png",
+        "docs/img/refined-1.124-italic-comparison.png",
+        "docs/img/refined-1.124-italic-alphabet.png"
       ]
     }
   }

@@ -139,18 +139,23 @@ def samples(gs,name,spacing=4.):
     pen=P(gs);gs[name].draw(pen);return pen.lines
 
 
-def nearest(p,q):
+def nearest(p,q,near=8.,size=32):
     """Largest distance from the points of polylines p to the segments of polylines q."""
     import numpy as np
     pts=np.array([x for line in p for x in line],dtype=float)
     seg=np.array([(line[i],line[i+1]) for line in q for i in range(len(line)-1)],dtype=float)
     if not len(pts):return 0.
     if not len(seg):return float('inf')
-    a=seg[:,0];d=seg[:,1]-a;dd=(d*d).sum(1);dd[dd==0]=1e-12;out=np.empty(len(pts))
-    for k in range(0,len(pts),256):
-        w=pts[k:k+256,None,:]-a[None];t=np.clip((w*d[None]).sum(2)/dd[None],0,1)
-        out[k:k+256]=np.sqrt(((w-t[...,None]*d[None])**2).sum(2)).min(1)
-    return float(out.max())
+    a=seg[:,0];d=seg[:,1]-a;dd=(d*d).sum(1);dd[dd==0]=1e-12;low=seg.min(1);high=seg.max(1);worst=0.
+    def reach(spots,pick):
+        w=spots[:,None,:]-a[pick][None];t=np.clip((w*d[pick][None]).sum(2)/dd[pick][None],0,1)
+        return float(np.sqrt(((w-t[...,None]*d[pick][None])**2).sum(2)).min(1).max())
+    for k in range(0,len(pts),size):
+        spots=pts[k:k+size]
+        pick=np.nonzero(((high>=spots.min(0)-near)&(low<=spots.max(0)+near)).all(1))[0]
+        far=reach(spots,pick) if len(pick) else float('inf')
+        worst=max(worst,far if far<=near else reach(spots,slice(None)))
+    return worst
 
 
 if __name__=='__main__':

@@ -2,11 +2,11 @@
 
 **[СКАЧАТЬ / DOWNLOAD — Very Peri Serif: Regular + Italic](dist/VeryPeriSerif-latest.zip)**
 
-This link serves **1.117**, the release the author keeps for download. Releases 1.118 to 1.124 are kept separately in `dist/`.
+This link serves **1.117**, the release the author keeps for download. Releases 1.118 to 1.125 are kept separately in `dist/`.
 The single working/default branch is `claude/upbeat-faraday-mzabid`.
 [Repository and archive guide](docs/repository.md).
 
-[What changed in release 1.124](docs/release-1.124.md).
+[What changed in release 1.125](docs/release-1.125.md).
 
 [Client presentation: PDF, PowerPoint and posters](docs/presentation/README.md).
 
@@ -25,28 +25,29 @@ original, it is made for large sizes.
 
 | | |
 |---|---|
-| [`dist/VeryPeriSerif-1.124.zip`](dist/VeryPeriSerif-1.124.zip) | everything below with the licence, in one archive |
+| [`dist/VeryPeriSerif-1.125.zip`](dist/VeryPeriSerif-1.125.zip) | everything below with the licence, in one archive |
 | [`fonts/ttf`](fonts/ttf) | TrueType, for desktop apps (Windows, macOS, Linux, Figma, Adobe, Office) |
 | [`fonts/otf`](fonts/otf) | OpenType CFF, the same design with cubic outlines (install TTF or OTF, not both) |
 | [`fonts/webfonts`](fonts/webfonts) | WOFF2 and [`very-peri-serif.css`](fonts/webfonts/very-peri-serif.css) for websites |
 | [`docs/specimen`](docs/specimen) | specimen PDF |
 
-Regular and Italic share release **1.124**, dated 24 December 2026. In the Regular г, ғ, к and қ
-now begin with the same slanted entry stroke as the Latin n, and в has a notch between that stroke
-and its bowl. г is spaced like н, so уг and үг no longer gape, and the tails in аз, яз and тз stand
-clear of the з. The flat г and ғ stay in `ss11` and remain the default in Serbian and Macedonian.
-The Italic, the capitals, ь ъ ы, the 120 characters added in 1.121, the 41 capital ligatures in
-`dlig` and the contextual у of 1.123 are kept. The Latin is unchanged. The author’s own Italic м
+Regular and Italic share release **1.125**, dated 24 December 2026. In both styles Э and Ә now end
+in the sharp beaks of the Latin C, the drops of з and б are close to the native ones, and most
+of the narrow slits where bowls meet stems are opened. The Russian and Kazakh pairs are spaced by a rule
+measured on the Latin pairs of Instrument Serif: МЭ, РЭ, УӘ and БУ open, ЬЧ, АЧ and Italic Зд, За
+close up, Гу and Гү no longer hide under the arm of Г. ь ъ ы, the tails of қ ң ц щ, the 120
+characters added in 1.121, the 41 capital ligatures in `dlig`, the contextual у of 1.123 and the
+entry strokes of 1.124 are kept. The Latin is unchanged. The author’s own Italic м
 from 1.118 is kept in [`data/italic-author-em`](data/italic-author-em).
-[Changes, checks and limits](docs/release-1.124.md).
+[Changes, checks and limits](docs/release-1.125.md).
 
 The rounded-arch Cyrillic **л with an exit stroke remains the default in Italic**;
 **ss10** and `aalt` retain its previous diagonal form.
 [The 1.115 change](docs/el-default-1.115.md).
 
-[Renamed installation copy of 1.124](dist/VeryPeriSerif-T1124.zip): two TTFs under
-**Very Peri Serif T1124**, for installation alongside the main family.
-Earlier releases, including 1.117 to 1.123, remain archived.
+[Renamed installation copy of 1.125](dist/VeryPeriSerif-T1125.zip): two TTFs under
+**Very Peri Serif T1125**, for installation alongside the main family.
+Earlier releases, including 1.117 to 1.124, remain archived.
 
 [Contour roughness review is ongoing](docs/final-1.113.md): new detectors,
 a complete outline atlas and a candidate queue inspect the current release.
@@ -88,8 +89,8 @@ python -m pip install -r requirements.txt -r requirements-quality.txt
 make
 ```
 
-For 1.124, `make family` reproduces both styles from the SHA-pinned masters in
-[`data/release-1.124`](data/release-1.124) and the 1.123 archive through
+For 1.125, `make family` reproduces both styles from the SHA-pinned masters in
+[`data/release-1.125`](data/release-1.125) and the 1.124 archive through
 `tools/refined_release.py`. `make` then checks the family, creates proofs and packages
 `fonts/`, [`docs/qa`](docs/qa) and `dist/`. `latest_pinned` in `data/params.json` keeps
 the download link at 1.117.
@@ -97,6 +98,7 @@ Steps and checks: [font/README.md](font/README.md).
 
 ## Changelog
 
+- 24.12.2026: family 1.125, sharp beaks on Э Ә, fuller drops on з б, native entry strokes in the Italic, Russian and Kazakh pairs spaced by the rule of the native Latin.
 - 24.12.2026: family 1.124, the native slanted entry stroke on г ғ к қ and a notch in в in the Regular, г spaced like н, аз яз тз opened; the Italic unchanged.
 - 24.12.2026: family 1.123, a shorter hook of у after қ ң ц щ, Italic capitals spaced like the Regular, tight pairs opened (ОЭ, ӨЗ, Гр, әр); no existing drawing changed.
 - 24.12.2026: family 1.122, even spacing after У and under the arm of Г and Ғ, punctuation clear of the Italic tails; no drawing changed.

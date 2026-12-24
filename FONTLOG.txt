@@ -298,3 +298,24 @@ The checks measure the entry strokes, the notch and the row of г and find 43 kn
 the 1.123 files.
 Built from SHA-pinned masters in data/release-1.124 over the immutable 1.123 archive.
 Not proofed on paper or by a Kazakh-reading designer. See docs/release-1.124.md.
+
+2026-12-24 — Version 1.125 / Italic I048
+-------------------------------------
+Both styles. The Latin, ь ъ ы and the author's tails of қ ң ц щ are untouched; no new characters.
+Э and Ә end in the sharp beaks of the native C (the foot of Italic Э in that of S) instead of
+blunt ends. The drops follow the native 3, y and f: Regular з 58 to 72 units (native 68), Italic з
+62 to 70 (76), Regular б 68 to 75 (75). Italic ш щ ц н ч й ү ұ and their kin begin exactly like the
+native n and u. Narrow slits where bowls meet stems are opened: 21 to 3 in the Regular, 35 to 15 in the
+Italic. Regular м has a softer inner corner and foot; the gap between its heads is kept.
+Air on the left: Э 46 units in the Regular and 47 in the Italic, з 15 and 24, Regular З 10.
+Other advances are unchanged.
+All pairs of the Russian and Kazakh alphabets are spaced by a rule measured on the Latin pairs of
+Instrument Serif. Pairs more than 15 units away from that rule: 1305 to 37 of 7056 in the Regular,
+1776 to 19 in the Italic. МЭ 30 to 59, РЭ 25 to 57, УӘ 18 to 64, БУ 30 to 71, ЬЧ 129 to 81;
+Regular Гу and Гү go 32 units under the arm instead of 88 (native Ty 26); Italic Зд 110 to 61.
+6762 character pairs change in the Regular and 11840 in the Italic, listed for the default forms
+in data/release-1.125/kerning-changes.json. Text width changes by -0.29 to +0.45 per cent.
+The checks measure the ends, drops, slits, entry strokes and all 7056 pairs per style and find
+3198 known defects in the 1.124 files.
+Built from SHA-pinned masters in data/release-1.125 over the immutable 1.124 archive.
+Not proofed on paper or by a Kazakh-reading designer. See docs/release-1.125.md.

@@ -6,8 +6,9 @@ import numpy as np
 import ots
 import uharfbuzz as hb
 from fontTools.ttLib import TTFont
+from author_rule import Rule, deviations
 from italic_rules_measure import polys, runs
-from outline_rules import breaks, dents, drawn, entry, notch, survey
+from outline_rules import beak, breaks, dents, drawn, drop, entry, notch, slits, survey
 from refined_release import STYLES, baseline, build, changed, config, outline
 from text_rules import Setter, heights, kerning, points, signed_area
 
@@ -22,7 +23,8 @@ FEATURES = ({}, {'dlig': True}, {'ss11': True}, {'ss10': True}, {'tnum': True}, 
 
 
 KINDS = ('new characters', 'new glyphs', 'changed glyphs', 'contour direction', 'other direction', 'changed pairs', 'kerning matrix', 'native kerning', 'spacing', 'row', 'overhang', 'tail clearance',
-         'under the line', 'capitals too close', 'short form', 'feature', 'height', 'new letters', 'notdef', 'master', 'hinting', 'left side bearing', 'advances', 'version', 'dents', 'breaks', 'tilted', 'corners', 'doubles', 'entry stroke', 'notch', 'kept form')
+         'under the line', 'capitals too close', 'short form', 'feature', 'height', 'new letters', 'notdef', 'master', 'hinting', 'left side bearing', 'advances', 'version', 'dents', 'breaks', 'tilted', 'corners', 'doubles', 'entry stroke', 'notch', 'kept form',
+         'sharp inner corner', 'drop', 'beak', 'author rule', 'stress mark')
 
 
 def shaper(path):
@@ -128,11 +130,22 @@ def verify(style, root):
         for name in own:
             spots = [list(s) for s in rows.get(name, [])]
             ck(spots == cfg['outline_exceptions'][style][rule].get(name, []), (style, name, rule, spots))
-    strokes, model = cfg['entry_strokes'][style], entry(font, 'n')
-    for name in strokes['glyphs']:
-        side = entry(font, name)
-        off = max((abs(a - b) for a, b in zip(side, model)), default=999)
-        ck(off <= strokes['tolerance'], (style, name, 'entry stroke', round(off)))
+    strokes = cfg['entry_strokes'][style]
+    for model, names in strokes['models'].items():
+        want = entry(native, model)
+        for name in names:
+            off = max((abs(a - b) for a, b in zip(entry(font, name), want)), default=999)
+            ck(off <= strokes['tolerance'], (style, name, 'entry stroke', model, round(off, 1)))
+    for name in own:
+        if 'uni04' in name:
+            spots = [list(s) for s in slits(font, name)]
+            ck(spots == cfg['sharp_corners'][style].get(name, []), (style, name, 'sharp inner corner', spots))
+    for name, frame, source, place, tolerance in cfg['drops'][style]:
+        size, want = drop(font, name, frame), drop(native, source, place)
+        ck(abs(size - want) <= tolerance, (style, name, 'drop', round(size, 1), source, round(want, 1)))
+    for name, end, source, mirrored in cfg['beaks']['ends'][style]:
+        off = beak(font, name, end, native, source, mirrored)
+        ck(off <= cfg['beaks']['area'], (style, name, 'beak', end, source, round(off)))
     for name, depth in cfg['notches'][style].items():
         found = notch(font, name)
         ck(abs(found - depth) <= 3, (style, name, 'notch', round(found), depth))
@@ -174,6 +187,13 @@ def verify(style, root):
             want = measure(reference) if isinstance(reference, str) else reference
             for text in followers.split():
                 ck(abs(measure(text) - want) <= tolerance, (style, text, rule, round(measure(text)), round(want)))
+    near = cfg['author_rule']
+    author = Setter(Path(f'reference/instrument-serif/fonts/ttf/InstrumentSerif-{style}.ttf').read_bytes())
+    for kind, floor in near['floor'][style].items():
+        texts = [a + b for a, b in itertools.product(*(near['letters'] if c == 'A' else near['letters'].lower() for c in kind))]
+        for text, off in deviations(setter, Rule(author, kind), texts, floor).items():
+            known = near['apart'][style].get(text)
+            ck(abs(off) <= near['limit'] if known is None else abs(off - known) <= near['drift'], (style, text, 'author rule', round(off)))
     capitals = [chr(c) for c in sorted(cmap) if 0x400 <= c < 0x530 and unicodedata.category(chr(c)) == 'Lu' and len(shape(chr(c))) == 1]
     for a, b in itertools.product(capitals, repeat=2):
         space = setter.gap(a + b)
@@ -223,10 +243,10 @@ def verify(style, root):
     for a, b in itertools.product(UP.lower(), UP.lower()):
         if len(unicodedata.normalize('NFC', a + '\u0301')) == 1:
             continue
-        plain = [g for g in shape(a + b)]
-        marked = [g for g in shape(a + '\u0301' + b)]
-        if len(plain) == 2:
-            ck(sum(g[1] for g in plain) == sum(g[1] for g in marked), (style, a + b, 'kerning across a stress mark'))
+        for plain, marked in ((a + b, a + '\u0301' + b), (b + a, b + a + '\u0301')):
+            bare, stressed = shape(plain), shape(marked)
+            if len(bare) == 2:
+                ck(sum(g[1] for g in bare) == sum(g[1] for g in stressed), (style, plain, 'kerning across a stress mark'))
     return hashes, passed, [str(x) for x in failed]
 
 
