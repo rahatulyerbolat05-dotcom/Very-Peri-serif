@@ -62,7 +62,7 @@ def check(path, exhaustive=True):
     if style=='Italic':
         from polish_audit import check as curve_check
         for ch in 'жз':
-            ck(not kinks(curve_check(f,f.getBestCmap()[ord(ch)])),'No residual curve kinks in '+ch)
+            ck(not kinks(curve_check(f,f.getBestCmap()[ord(ch)])),'No curve kink above '+str(limit)+' degrees in '+ch)
         # Author request: default г is exactly locl SRB г minus its top line.
         body=[c for c in native['glyf']['imacron'].components if c.glyphName!='uni0304']
         ck(len(body)==1 and body[0].glyphName=='dotlessi' and (body[0].x,body[0].y)==(0,0), 'Serbian ghe body is native dotlessi')
@@ -131,9 +131,10 @@ def check(path, exhaustive=True):
             ck([(x,y,on) for x,y,on in points if 220<=x<=310 and 510<=y<=516]==
                [(305,513,True),(290,513,False),(260,516,False),(229,516,True)],
                'Ya top bowl/stem seam is one tangent-matched spline')
-        ck(refined or [(x,y,on) for x,y,on in points if 211<=x<=240 and 190<=y<=220]==
-           [(213,205,True),(216,216,False),(235,207,False),(232,196,True)],
-           'Ya lower link/stem seam is one rounded spline')
+        if not refined:
+            ck([(x,y,on) for x,y,on in points if 211<=x<=240 and 190<=y<=220]==
+               [(213,205,True),(216,216,False),(235,207,False),(232,196,True)],
+               'Ya lower link/stem seam is one rounded spline')
     else:
         # Regular 1.105/1.106: round the two leg-to-bowl corners, then remove
         # the remaining kink on the inner edge of the right foot.

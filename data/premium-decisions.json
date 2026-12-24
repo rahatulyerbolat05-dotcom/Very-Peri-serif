@@ -1,8 +1,8 @@
 {
-  "date": "2026-12-23",
-  "baseline_commit": "bf995d0",
-  "release": "1.119",
-  "scope": "Pinned masters of trials 4-10; Latin unchanged.",
+  "date": "2026-12-24",
+  "baseline_commit": "a9226b4e4aac4ef3b3209253cb07a9c5a4008e03",
+  "release": "1.120",
+  "scope": "Pinned masters: redrawn Italic em and contour cleaning over 1.119; Latin unchanged.",
   "decisions": [
     {
       "status": "measured",
@@ -115,21 +115,29 @@
     {
       "status": "author decision",
       "item": "Publish the accepted rounded upper terminals of eleven Italic glyphs and the native a/q-derived ya ear. Keep the original em and all 1.115 spacing; the two em studies remain deferred."
+    },
+    {
+      "status": "author_request",
+      "item": "Keep the new Italic em and work on it further. The author then marked the distance between its two upper heads and chose variant B out of four pictures: the first head moves closer, 170 to 132 units at 0.85 of the x-height (155 in 1.119)."
+    },
+    {
+      "status": "measured",
+      "item": "The node levelling before 1.119 hid small breaks in corners and added dents. Contours of the constructed letters are cleaned again; tools/outline_rules.py counts dents, breaks, tilted lines, sharp corners and doubled nodes, 213 to 21 dents in both styles, and the remaining places are listed in the manifest."
     }
   ],
   "approved_fonts": {
-    "Regular": "8abf64749a537cf68f327606790a7f71b6236c0aa5732b08d4f200fc2f4d80de",
-    "Italic": "eb7493f347671c7970767743ba3e2997bf35882dce884c9bcc5b6fc78cb68071"
+    "Regular": "f7c1aaaf778a977f4c3bdd26982ceaa3c541ac6f0d32ca109869ad478cf80e2b",
+    "Italic": "f5e71f66fb0ad1689adda4d1f0c020bb53231f06224aad5aef3c5aab0b9d5673"
   },
   "optical_acceptance": {
-    "date": "2026-12-23",
-    "reviewer": "Claude; author reviewed trials 4-10 on screen and requested the release",
-    "scope": "Screen comparison only; the final curve smoothing (up to 2.4 units) was seen by Claude, not by the author; no print or Kazakh reader review.",
+    "date": "2026-12-24",
+    "reviewer": "Claude; the author chose the em head distance on screen and requested the release",
+    "scope": "Screen comparison only. The author saw pictures of trial 11 and four em variants, not this final build; the last contour cleaning (up to 2 units) was seen by Claude only. No print or Kazakh reader review.",
     "viewed": [
-      "docs/img/refined-1.119-regular-comparison.png",
-      "docs/img/refined-1.119-regular-alphabet.png",
-      "docs/img/refined-1.119-italic-comparison.png",
-      "docs/img/refined-1.119-italic-alphabet.png"
+      "docs/img/refined-1.120-regular-comparison.png",
+      "docs/img/refined-1.120-regular-alphabet.png",
+      "docs/img/refined-1.120-italic-comparison.png",
+      "docs/img/refined-1.120-italic-alphabet.png"
     ]
   },
   "previous_approved_fonts": {
@@ -208,6 +216,10 @@
     "1.118": {
       "Regular": "b9ccbbff9df655f7e029fba69de689de283e8c78010b4a2cc2d0b7ddfefa8687",
       "Italic": "9f32d68ba6aa619858fdd5743c4a8296dd5f20602b6fb2a190fe9f8c88528d30"
+    },
+    "1.119": {
+      "Regular": "8abf64749a537cf68f327606790a7f71b6236c0aa5732b08d4f200fc2f4d80de",
+      "Italic": "eb7493f347671c7970767743ba3e2997bf35882dce884c9bcc5b6fc78cb68071"
     }
   },
   "previous_optical_acceptance": {
@@ -605,6 +617,42 @@
         "Global contour/optical queue remains open.",
         "No native Windows/macOS/commercial-app or physical print test."
       ]
+    },
+    "1.118": {
+      "date": "2026-12-23",
+      "reviewer": "Claude; author supplied the final em SVG and requested publication",
+      "scope": "Author em source and its final serialized output only; no global optical acceptance.",
+      "viewed": [
+        "docs/img/author-em-1.118-comparison.png",
+        "docs/img/author-em-1.118-context.png",
+        "docs/img/author-em-1.118-details.png",
+        "docs/img/author-em-1.118-words-light.png",
+        "docs/img/author-em-1.118-words-dark.png"
+      ],
+      "decisions": [
+        "Preserve the author SVG byte for byte with the 1.117 mapping; no smoothing.",
+        "Round right shoulder replaces the flat top and short step of 1.117; left shoulder, middle turn and tail are unchanged.",
+        "Keep advance 523, LSB -9 and original GPOS; no new contacts seen in words or measured in pairs.",
+        "Retain the author-supplied 2.1 degree joint at the stem edge and the curvature jump on the head."
+      ],
+      "author_em_assertions": 6341,
+      "all_visible_em_pair_modes": 1858,
+      "limitations": [
+        "Global contour/optical queue remains open.",
+        "No native Windows/macOS/commercial-app or physical print test."
+      ]
+    },
+    "1.119": {
+      "date": "2026-12-23",
+      "reviewer": "Claude; author reviewed trials 4-10 on screen and requested the release",
+      "scope": "Screen comparison only; the final curve smoothing (up to 2.4 units) was seen by Claude, not by the author; no print or Kazakh reader review.",
+      "viewed": [
+        "docs/img/refined-1.119-regular-comparison.png",
+        "docs/img/refined-1.119-regular-alphabet.png",
+        "docs/img/refined-1.119-italic-comparison.png",
+        "docs/img/refined-1.119-italic-alphabet.png"
+      ],
+      "correction": "The reviewer line overstates the author review: explicit approval is recorded for trial 4 and for variant A of Italic zhe and em; the other trials were sent as pictures and the release was then requested."
     }
   }
 }

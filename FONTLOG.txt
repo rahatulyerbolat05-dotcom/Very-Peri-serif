@@ -208,3 +208,16 @@ forms in the Regular (ss11). Revise Cyrillic spacing: lowercase, capitals, capit
 lowercase, figures and punctuation. The Latin outlines, metrics and kerning are unchanged.
 Built from SHA-pinned masters in data/release-1.119 over the immutable 1.118 archive.
 Not proofed on paper or by a Kazakh-reading designer. See docs/release-1.119.md.
+
+2026-12-24 — Version 1.120 / Italic I044
+-------------------------------------
+Bring the two upper heads of the Italic em closer, 132 units apart at 0.85 of the
+x-height instead of 155; the author marked this distance and chose it among four
+variants. Advance 559, left side bearing 12; mark anchors follow, kerning is unchanged.
+Clean the contours of the other constructed letters: the node levelling before 1.119 had
+added small dents. The new outline rules count 213 dents in 1.119 and 21 in 1.120, all
+listed in the manifest; outlines move by 3.2 units at most, except the narrow notches of
+Italic zhe. Two checks of 1.119 that measured nothing are replaced or switched off; see the
+correction in docs/release-1.119.md. The Latin outlines, metrics and kerning are unchanged.
+Built from SHA-pinned masters in data/release-1.120 over the immutable 1.119 archive.
+Not proofed on paper or by a Kazakh-reading designer. See docs/release-1.120.md.

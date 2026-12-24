@@ -5,8 +5,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ots
 import uharfbuzz as hb
 from fontTools.ttLib import TTFont
-from polish_audit import check as audit
-from refined_release import STYLES, baseline, build, config, outline
+from italic_rules_measure import polys, runs
+from outline_rules import breaks, dents, drawn, survey
+from refined_release import STYLES, baseline, build, changed, config, outline
 
 UP = 'АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯӘҒҚҢӨҰҮҺІ'
 TEXTS = ('Съешь же ещё этих мягких французских булок', 'Қазақ тілі, Ұлы дала, Өнер және ғылым', '«Утро» 5 000 ₸ № 47 — „мысль“',
@@ -34,8 +35,14 @@ def shaper(path):
     return font, shape
 
 
+def whites(font, name, height):
+    ink = runs(polys(font, name, 0), height)
+    return [b[0] - a[1] for a, b in zip(ink, ink[1:])]
+
+
 def verify(style, root):
     root = Path(root)
+    cfg = config()
     passed, failed = 0, []
 
     def ck(ok, label):
@@ -72,10 +79,22 @@ def verify(style, root):
     for name in native.getGlyphOrder():
         ck(outline(font, glyphs, name) == outline(native, natives, name) and font['hmtx'][name] == native['hmtx'][name], (style, name, 'native'))
     cmap = font.getBestCmap()
-    advances = [c for c in UP + UP.lower() if font['hmtx'][cmap[ord(c)]][0] != old['hmtx'][cmap[ord(c)]][0]]
-    ck(advances == ['ә'], (style, 'advances', advances))
-    for c in UP + UP.lower():
-        ck(not [k for k in audit(font, cmap[ord(c)])['kink'] if k[0] > 11.9], (style, c, 'kink'))
+    advances = [n for n in font.getGlyphOrder() if font['hmtx'][n][0] != old['hmtx'][n][0]]
+    ck(advances == cfg['changed_advances'][style], (style, 'advances', advances))
+    scope = sorted(changed(font, old))
+    ck(scope == cfg['changed_glyphs'][style], (style, 'changed glyphs', sorted(set(scope) ^ set(cfg['changed_glyphs'][style]))))
+    own = drawn(font, native)
+    for rule, rows in survey(font, own).items():
+        for name in own:
+            spots = [list(s) for s in rows.get(name, [])]
+            ck(spots == cfg['outline_exceptions'][style][rule].get(name, []), (style, name, rule, spots))
+    if style == 'Italic':
+        em, want = cmap[ord('м')], cfg['italic_em']
+        top, low = whites(font, em, 433.1), whites(font, em, 92.1)
+        ck(font['hmtx'][em] == (want['advance'], want['lsb']), (style, 'em metrics', font['hmtx'][em]))
+        ck(abs(max(top) - want['head_gap']) <= 1.5, (style, 'em head gap', max(top)))
+        ck(max(top) / low[0] <= want['gap_to_left_counter'], (style, 'em head gap to left counter', round(max(top) / low[0], 2)))
+        ck(not breaks(font, em, 5, 1.5) and not dents(font, em), (style, 'em smooth contour'))
     for text, features in itertools.product(TEXTS + tuple(a + b for a, b in itertools.product(UP, UP.lower())), FEATURES):
         want = shape(text, features)
         ck('.notdef' not in {g[0] for g in want}, (style, text, features, 'notdef'))

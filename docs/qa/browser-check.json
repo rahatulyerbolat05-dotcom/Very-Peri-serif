@@ -10,12 +10,12 @@
     "Russian/Kazakh PDF text roundtrip"
   ],
   "fonts": {
-    "fonts/ttf/VeryPeriSerif-Regular.ttf": "8abf64749a537cf68f327606790a7f71b6236c0aa5732b08d4f200fc2f4d80de",
-    "fonts/ttf/VeryPeriSerif-Italic.ttf": "eb7493f347671c7970767743ba3e2997bf35882dce884c9bcc5b6fc78cb68071",
-    "fonts/otf/VeryPeriSerif-Regular.otf": "70fee096d82a31358adbf6dcbc9f4180d17253a8f445dc4a63f0dd74588458bc",
-    "fonts/otf/VeryPeriSerif-Italic.otf": "2a46d96ab94a144c15716cfbcf9dfab2d002160a5ff7a6a20c750581d583b6ac",
-    "fonts/webfonts/VeryPeriSerif-Regular.woff2": "06c0b5a8d3f7b08c399c1e76a636610f348556659c925f4dfcd1d2fa8099ecb2",
-    "fonts/webfonts/VeryPeriSerif-Italic.woff2": "7a3dda85772526a62ac2f2a055d9101d94b79a7853cc10be8cba63c2efa4861a"
+    "fonts/ttf/VeryPeriSerif-Regular.ttf": "f7c1aaaf778a977f4c3bdd26982ceaa3c541ac6f0d32ca109869ad478cf80e2b",
+    "fonts/ttf/VeryPeriSerif-Italic.ttf": "f5e71f66fb0ad1689adda4d1f0c020bb53231f06224aad5aef3c5aab0b9d5673",
+    "fonts/otf/VeryPeriSerif-Regular.otf": "b4b36d8a0075a2b6585786bfe4a649518e54117a6c4f5ee990fac9a474c85bd5",
+    "fonts/otf/VeryPeriSerif-Italic.otf": "b7260f94abac42e610b6040858785317b802a52ca51b3db92631a6de19a0c692",
+    "fonts/webfonts/VeryPeriSerif-Regular.woff2": "30ada17f40a2e76d9a2848bfe6d987595baffd265f48d98e9846131ce0a7174d",
+    "fonts/webfonts/VeryPeriSerif-Italic.woff2": "3cf97b3bad04a348d1e722119e941139a82b265777b5d58ab70d75121cd96f37"
   },
   "results": {
     "results": [
@@ -38,11 +38,11 @@
         "style": "Italic",
         "status": "loaded",
         "widths": [
-          1141.6300048828125,
-          904.574462890625,
+          1143.93408203125,
+          909.1824340820312,
           746.8787231445312,
-          1037.822265625,
-          415.8713073730469,
+          1040.126220703125,
+          420.47930908203125,
           484.9270935058594,
           585.4070434570312
         ]
@@ -66,11 +66,11 @@
         "style": "Italic",
         "status": "loaded",
         "widths": [
-          1141.6300048828125,
-          904.574462890625,
+          1143.93408203125,
+          909.1824340820312,
           746.8787231445312,
-          1037.822265625,
-          415.8713073730469,
+          1040.126220703125,
+          420.47930908203125,
           484.9270935058594,
           585.4070434570312
         ]
@@ -94,11 +94,11 @@
         "style": "Italic",
         "status": "loaded",
         "widths": [
-          1141.6300048828125,
-          904.574462890625,
+          1143.93408203125,
+          909.1824340820312,
           746.8787231445312,
-          1037.822265625,
-          415.8713073730469,
+          1040.126220703125,
+          420.47930908203125,
           484.9270935058594,
           585.4070434570312
         ]

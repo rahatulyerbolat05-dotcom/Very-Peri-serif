@@ -170,7 +170,7 @@ def main():
         # writing the immutable ZIP or refreshing its public latest alias.
         subprocess.run([sys.executable,'-I','tools/check_italic_revision.py','--root',str(FONTS)],check=True)
     if REFINED_RELEASE:
-        subprocess.run([sys.executable,'-I','tools/check_refined.py','--root',str(FONTS),'--report','docs/qa/refined-1.119.json'],check=True)
+        subprocess.run([sys.executable,'-I','tools/check_refined.py','--root',str(FONTS),'--report',f'docs/qa/refined-{CONFIG["version"]}.json'],check=True)
     if AUTHOR_EM_RELEASE:
         subprocess.run([sys.executable,'-I','tools/check_author_em.py','--root',str(FONTS),'--report','docs/qa/author-em-final.json'],check=True)
     qa=json.loads((SRC/'quality-summary.json').read_text())

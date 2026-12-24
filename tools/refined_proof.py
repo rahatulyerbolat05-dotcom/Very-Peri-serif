@@ -14,7 +14,7 @@ CFG = config()
 matplotlib.rcParams['svg.hashsalt'] = 'VeryPeriSerifRefined' + CFG['version']
 INK, OLD = '#272333', '#8b8580'
 WORDS = {'Regular': ('Жаңа мәтін', 'Үлкен Ұлттық', 'Счастье Ключ', '«Заря» 5000₸', 'Удача Туман'),
-         'Italic': ('мягкий жук', 'Город Газета', 'Удача Узор', '«Қазақ» 5000₸', 'по-казахски')}
+         'Italic': ('мама мимо', 'шумим темп', 'мягкий жук', 'Қазақ тілі мен', 'Алма Аманат')}
 
 
 def comparison(style, old, new):

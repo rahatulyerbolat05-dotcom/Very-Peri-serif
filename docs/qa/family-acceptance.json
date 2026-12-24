@@ -2,9 +2,9 @@
   "fonts": [
     {
       "file": "build/release/VeryPeriSerif-Regular.ttf",
-      "sha256": "8abf64749a537cf68f327606790a7f71b6236c0aa5732b08d4f200fc2f4d80de",
+      "sha256": "f7c1aaaf778a977f4c3bdd26982ceaa3c541ac6f0d32ca109869ad478cf80e2b",
       "style": "Regular",
-      "version": "Version 1.119",
+      "version": "Version 1.120",
       "passed": 1614,
       "failed": 0,
       "checks": [
@@ -1661,15 +1661,15 @@
     },
     {
       "file": "build/release/VeryPeriSerif-Italic.ttf",
-      "sha256": "eb7493f347671c7970767743ba3e2997bf35882dce884c9bcc5b6fc78cb68071",
+      "sha256": "f5e71f66fb0ad1689adda4d1f0c020bb53231f06224aad5aef3c5aab0b9d5673",
       "style": "Italic",
-      "version": "Version 1.119",
-      "passed": 2860,
+      "version": "Version 1.120",
+      "passed": 2859,
       "failed": 0,
       "checks": [
         "Russian and Kazakh coverage",
-        "No residual curve kinks in ж",
-        "No residual curve kinks in з",
+        "No curve kink above 4 degrees in ж",
+        "No curve kink above 4 degrees in з",
         "Serbian ghe body is native dotlessi",
         "Wider ghe advance",
         "Wider ghe preserves diagonal stem at y=205.1",
@@ -1702,7 +1702,6 @@
         "Ya has no micro-segment at either repaired join",
         "Ya has no curvature wobble at either repaired join",
         "Ya has exactly body and counter contours",
-        "Ya lower link/stem seam is one rounded spline",
         "No experimental PUA characters",
         "Native outlines, hints and metrics preserved",
         "Attached stress А {} ru",
@@ -4605,6 +4604,6 @@
       "raster_homoglyphs": []
     }
   ],
-  "passed": 4474,
+  "passed": 4473,
   "failed": 0
 }
