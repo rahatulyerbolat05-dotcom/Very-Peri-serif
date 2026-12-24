@@ -1,8 +1,8 @@
 {
   "date": "2026-12-24",
-  "baseline_commit": "1f1da2bda9adcbcac24447d5eeffc205f60c492d",
-  "release": "1.123",
-  "scope": "Pinned masters: a contextual у with a shorter hook after letters with a tail, Italic capitals spaced like the Regular, tight pairs opened over 1.122; existing outlines, advances, hinting and Latin unchanged.",
+  "baseline_commit": "a51c7e2cfacbdfacdcfa5b5ef2db25b4b17c3f6a",
+  "release": "1.124",
+  "scope": "Pinned masters, Regular only: the native slanted entry stroke on г ғ ґ ҕ ѓ and к қ ҝ ќ, a notch in в, г spaced like н, аз яз тз opened over 1.123; the former flat г ғ ґ ҕ ѓ kept in ss11 and in Serbian and Macedonian text; Latin, capitals, ь ъ ы and the whole Italic unchanged.",
   "decisions": [
     {
       "status": "measured",
@@ -179,21 +179,45 @@
     {
       "status": "open",
       "item": "The short hook depends on contextual alternates (calt). Checked in HarfBuzz and Chromium only; Word and InDesign were not tested."
+    },
+    {
+      "status": "author_request",
+      "item": "The author asked what the slanted corners of the native n and u are and which Cyrillic letters should follow them, saw a map of all lowercase letters with trial outlines of г ғ к қ в beside the old ones, and asked for release 1.124 with all of these edits."
+    },
+    {
+      "status": "measured",
+      "item": "The entry stroke of 24 Regular letters is compared with the native n: г ғ ґ ҕ ѓ differed by 91 units and now by 0, к қ ҝ ќ by 35 and now by 4. The notch of в is 35 units deep instead of 7; a deeper one makes the hairline of the bowl uneven, 23 to 27 units instead of 25."
+    },
+    {
+      "status": "measured",
+      "item": "The advance of г grows from 301 to 309 and of ғ from 307 to 311, the drawings keep their width. The note given with the picture said that letter widths do not change; the final numbers are disclosed in docs/release-1.124.md. Running text sets wider by 0.02 per cent at most."
+    },
+    {
+      "status": "measured",
+      "item": "г is spaced like н after every letter: уг 180 to 161 with ун at 158, гг 186 to 209 with гн at 205. check_refined.py finds 43 known defects of the entry strokes, the notch and these rows in the 1.123 files."
+    },
+    {
+      "status": "measured",
+      "item": "г has no notch between the entry stroke and its bar: with one the letter reads as the Latin r. The dent on the bowl of в, listed as an outline exception since 1.120, is repaired and the exception is removed."
+    },
+    {
+      "status": "open",
+      "item": "Eleven open serif families with Cyrillic keep flat heads on these letters, slanted ones are closer to Bulgarian Cyrillic. No Kazakh-reading designer has seen г ғ к қ with the new heads; the question is on the print sheet."
     }
   ],
   "approved_fonts": {
-    "Regular": "4d0689e2451ac0cb5a8a9f425925d3077ec38c3d72b78923a441d4c6c1a928b1",
-    "Italic": "fb2078803d3fd536daee75c4be7f2fe2a4abc8fcd0ec312f3dc9b716d0e82c57"
+    "Regular": "8c91aa7e888d334f48447bc224123e5510a94a3f0daa1869fd58c7aabe258a14",
+    "Italic": "5f38f113afd7430e2a514d4d8afae68aa9b4f0143d3496976af53bdd556f3b16"
   },
   "optical_acceptance": {
     "date": "2026-12-24",
-    "reviewer": "Claude; the author saw pictures of trial 14 on screen and requested the release",
-    "scope": "Screen comparison only. The author saw pictures of trial 14, not this final build; the repaired short form of ў, the letters ӯ ӱ ӳ, Italic ұу and үу, Serbian ду, the Regular pairs РЖ ГО ЬЗ ЭТ ЯМ АЗ and some Italic capitals before lowercase were seen by Claude only. No print, no Kazakh-reading designer, no native readers of the added languages.",
+    "reviewer": "Claude; the author saw a picture of trial outlines on screen and requested the release",
+    "scope": "Screen comparison only. The author saw a picture with trial outlines of г ғ к қ в, not this final build. The same stroke on ґ ҕ ѓ ќ ҝ, the new left margin of г and the spacing before г were seen by Claude only. No print, no Kazakh-reading designer, no native readers of the added languages.",
     "viewed": [
-      "docs/img/refined-1.123-regular-comparison.png",
-      "docs/img/refined-1.123-regular-alphabet.png",
-      "docs/img/refined-1.123-italic-comparison.png",
-      "docs/img/refined-1.123-italic-alphabet.png"
+      "docs/img/refined-1.124-regular-comparison.png",
+      "docs/img/refined-1.124-regular-alphabet.png",
+      "docs/img/refined-1.124-italic-comparison.png",
+      "docs/img/refined-1.124-italic-alphabet.png"
     ]
   },
   "previous_approved_fonts": {
@@ -288,6 +312,10 @@
     "1.122": {
       "Regular": "da1bd223725e89d512f70e261f21e1603051d624915dcd1eb9d23b59a00ef4eb",
       "Italic": "fe40155a7b7c4013255606c91ddd8fb0da0dc010e0071cd35880c3d8ed7e7a9b"
+    },
+    "1.123": {
+      "Regular": "4d0689e2451ac0cb5a8a9f425925d3077ec38c3d72b78923a441d4c6c1a928b1",
+      "Italic": "fb2078803d3fd536daee75c4be7f2fe2a4abc8fcd0ec312f3dc9b716d0e82c57"
     }
   },
   "previous_optical_acceptance": {
@@ -757,6 +785,17 @@
         "docs/img/refined-1.122-regular-alphabet.png",
         "docs/img/refined-1.122-italic-comparison.png",
         "docs/img/refined-1.122-italic-alphabet.png"
+      ]
+    },
+    "1.123": {
+      "date": "2026-12-24",
+      "reviewer": "Claude; the author saw pictures of trial 14 on screen and requested the release",
+      "scope": "Screen comparison only. The author saw pictures of trial 14, not this final build; the repaired short form of ў, the letters ӯ ӱ ӳ, Italic ұу and үу, Serbian ду, the Regular pairs РЖ ГО ЬЗ ЭТ ЯМ АЗ and some Italic capitals before lowercase were seen by Claude only. No print, no Kazakh-reading designer, no native readers of the added languages.",
+      "viewed": [
+        "docs/img/refined-1.123-regular-comparison.png",
+        "docs/img/refined-1.123-regular-alphabet.png",
+        "docs/img/refined-1.123-italic-comparison.png",
+        "docs/img/refined-1.123-italic-alphabet.png"
       ]
     }
   }

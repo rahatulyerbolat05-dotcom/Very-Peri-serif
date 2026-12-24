@@ -278,3 +278,23 @@ data/release-1.123/kerning-changes.json. The checks measure these places and fin
 defects in the 1.122 files.
 Built from SHA-pinned masters in data/release-1.123 over the immutable 1.122 archive.
 Not proofed on paper or by a Kazakh-reading designer. See docs/release-1.123.md.
+
+2026-12-24 — Version 1.124 / Italic I047, unchanged
+-------------------------------------
+Regular only. The Latin, the capitals, ь ъ ы and the whole Italic are untouched.
+г ғ ґ ҕ ѓ and к қ ҝ ќ in every contextual form now begin with the slanted entry stroke of the
+native n instead of a flat serif. г keeps a straight bar without a notch, which tells it from
+the Latin r. In в the notch between the entry stroke and the bowl is 35 units deep instead of
+7; the native p has 53.
+г is spaced like н: left bearing 15 instead of 7 and the kerning of н after every letter, so
+уг and үг close up and гг opens. Advances: г ѓ 301 to 309, ґ 296 to 304, ҕ 452 to 460,
+ғ 307 to 311; the drawings themselves are as wide as before.
+The tail of а ӑ я т stands 16 units from з ҙ ӟ instead of 10, as in the native ax.
+Five added forms keep the flat г ғ ґ ҕ ѓ with their former spacing: ss11, and by default
+Serbian and Macedonian text.
+1441 character pairs change in the Regular, all listed in
+data/release-1.124/kerning-changes.json; text sets wider by 0.02 per cent at most.
+The checks measure the entry strokes, the notch and the row of г and find 43 known defects in
+the 1.123 files.
+Built from SHA-pinned masters in data/release-1.124 over the immutable 1.123 archive.
+Not proofed on paper or by a Kazakh-reading designer. See docs/release-1.124.md.

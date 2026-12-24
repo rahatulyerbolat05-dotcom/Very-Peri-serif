@@ -1,8 +1,8 @@
 {
-  "version": "1.123",
-  "italic_version": "1.123",
-  "archive": "dist/VeryPeriSerif-1.123.zip",
-  "archive_sha256": "d1ee7d9fe352f0821caf45ae5ac9bf8939986a3be0aaede6d9437d040ff737bc",
+  "version": "1.124",
+  "italic_version": "1.124",
+  "archive": "dist/VeryPeriSerif-1.124.zip",
+  "archive_sha256": "a1d3a8c51caeb3004cd3e1cd1ace3cd455dd38f869baaf016d284dc5c4242244",
   "members": [
     "AUTHORS.txt",
     "CONTRIBUTORS.txt",
@@ -19,13 +19,13 @@
     "fonts/webfonts/VeryPeriSerif-Regular.woff2",
     "fonts/webfonts/very-peri-serif.css",
     "specimen/VeryPeriSerif-Family-Specimen.pdf",
-    "specimen/VeryPeriSerif-Refined-1.123.pdf",
+    "specimen/VeryPeriSerif-Refined-1.124.pdf",
     "specimen/VeryPeriSerif-Regular-Specimen.pdf",
     "specimen/family.html"
   ],
   "otf": {
     "Regular": {
-      "glyphs": 766,
+      "glyphs": 771,
       "hausdorff_worst": 0.707,
       "over_limit": [],
       "exact_cubic_control_error": {
@@ -37,14 +37,14 @@
       "hausdorff_worst": 0.713,
       "over_limit": [],
       "exact_cubic_control_error": {
-        "uni044F": 7.1930621793545535e-06,
-        "uni043B": 7.193062154233074e-06,
-        "uni0447": 7.19306215925737e-06,
-        "uni0493": 7.19306215925737e-06,
         "uni0446": 7.193062154233074e-06,
-        "uni04A3": 7.19306215925737e-06,
+        "uni0493": 7.19306215925737e-06,
+        "uni0447": 7.19306215925737e-06,
+        "uni043B": 7.193062154233074e-06,
+        "uni0433": 7.509777353977075e-05,
         "uni0449": 7.1930621793545535e-06,
-        "uni0433": 7.509777353977075e-05
+        "uni044F": 7.1930621793545535e-06,
+        "uni04A3": 7.19306215925737e-06
       }
     }
   },

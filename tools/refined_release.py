@@ -8,7 +8,7 @@ from fontTools.pens.reverseContourPen import ReverseContourPen
 from fontTools.pens.t2CharStringPen import T2CharStringPen
 from fontTools.misc.timeTools import timestampSinceEpoch
 
-MANIFEST = Path('data/release-1.123/manifest.json')
+MANIFEST = Path('data/release-1.124/manifest.json')
 STYLES = ('Regular', 'Italic')
 SHARED = ('GSUB', 'GPOS', 'GDEF', 'name', 'cmap', 'STAT', 'meta', 'OS/2')
 

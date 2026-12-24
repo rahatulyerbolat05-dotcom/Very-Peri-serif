@@ -7,7 +7,7 @@ import ots
 import uharfbuzz as hb
 from fontTools.ttLib import TTFont
 from italic_rules_measure import polys, runs
-from outline_rules import breaks, dents, drawn, survey
+from outline_rules import breaks, dents, drawn, entry, notch, survey
 from refined_release import STYLES, baseline, build, changed, config, outline
 from text_rules import Setter, heights, kerning, points, signed_area
 
@@ -22,7 +22,7 @@ FEATURES = ({}, {'dlig': True}, {'ss11': True}, {'ss10': True}, {'tnum': True}, 
 
 
 KINDS = ('new characters', 'new glyphs', 'changed glyphs', 'contour direction', 'other direction', 'changed pairs', 'kerning matrix', 'native kerning', 'spacing', 'row', 'overhang', 'tail clearance',
-         'under the line', 'capitals too close', 'short form', 'feature', 'height', 'new letters', 'notdef', 'master', 'hinting', 'left side bearing', 'advances', 'version', 'dents', 'breaks', 'tilted', 'corners', 'doubles')
+         'under the line', 'capitals too close', 'short form', 'feature', 'height', 'new letters', 'notdef', 'master', 'hinting', 'left side bearing', 'advances', 'version', 'dents', 'breaks', 'tilted', 'corners', 'doubles', 'entry stroke', 'notch', 'kept form')
 
 
 def shaper(path):
@@ -128,6 +128,17 @@ def verify(style, root):
         for name in own:
             spots = [list(s) for s in rows.get(name, [])]
             ck(spots == cfg['outline_exceptions'][style][rule].get(name, []), (style, name, rule, spots))
+    strokes, model = cfg['entry_strokes'][style], entry(font, 'n')
+    for name in strokes['glyphs']:
+        side = entry(font, name)
+        off = max((abs(a - b) for a, b in zip(side, model)), default=999)
+        ck(off <= strokes['tolerance'], (style, name, 'entry stroke', round(off)))
+    for name, depth in cfg['notches'][style].items():
+        found = notch(font, name)
+        ck(abs(found - depth) <= 3, (style, name, 'notch', round(found), depth))
+    for name, source in cfg['kept_forms'][style].items():
+        ck(name in present and outline(font, glyphs, name) == outline(old, before, source) and font['hmtx'][name] == old['hmtx'][source]
+           and instructions(font, name) == instructions(old, source), (style, name, 'kept form'))
     if style == 'Italic':
         em, want = cmap[ord('м')], cfg['italic_em']
         top, low = whites(font, em, 433.1), whites(font, em, 92.1)

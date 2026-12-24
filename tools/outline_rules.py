@@ -6,6 +6,7 @@ DENT_SPAN, DENT_TURN = 16, 6
 ARM, BREAK = 20, 4
 LINE, SLOPE = 36, .022
 CORNER = 30
+ENTRY = (444, 450, 458, 466, 474, 482, 490, 498)
 
 
 def turn(a, b, c):
@@ -101,6 +102,31 @@ def corners(font, name):
 def doubles(font, name):
     return [(b[0], b[1]) for contour in contours(font, name) for a, b in zip(contour, contour[1:] + contour[:1])
             if a[:2] == b[:2] and (a[2] or b[2])]
+
+
+def crossings(font, name, level, axis=1):
+    found = []
+    for contour in contours(font, name):
+        points = trace(contour)
+        for a, b in zip(points, points[1:] + points[:1]):
+            if (a[axis] <= level) != (b[axis] <= level):
+                t = (level - a[axis]) / (b[axis] - a[axis])
+                found.append(a[1 - axis] + t * (b[1 - axis] - a[1 - axis]))
+    return sorted(found)
+
+
+def entry(font, name):
+    sides = [crossings(font, name, level)[:1] for level in ENTRY]
+    if not all(sides):
+        return []
+    edge = min(s[0] for s in sides)
+    return [s[0] - edge for s in sides]
+
+
+def notch(font, name):
+    spots = [p[0] for contour in contours(font, name) for p in contour]
+    tops = [max(crossings(font, name, x + .5, 0), default=0) for x in range(round(min(spots)), round(max(spots)))]
+    return max(min(max(tops[:i + 1]), max(tops[i:])) - top for i, top in enumerate(tops))
 
 
 RULES = {'dents': dents, 'breaks': breaks, 'tilted': tilted, 'corners': corners, 'doubles': doubles}

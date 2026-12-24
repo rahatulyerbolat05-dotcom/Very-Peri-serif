@@ -10,12 +10,12 @@
     "Russian/Kazakh PDF text roundtrip"
   ],
   "fonts": {
-    "fonts/ttf/VeryPeriSerif-Regular.ttf": "4d0689e2451ac0cb5a8a9f425925d3077ec38c3d72b78923a441d4c6c1a928b1",
-    "fonts/ttf/VeryPeriSerif-Italic.ttf": "fb2078803d3fd536daee75c4be7f2fe2a4abc8fcd0ec312f3dc9b716d0e82c57",
-    "fonts/otf/VeryPeriSerif-Regular.otf": "ccc72cb72dc77d137cc5eb3dd41c7946629c1472fb50ab2be6e948229521485a",
-    "fonts/otf/VeryPeriSerif-Italic.otf": "8d97c0052f0292603daf71419b6264b1439d85b8ab03d2591eea9b1150385ded",
-    "fonts/webfonts/VeryPeriSerif-Regular.woff2": "8a38b0d21999db22b930b841879295b92aa895ab6791d7db982b72600fa861c9",
-    "fonts/webfonts/VeryPeriSerif-Italic.woff2": "c95cfcc74c0eea55195fb25a122377be5e51c510b5c8f6469498a9fd9488b3f6"
+    "fonts/ttf/VeryPeriSerif-Regular.ttf": "8c91aa7e888d334f48447bc224123e5510a94a3f0daa1869fd58c7aabe258a14",
+    "fonts/ttf/VeryPeriSerif-Italic.ttf": "5f38f113afd7430e2a514d4d8afae68aa9b4f0143d3496976af53bdd556f3b16",
+    "fonts/otf/VeryPeriSerif-Regular.otf": "c199427b03a9146fc1ed569b38b2c8014c9995c02d844c0107da73d054eb5313",
+    "fonts/otf/VeryPeriSerif-Italic.otf": "ea9ad4ff542de4ca5c97f5e487efe92718a74eb78712f4374dc86d7cc2a73357",
+    "fonts/webfonts/VeryPeriSerif-Regular.woff2": "6d38c83714a84e7f8616ca45fbd8a05ed45ee4223408211f356cca65f0fdebca",
+    "fonts/webfonts/VeryPeriSerif-Italic.woff2": "f35945b2f00c43ca3bcb8310122b43e936709d9f56f8a0cddb074a010522ba23"
   },
   "results": {
     "results": [
@@ -24,14 +24,14 @@
         "style": "Regular",
         "status": "loaded",
         "widths": [
-          1071.2940673828125,
-          834.75048828125,
-          726.3346557617188,
-          992.38232421875,
+          1071.166015625,
+          835.198486328125,
+          728.6387939453125,
+          992.7664184570312,
           415.231201171875,
           470.2711486816406,
           568.7670288085938,
-          926.2703857421875,
+          926.7823486328125,
           968.766357421875,
           670.65478515625
         ]
@@ -58,14 +58,14 @@
         "style": "Regular",
         "status": "loaded",
         "widths": [
-          1071.2940673828125,
-          834.75048828125,
-          726.3346557617188,
-          992.38232421875,
+          1071.166015625,
+          835.198486328125,
+          728.6387939453125,
+          992.7664184570312,
           415.231201171875,
           470.2711486816406,
           568.7670288085938,
-          926.2703857421875,
+          926.7823486328125,
           968.766357421875,
           670.65478515625
         ]
@@ -92,14 +92,14 @@
         "style": "Regular",
         "status": "loaded",
         "widths": [
-          1071.2940673828125,
-          834.75048828125,
-          726.3346557617188,
-          992.38232421875,
+          1071.166015625,
+          835.198486328125,
+          728.6387939453125,
+          992.7664184570312,
           415.231201171875,
           470.2711486816406,
           568.7670288085938,
-          926.2703857421875,
+          926.7823486328125,
           968.766357421875,
           670.65478515625
         ]
