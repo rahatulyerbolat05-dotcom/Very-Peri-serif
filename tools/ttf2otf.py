@@ -99,7 +99,7 @@ def check(ttf,otf):
         pa=samples(ga,n);pb=samples(gb,n)
         dev=max(nearest(pa,pb),nearest(pb,pa));worst=max(worst,dev)   # Hausdorff distance of the outlines
         if dev>MAX_ERR+0.5:bad.append((n,round(float(dev),3)))
-    exact={n:exact_cubic_error(a,b,n) for n in exact_names(a) if n in ga}
+    exact={n:exact_cubic_error(a,b,n) for n in sorted(exact_names(a)) if n in ga}
     assert all(error<.002 for error in exact.values()),('Exact CFF outline drift',exact)
     return dict(glyphs=len(a.getGlyphOrder()),hausdorff_worst=round(float(worst),3),over_limit=bad,exact_cubic_control_error=exact)
 

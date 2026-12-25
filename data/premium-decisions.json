@@ -1,8 +1,8 @@
 {
-  "date": "2026-12-24",
-  "baseline_commit": "7df5a5b4727f7b560f7bbb2d74ef49cee9529e56",
-  "release": "1.125",
-  "scope": "Pinned masters, both styles: sharp beaks of Э Ә, fuller drops of з and б, native entry strokes in the Italic, opened slits at the joints, and the pairs of the Russian and Kazakh alphabets spaced by a rule measured on the native Latin over 1.124; Latin, ь ъ ы and the tails of the author unchanged.",
+  "date": "2026-12-25",
+  "baseline_commit": "86c2ee00c80eafaf0821dc7a3b4f8cc573158979",
+  "release": "1.126",
+  "scope": "Pinned masters, both styles: the printed т as the default of the Regular with the three-legged т in ss08 and in Bulgarian text, narrower Д Ә Ə Ъ, their pairs and punctuation spaced by the rule measured on the native Latin over 1.125; Latin, ь ъ ы, the tails of the author and all other letters unchanged.",
   "decisions": [
     {
       "status": "measured",
@@ -235,21 +235,53 @@
     {
       "status": "open",
       "item": "The author asked whether some Cyrillic letters are too wide for Instrument Serif. Measured against 23 serif families with Cyrillic: Regular т, Д, Ә, Ъ, Г and з are wider than usual, ж ш щ ю ы ф м narrower. Widths are unchanged in 1.125; narrower drawings are shown separately."
+    },
+    {
+      "status": "author_request",
+      "item": "The author saw two pictures of trial 16, one with three variants of the Regular т and one with narrower Д Ә Ъ, and answered with the printed т and the three narrower letters for release 1.126."
+    },
+    {
+      "status": "measured",
+      "item": "Drawn width against the native Latin of the same style, 1.125 to 1.126: Д to A 1.12 to 1.00 in both styles, Ә to C 1.15 to 1.04 and 1.16 to 1.05, the arm of Ъ to that of T 1.00 to 0.84 and 0.99 to 0.83. All six values stood outside the middle 80 per cent of 23 serif families with Cyrillic and stand inside it now."
+    },
+    {
+      "status": "measured",
+      "item": "The three-legged т was 692 units wide in the Regular, wider than ш 614 and ж 556; the printed т is 318. Russian text in the Regular sets 4.6 per cent shorter in the text of the Declaration of Human Rights and 6.4 in a frequency list, Kazakh 4.7 and 3.8."
+    },
+    {
+      "status": "measured",
+      "item": "Under ss08 of 1.125 24 of 167 pairs with the printed т stood more than 15 units away from the rule of the native Latin, one does in 1.126: Қт, kept open for the tail. то те тс 39 38 40 to 64 65 68 units."
+    },
+    {
+      "status": "measured",
+      "item": "The printed т is symmetrical. A model of the punctuation trained on one side at a time put the hyphen 138 and 174 units away; the model trained on both sides puts it 155 on either side."
+    },
+    {
+      "status": "decided_in_build",
+      "item": "Additions after the trial, not seen by the author: Ə narrows with Ә because it is built from it; Bulgarian text keeps the three-legged т through locl; ss08 is renamed Three-legged Cyrillic te."
+    },
+    {
+      "status": "open",
+      "item": "то те тс stand at the lower edge of the usual range: 1.05 to 1.07 of the space between the stems of нн against 1.06 to 1.33 in 34 fonts with a single-stem т. To be judged on paper."
+    },
+    {
+      "status": "open",
+      "item": "No study of the legibility of an upright three-legged or printed т was found. The choice rests on width, reading habit and the decision of the author."
     }
   ],
   "approved_fonts": {
-    "Regular": "739578c7bd463baff5cb183f8538ef2cbd3363143dbef45b47d8368e71871954",
-    "Italic": "58d79d102ff69dd9805cc8b686b7b2cfa89611b8e75995d3d623886f47034f05"
+    "Regular": "73b76c8b005920f2713fc430a8da594c477775b6179955b75df6b3037520810b",
+    "Italic": "055d64f824b7454f98f288a3750a66e90b8bfa1fdaacb2a5adf6f290ea5ba4ef"
   },
   "optical_acceptance": {
-    "date": "2026-12-24",
-    "reviewer": "Claude; the author saw two pictures of trial 15 on screen and requested the release",
-    "scope": "Screen comparison only. The author saw pictures of trial 15, not this final build; the smoothed joints, the spacing of і with a stress mark, Italic үў and ұў and the letters outside Russian and Kazakh were seen by Claude only. No print, no Kazakh-reading designer, no native readers of the added languages.",
+    "date": "2026-12-25",
+    "reviewer": "Claude; the author saw two pictures of trial 16 on screen and requested the release",
+    "scope": "Screen comparison only. The author saw pictures of trial 16, not this final build; the new spacing of the printed т, the narrower Ə and Bulgarian text were seen by Claude only. No print, no Kazakh-reading designer, no native readers of the added languages.",
     "viewed": [
-      "docs/img/refined-1.125-regular-comparison.png",
-      "docs/img/refined-1.125-regular-alphabet.png",
-      "docs/img/refined-1.125-italic-comparison.png",
-      "docs/img/refined-1.125-italic-alphabet.png"
+      "docs/img/refined-1.126-regular-comparison.png",
+      "docs/img/refined-1.126-regular-alphabet.png",
+      "docs/img/refined-1.126-italic-comparison.png",
+      "docs/img/refined-1.126-italic-alphabet.png"
     ]
   },
   "previous_approved_fonts": {
@@ -352,6 +384,10 @@
     "1.124": {
       "Regular": "8c91aa7e888d334f48447bc224123e5510a94a3f0daa1869fd58c7aabe258a14",
       "Italic": "5f38f113afd7430e2a514d4d8afae68aa9b4f0143d3496976af53bdd556f3b16"
+    },
+    "1.125": {
+      "Regular": "739578c7bd463baff5cb183f8538ef2cbd3363143dbef45b47d8368e71871954",
+      "Italic": "58d79d102ff69dd9805cc8b686b7b2cfa89611b8e75995d3d623886f47034f05"
     }
   },
   "previous_optical_acceptance": {
@@ -843,6 +879,17 @@
         "docs/img/refined-1.124-regular-alphabet.png",
         "docs/img/refined-1.124-italic-comparison.png",
         "docs/img/refined-1.124-italic-alphabet.png"
+      ]
+    },
+    "1.125": {
+      "date": "2026-12-24",
+      "reviewer": "Claude; the author saw two pictures of trial 15 on screen and requested the release",
+      "scope": "Screen comparison only. The author saw pictures of trial 15, not this final build; the smoothed joints, the spacing of і with a stress mark, Italic үў and ұў and the letters outside Russian and Kazakh were seen by Claude only. No print, no Kazakh-reading designer, no native readers of the added languages.",
+      "viewed": [
+        "docs/img/refined-1.125-regular-comparison.png",
+        "docs/img/refined-1.125-regular-alphabet.png",
+        "docs/img/refined-1.125-italic-comparison.png",
+        "docs/img/refined-1.125-italic-alphabet.png"
       ]
     }
   }

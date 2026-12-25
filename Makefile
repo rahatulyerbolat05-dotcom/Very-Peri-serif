@@ -31,7 +31,7 @@ family: $(REF)
 	$(PY) tools/refined_release.py
 
 # The release is reproduced from pinned masters over the previous archive; version, baseline and
-# SHA256 are in data/release-1.125/manifest.json. latest_pinned in data/params.json keeps the download link.
+# SHA256 are in data/release-1.126/manifest.json. latest_pinned in data/params.json keeps the download link.
 release: family
 	$(PY) tools/check_refined.py
 	$(PY) tools/check_family.py

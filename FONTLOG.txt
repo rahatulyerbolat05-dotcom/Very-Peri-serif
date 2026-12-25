@@ -319,3 +319,26 @@ The checks measure the ends, drops, slits, entry strokes and all 7056 pairs per 
 3198 known defects in the 1.124 files.
 Built from SHA-pinned masters in data/release-1.125 over the immutable 1.124 archive.
 Not proofed on paper or by a Kazakh-reading designer. See docs/release-1.125.md.
+
+2026-12-25 — Version 1.126 / Italic I049
+-------------------------------------
+Regular: the printed, single-stem т is the default. Its drawing is the one ss08 used to give; the
+advance is 326 instead of 296. The three-legged т moves to ss08 with its drawing, hinting and
+spacing as they were, and stays the default in Bulgarian text (locl). Whoever had ss08 on for the
+printed т has to turn it off. The Italic keeps the three-legged т, with the printed one in ss03.
+Both styles: narrower Д, Ә and Ъ with the same stroke weights. Д to A 1.12 to 1.00 in both styles,
+Ә to C 1.15 to 1.04 and 1.16 to 1.05, the arm of Ъ to that of T 1.00 to 0.84 and 0.99 to 0.83.
+Advances: Д 554 to 494 and 645 to 585, Ә 540 to 495, Ъ 565 to 535 and 613 to 583. The Azerbaijani
+Ə is built from Ә and follows it. No other letter changes; the Latin, ь ъ ы and the author's tails
+of қ ң ц щ are untouched; no new characters.
+The pairs of these letters follow the rule measured on the Latin pairs of Instrument Serif. Of the
+167 Russian and Kazakh pairs with the printed т 24 stood more than 15 units away, one does now: Қт.
+то те тс 39, 38, 40 to 64, 65, 68; ДӘ 104 to 75; КӘ 66 to 40. Punctuation stands alike on both
+sides of т. 1511 character pairs change in the Regular and 488 in the Italic, listed in
+data/release-1.126/kerning-changes.json.
+Text in the Regular sets shorter: Russian by 4.6 to 6.4 per cent, Kazakh by 3.8 to 4.7 per cent;
+all-capital text in both styles by 0.5 to 0.7 per cent.
+The checks compare the widths with A, C and T, the т forms with the former ones and the т of
+Russian, Kazakh, Bulgarian and Serbian text.
+Built from SHA-pinned masters in data/release-1.126 over the immutable 1.125 archive.
+Not proofed on paper or by a Kazakh-reading designer. See docs/release-1.126.md.

@@ -3,7 +3,7 @@ import math
 import numpy as np
 from shapely import maximum_inscribed_circle
 from shapely.affinity import scale, skew, translate
-from shapely.geometry import Polygon, box
+from shapely.geometry import LineString, Polygon, box
 from shapely.ops import unary_union
 from polish_audit import contours, segments, tangent_out
 
@@ -192,6 +192,20 @@ def beak(font, name, end, native, source, mirrored):
     shapes = [s.intersection(box(-5000, band[0], 5000, band[1])) for s in shapes]
     shapes = [translate(s, -s.bounds[0], 0).intersection(box(-1, -1000, BEAK_REACH, 2000)) for s in shapes]
     return shapes[0].symmetric_difference(shapes[1]).area
+
+
+def upright(font, name):
+    return skew(ink(font, name), font['post'].italicAngle, 0, origin=(0, 0))
+
+
+def wide(font, name):
+    left, _, right, _ = upright(font, name).bounds
+    return right - left
+
+
+def arm(font, name, height):
+    shape = upright(font, name)
+    return shape.intersection(LineString([(-5000, height), (5000, height)])).bounds[0] - shape.bounds[0]
 
 
 RULES = {'dents': dents, 'breaks': breaks, 'tilted': tilted, 'corners': corners, 'doubles': doubles}

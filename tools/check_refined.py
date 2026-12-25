@@ -8,7 +8,7 @@ import uharfbuzz as hb
 from fontTools.ttLib import TTFont
 from author_rule import Rule, deviations
 from italic_rules_measure import polys, runs
-from outline_rules import beak, breaks, dents, drawn, drop, entry, notch, slits, survey
+from outline_rules import arm, beak, breaks, dents, drawn, drop, entry, notch, slits, survey, wide
 from refined_release import STYLES, baseline, build, changed, config, outline
 from text_rules import Setter, heights, kerning, points, signed_area
 
@@ -23,8 +23,8 @@ FEATURES = ({}, {'dlig': True}, {'ss11': True}, {'ss10': True}, {'tnum': True}, 
 
 
 KINDS = ('new characters', 'new glyphs', 'changed glyphs', 'contour direction', 'other direction', 'changed pairs', 'kerning matrix', 'native kerning', 'spacing', 'row', 'overhang', 'tail clearance',
-         'under the line', 'capitals too close', 'short form', 'feature', 'height', 'new letters', 'notdef', 'master', 'hinting', 'left side bearing', 'advances', 'version', 'dents', 'breaks', 'tilted', 'corners', 'doubles', 'entry stroke', 'notch', 'kept form',
-         'sharp inner corner', 'drop', 'beak', 'author rule', 'stress mark')
+         'under the line', 'capitals too close', 'short form', 'feature name', 'feature', 'height', 'new letters', 'notdef', 'master', 'hinting', 'left side bearing', 'advances', 'version', 'dents', 'breaks', 'tilted', 'corners', 'doubles', 'entry stroke', 'notch', 'kept form',
+         'sharp inner corner', 'drop', 'beak', 'author rule', 'stress mark', 'moved form', 'too wide', 'arm too long')
 
 
 def shaper(path):
@@ -152,6 +152,16 @@ def verify(style, root):
     for name, source in cfg['kept_forms'][style].items():
         ck(name in present and outline(font, glyphs, name) == outline(old, before, source) and font['hmtx'][name] == old['hmtx'][source]
            and instructions(font, name) == instructions(old, source), (style, name, 'kept form'))
+    for name, form in cfg['moved_forms'][style].items():
+        source, shift = form['source'], form['shift']
+        ck(points(font, name) == [(x + shift, y, on) for x, y, on in points(old, source)] and instructions(font, name) == instructions(old, source)
+           and font['hmtx'][name] == (form['advance'], old['hmtx'][source][1] + shift), (style, name, 'moved form', source))
+    for name, source, low, high in cfg['widths'][style]['whole']:
+        share = wide(font, name) / wide(native, source)
+        ck(low <= share <= high, (style, name, 'too wide', source, round(share, 2)))
+    for name, height, source, level, low, high in cfg['widths'][style]['arms']:
+        share = arm(font, name, height) / arm(native, source, level)
+        ck(low <= share <= high, (style, name, 'arm too long', source, round(share, 2)))
     if style == 'Italic':
         em, want = cmap[ord('м')], cfg['italic_em']
         top, low = whites(font, em, 433.1), whites(font, em, 92.1)
@@ -218,6 +228,10 @@ def verify(style, root):
         for ext in paths:
             found = [g[0] for g in opened[ext][1](case['text'], {f.lstrip('-'): f[0] != '-' for f in case['features']}, case['language'])]
             ck(found == case['glyphs'][style], (style, ext, case['text'], case['language'], 'feature', found))
+    for ext in paths:
+        labels = {r.FeatureTag: opened[ext][0]['name'].getDebugName(r.Feature.FeatureParams.UINameID) for r in opened[ext][0]['GSUB'].table.FeatureList.FeatureRecord
+                  if r.FeatureTag in cfg['feature_names'][style]}
+        ck(labels == cfg['feature_names'][style], (style, ext, 'feature name', labels))
     rule = cfg['pixel_heights']
     for size, want in rule['sizes'].items():
         for key, height in zip(('lowercase', 'capitals'), want):

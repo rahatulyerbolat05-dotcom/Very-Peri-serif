@@ -194,14 +194,14 @@
           },
           "after": {
             "glyph": "uni0414",
-            "advance": 554,
+            "advance": 494,
             "bounds": [
               -20,
               -110,
-              532,
+              472,
               720
             ],
-            "density": 0.2275,
+            "density": 0.2489,
             "points": 67,
             "diagnostics": {
               "slop": 0,
@@ -1160,14 +1160,14 @@
           },
           "after": {
             "glyph": "uni042A",
-            "advance": 565,
+            "advance": 535,
             "bounds": [
               11,
               0,
-              555,
+              525,
               730
             ],
-            "density": 0.2616,
+            "density": 0.2734,
             "points": 68,
             "diagnostics": {
               "slop": 1,
@@ -1412,20 +1412,20 @@
           },
           "after": {
             "glyph": "uni04D8",
-            "advance": 540,
+            "advance": 495,
             "bounds": [
               40,
               -9,
-              500,
+              455,
               730
             ],
-            "density": 0.2934,
+            "density": 0.3181,
             "points": 72,
             "diagnostics": {
               "slop": 1,
               "zone": 1,
               "extrema": 0,
-              "kink": 1,
+              "kink": 4,
               "micro": 0,
               "wobble": 0
             }
@@ -2588,20 +2588,20 @@
           },
           "after": {
             "glyph": "uni0442",
-            "advance": 730,
+            "advance": 326,
             "bounds": [
-              11,
-              -9,
-              703,
-              516
+              0,
+              0,
+              318,
+              510
             ],
-            "density": 0.3568,
-            "points": 111,
+            "density": 0.3173,
+            "points": 57,
             "diagnostics": {
               "slop": 0,
-              "zone": 1,
-              "extrema": 1,
-              "kink": 0,
+              "zone": 0,
+              "extrema": 0,
+              "kink": 1,
               "micro": 0,
               "wobble": 0
             }
@@ -3794,7 +3794,7 @@
           }
         }
       },
-      "sha256": "739578c7bd463baff5cb183f8538ef2cbd3363143dbef45b47d8368e71871954",
+      "sha256": "73b76c8b005920f2713fc430a8da594c477775b6179955b75df6b3037520810b",
       "baseline_sha256": "143c40058f882cf873bf0214305126ab56133be4dce27965e5aebcea2bea8ea5",
       "zhe_to_en": 1.15,
       "de_depth": -250
@@ -3992,14 +3992,14 @@
           },
           "after": {
             "glyph": "uni0414",
-            "advance": 645,
+            "advance": 585,
             "bounds": [
               -20,
               -110,
-              721,
+              661,
               720
             ],
-            "density": 0.1696,
+            "density": 0.1799,
             "points": 71,
             "diagnostics": {
               "slop": 0,
@@ -4958,14 +4958,14 @@
           },
           "after": {
             "glyph": "uni042A",
-            "advance": 613,
+            "advance": 583,
             "bounds": [
-              78,
+              48,
               0,
-              563,
+              533,
               730
             ],
-            "density": 0.294,
+            "density": 0.2899,
             "points": 77,
             "diagnostics": {
               "slop": 0,
@@ -5210,19 +5210,19 @@
           },
           "after": {
             "glyph": "uni04D8",
-            "advance": 540,
+            "advance": 495,
             "bounds": [
               50,
               -9,
-              538,
+              493,
               730
             ],
-            "density": 0.2775,
+            "density": 0.3003,
             "points": 61,
             "diagnostics": {
               "slop": 0,
               "zone": 0,
-              "extrema": 1,
+              "extrema": 2,
               "kink": 0,
               "micro": 0,
               "wobble": 0
@@ -7592,7 +7592,7 @@
           }
         }
       },
-      "sha256": "58d79d102ff69dd9805cc8b686b7b2cfa89611b8e75995d3d623886f47034f05",
+      "sha256": "055d64f824b7454f98f288a3750a66e90b8bfa1fdaacb2a5adf6f290ea5ba4ef",
       "baseline_sha256": "5ec84c2af8ccf93a1655feaeadda76e4b787f881e0a82aa14372c43f486b00b2",
       "zhe_to_en": 1.469,
       "de_depth": -215
