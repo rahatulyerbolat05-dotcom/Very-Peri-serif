@@ -2,7 +2,7 @@
 
 **[Скачать PDF, 16 слайдов](VeryPeriSerif-Presentation.pdf)** ·
 [PowerPoint](VeryPeriSerif-Presentation.pptx) ·
-[Полный комплект](../../dist/VeryPeriSerif-Presentation-1.127.zip)
+[Полный комплект](../../dist/VeryPeriSerif-Presentation-1.128.zip)
 
 ![Обзор презентации](overview.png)
 
@@ -12,7 +12,7 @@
 журнальной веб-страницы. Состав букв, авторство и условия использования вынесены
 в приложение.
 
-Материал набран файлами **Very Peri Serif 1.127**. Кириллица:
+Материал набран файлами **Very Peri Serif 1.128**. Кириллица:
 **Yerbolat Rakhatuly (DEW)**. Латинская основа: Instrument Serif; полное
 происхождение и сведения Cormorant приведены на последнем слайде.
 
@@ -36,9 +36,11 @@
 на страницу проекта, разрешение изображений и отсутствие пересечений между
 надписями. PowerPoint-файл открыт в LibreOffice, HTML в Chromium. Приложения
 Office, Figma и Illustrator не запускались.
-[Отчёт проверки](../qa/presentation-1.127.json).
+[Отчёт проверки](../qa/presentation-1.128.json).
 
-Прежняя презентация собрана на 1.114, 14 слайдов:
+Прежние презентации. На 1.127, те же 16 слайдов:
+[архив](../../dist/VeryPeriSerif-Presentation-1.127.zip),
+[отчёт](../qa/presentation-1.127.json). На 1.114, 14 слайдов:
 [архив](../../dist/VeryPeriSerif-Presentation-1.114.zip),
 [отчёт](../qa/presentation-1.114.json), исходники в коммите `d793202`.
 
