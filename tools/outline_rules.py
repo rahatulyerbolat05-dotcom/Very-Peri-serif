@@ -113,6 +113,22 @@ def doubles(font, name):
             if a[:2] == b[:2] and (a[2] or b[2])]
 
 
+def repeats(font, name):
+    glyf, seen, found, start = font['glyf'], set(), [], 0
+    if not glyf[name].numberOfContours:
+        return found
+    spots, ends, flags = glyf[name].getCoordinates(glyf)
+    for end in ends:
+        for part in segments([(*spots[i], bool(flags[i] & 1)) for i in range(start, end + 1)]):
+            head, tail = part[1], finish(part)
+            step = (frozenset((head, tail)), None if part[0] == 'L' else part[2])
+            if head != tail and step in seen:
+                found.append(tail)
+            seen.add(step)
+        start = end + 1
+    return found
+
+
 def crossings(font, name, level, axis=1):
     found = []
     for contour in contours(font, name):

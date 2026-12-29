@@ -9,9 +9,10 @@ from fontTools.ttLib import TTFont
 from author_rule import Rule, deviations
 from italic_rules_measure import polys, runs
 from neighbour_rules import Neighbours
-from outline_rules import arm, beak, breaks, dents, drawn, drop, entry, notch, shift, slits, survey, wide
+from outline_rules import arm, beak, breaks, dents, drawn, drop, entry, notch, repeats, shift, slits, survey, wide
 from refined_release import STYLES, baseline, build, changed, config, outline
 from text_rules import Setter, distances, heights, kerning, points, signed_area
+from weight_rules import dark, middle
 
 UP = 'АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯӘҒҚҢӨҰҮҺІ'
 TEXTS = ('Съешь же ещё этих мягких французских булок', 'Қазақ тілі, Ұлы дала, Өнер және ғылым', '«Утро» 5 000 ₸ № 47 — „мысль“',
@@ -27,7 +28,7 @@ FEATURES = ({}, {'dlig': True}, {'ss11': True}, {'ss10': True}, {'tnum': True}, 
 KINDS = ('new characters', 'new glyphs', 'changed glyphs', 'contour direction', 'other direction', 'changed pairs', 'kerning matrix', 'native kerning', 'spacing', 'row', 'overhang', 'tail clearance',
          'under the line', 'capitals too close', 'short form', 'feature name', 'feature', 'height', 'new letters', 'notdef', 'master', 'hinting', 'left side bearing', 'advances', 'version', 'dents', 'breaks', 'tilted', 'corners', 'doubles', 'entry stroke', 'notch', 'kept form',
          'sharp inner corner', 'drop', 'beak', 'author rule', 'stress mark', 'moved form', 'too wide', 'arm too long', 'shifted glyph', 'different gap', 'different white', 'close without kerning', 'tail and descender',
-         'other script')
+         'other script', 'darkness', 'outline drawn twice')
 
 
 def shaper(path):
@@ -129,6 +130,8 @@ def verify(style, root):
         ck(shift(font, old, name) == moved.get(name, 0) and signed_area(font, name) < signed_area(old, name), (style, name, 'same contour, other direction'))
     fresh = [n for n in old.getGlyphOrder() if n not in known and instructions(font, n) != instructions(old, n)]
     ck(fresh == cfg['new_programs'][style] and all(instructions(font, n) for n in fresh), (style, 'new instructions', fresh))
+    for name in font.getGlyphOrder():
+        ck(not repeats(font, name), (style, name, 'outline drawn twice'))
     own = drawn(font, native)
     for name in own:
         ck(signed_area(font, name) < 0, (style, name, 'contour direction'))
@@ -211,6 +214,15 @@ def verify(style, root):
         for text, off in deviations(setter, Rule(author, kind), texts, floor).items():
             known = near['apart'][style].get(text)
             ck(abs(off) <= near['limit'] if known is None else abs(off - known) <= near['drift'], (style, text, 'author rule', round(off)))
+    rule = cfg['darkness']
+    around, latin = rule['around']
+    for letter, source, low, high in rule['letters'][style]:
+        share = dark(setter, letter, around) / dark(author, source, latin)
+        ck(low <= share <= high, (style, letter, 'darkness', source, round(share, 3)))
+    norm, (low, high) = middle(author, rule['reference'], latin), rule['limits'][style]
+    for letter in rule['row']:
+        share = dark(setter, letter, around) / norm
+        ck(low <= share <= high, (style, letter, 'darkness', rule['reference'], round(share, 3)))
     capitals = [chr(c) for c in sorted(cmap) if 0x400 <= c < 0x530 and unicodedata.category(chr(c)) == 'Lu' and len(shape(chr(c))) == 1]
     for a, b in itertools.product(capitals, repeat=2):
         space = setter.gap(a + b)

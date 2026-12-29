@@ -4770,7 +4770,7 @@
                         {
                             "message": {
                                 "code": "size-impact",
-                                "message": "Hinting filesize impact:\n\n |               | build/release/VeryPeriSerif-Regular.ttf     |\n |:------------- | ---------------:|\n | Dehinted Size | 941.6kb |\n | Hinted Size   | 984.9kb   |\n | Increase      | 43.3kb      |\n | Change        | 4.6 %  |\n"
+                                "message": "Hinting filesize impact:\n\n |               | build/release/VeryPeriSerif-Regular.ttf     |\n |:------------- | ---------------:|\n | Dehinted Size | 943.8kb |\n | Hinted Size   | 987.1kb   |\n | Increase      | 43.3kb      |\n | Change        | 4.6 %  |\n"
                             },
                             "status": "INFO"
                         }

@@ -14,7 +14,7 @@ from refined_release import baseline, config
 CFG = config()
 matplotlib.rcParams['svg.hashsalt'] = 'VeryPeriSerifRefined' + CFG['version']
 INK, OLD = '#272333', '#8b8580'
-WORDS = {'Regular': ('Книга, книжки', 'аттракцион', 'Қуаныш, ңың', 'Хлеб, жүктің', 'Щука, цунами'),
+WORDS = {'Regular': ('мелочь, число', 'молчал, лечим', 'мысль, поляна', 'мәлімет, әлем', 'ілмек, болмыс'),
          'Italic': ('город, ғылым', 'үміт, ұлт, күн', 'Қуаныш, Ңың', 'Щука, Цвет', 'Җиңү, Ҳуқуқ')}
 LETTERS = ('ӁӃӅӇӋӒӚӪӬӶӸԒԚԜѢѲѴ', 'ӂӄӆӈӌӓӛӫӭӷӹԓԛԝѣѳѵ', 'ҐЄІЇЂЃЅЈЉЊЋЌЎЏҔҖҘҜҠҤ', 'ҫҳҷҹӏӑӕӗӣӯӳӵӝӟӥӧӱәғқң')
 SAMPLES = (('Їжак, ґанок, мрія', 'uk'), ('Ўсё добра, воўк', 'be'), ('Љубав, њива, ђак', 'sr'), ('Ѓорѓи ќе дојде', 'mk'),
@@ -80,9 +80,13 @@ def main():
         for style in ('Regular', 'Italic'):
             old = MemoryProof(baseline(style))
             new = MemoryProof(Path(f'build/release/VeryPeriSerif-{style}.ttf').read_bytes())
-            sheets = [('comparison', comparison(style, old, new)), ('alphabet', alphabet(style, new))]
+            changed = CFG['changed_glyphs'][style]
+            sheets = [('comparison', comparison(style, old, new))] if changed else []
+            sheets.append(('alphabet', alphabet(style, new)))
+            if CFG['new_characters'] or changed:
+                sheets.append(('letters', letters(style, new)))
             if CFG['new_characters']:
-                sheets += [('letters', letters(style, new)), ('signs', signs(style, new))]
+                sheets.append(('signs', signs(style, new)))
             sheets.append(('sizes', sizes(style)))
             for name, fig in sheets:
                 fig.savefig(images / f'refined-{CFG["version"]}-{style.lower()}-{name}.png', dpi=150, metadata={'Software': None})

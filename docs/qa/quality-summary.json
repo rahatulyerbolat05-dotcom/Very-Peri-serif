@@ -1,7 +1,7 @@
 {
   "fonts": {
-    "VeryPeriSerif-Regular.ttf": "55b2f868afc2d08d446eb059734dc0ab82f66f9f4369c4eb4e3340dac72342b5",
-    "VeryPeriSerif-Italic.ttf": "928ddd69d428a3702526d56f0601e43b666028714aba2b335f48d52c6b17702a"
+    "VeryPeriSerif-Regular.ttf": "8e2ddee4503fe4a2f19aca86698978ca8c594ba25526c8ef8f3996c7b12e07f5",
+    "VeryPeriSerif-Italic.ttf": "62267d55d0db02256465d65a5ad0d750bf0d96bc9e2753926674311890dc92e4"
   },
   "tools": {
     "fonttools": "4.67.0",
@@ -232,11 +232,11 @@
   },
   "hyperglot_languages": {
     "VeryPeriSerif-Regular.ttf": {
-      "previous_release": 367,
+      "previous_release": 387,
       "this_release": 387
     },
     "VeryPeriSerif-Italic.ttf": {
-      "previous_release": 367,
+      "previous_release": 387,
       "this_release": 387
     }
   },

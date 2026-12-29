@@ -12,7 +12,7 @@ from fontTools.pens.transformPen import TransformPen
 from fontTools.misc.timeTools import timestampSinceEpoch
 from cff_outlines import put, share
 
-MANIFEST = Path('data/release-1.127/manifest.json')
+MANIFEST = Path('data/release-1.128/manifest.json')
 NATIVE = Path('reference/instrument-serif/fonts')
 STYLES = ('Regular', 'Italic')
 SHARED = ('GSUB', 'GPOS', 'GDEF', 'name', 'cmap', 'STAT', 'meta', 'OS/2')

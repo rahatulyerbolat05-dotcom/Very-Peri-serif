@@ -12,10 +12,19 @@ from hyperglot.languages import Languages
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from refined_release import baseline,config
 
+KNOWN_WARNINGS={'<FontBakeryCheck:contour_count>'}
+
 
 def supported(path):
     checker=FontChecker(str(path))
     return {iso for iso in Languages().keys() if checker.supports_language(iso)}
+
+
+def warned(report):
+    return [{'font':c.get('filename'),'check':c['key'][1],
+             'messages':[l['message'] for l in c['logs'] if l['status']=='WARN']}
+            for section in report['sections'] for c in section['checks']
+            if any(l['status']=='WARN' for l in c['logs'])]
 
 
 def main():
@@ -32,10 +41,9 @@ def main():
     fb=json.loads(report.read_text())
     if result.returncode or fb['result'].get('FAIL',0) or fb['result'].get('ERROR',0):
         raise RuntimeError('FontBakery failed: '+str(fb['result']))
-    warnings=[{'font':c.get('filename'),'check':c['key'][1],
-               'messages':[l['message'] for l in c['logs'] if l['status']=='WARN']}
-              for section in fb['sections'] for c in section['checks']
-              if any(l['status']=='WARN' for l in c['logs'])]
+    warnings=warned(fb);fresh=[(w['font'],w['check']) for w in warnings if w['check'] not in KNOWN_WARNINGS]
+    if fresh:
+        raise RuntimeError('FontBakery has new warnings: '+str(fresh))
     languages={};counts={};wanted=config()['cyrillic_languages']
     previous=[root/('previous-'+path.name) for path in fonts]
     for path in previous:path.write_bytes(baseline(path.stem.split('-')[2]))

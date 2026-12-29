@@ -11,14 +11,14 @@
     "Russian/Kazakh PDF text roundtrip"
   ],
   "fonts": {
-    "fonts/variable/VeryPeriSerifVF-Regular.woff2": "a73d795889eba4940ab090043df80e81b2f34b3d5c10ba4a580b6ed16901077f",
-    "fonts/variable/VeryPeriSerifVF-Italic.woff2": "e951aae0224713c6adb5c2e73aca81f94f236cfec027889abae29ec3ae07a764",
-    "fonts/ttf/VeryPeriSerif-Regular.ttf": "55b2f868afc2d08d446eb059734dc0ab82f66f9f4369c4eb4e3340dac72342b5",
-    "fonts/ttf/VeryPeriSerif-Italic.ttf": "928ddd69d428a3702526d56f0601e43b666028714aba2b335f48d52c6b17702a",
-    "fonts/otf/VeryPeriSerif-Regular.otf": "64df9378cb6101c51c389b5f211ad797c37cab9bb8aa62edf54c7bb0c07ad732",
-    "fonts/otf/VeryPeriSerif-Italic.otf": "69f2499cd6b467f6cfd9abbf60f582fd4b205500290dc40d297820e7c42ceaab",
-    "fonts/webfonts/VeryPeriSerif-Regular.woff2": "ee48ac3d49132caf09f3a874495a1ea6acf9e76ac52f630aac40b997dc212808",
-    "fonts/webfonts/VeryPeriSerif-Italic.woff2": "7978e6e2e7b5b7a5683464985a572c9eb4f034936fc03ee68076a8d5e02278a3"
+    "fonts/variable/VeryPeriSerifVF-Regular.woff2": "6ea67c80719966e96e02a53f2a3e0de27110da19569ca55520cc886948ba1333",
+    "fonts/variable/VeryPeriSerifVF-Italic.woff2": "caafdb28058594f94f54c13b0f5791b095401c1474867d30e962d56ee3777e63",
+    "fonts/ttf/VeryPeriSerif-Regular.ttf": "8e2ddee4503fe4a2f19aca86698978ca8c594ba25526c8ef8f3996c7b12e07f5",
+    "fonts/ttf/VeryPeriSerif-Italic.ttf": "62267d55d0db02256465d65a5ad0d750bf0d96bc9e2753926674311890dc92e4",
+    "fonts/otf/VeryPeriSerif-Regular.otf": "abba881519a7472e6c4d1d86445d59e60b19966921d532c3fffabfaa62ade7aa",
+    "fonts/otf/VeryPeriSerif-Italic.otf": "c0558c79c34c9d0594df78bcf3981e32da00fac55e7350b5e8a1e426ac98355d",
+    "fonts/webfonts/VeryPeriSerif-Regular.woff2": "0e2f39de49fe5fb96a32d1025fd7b38d39179a5d3592f68b5b258233c1a2f28a",
+    "fonts/webfonts/VeryPeriSerif-Italic.woff2": "9a0ecd08e5c8826ae418a6d5c0b9f6fbb48a794722bd58b29730740080b29520"
   },
   "results": {
     "results": [
@@ -27,18 +27,18 @@
         "style": "Regular",
         "status": "loaded",
         "widths": [
-          1054.3341064453125,
-          786.4945068359375,
-          703.3587646484375,
-          972.67041015625,
-          414.5911560058594,
+          1055.9981689453125,
+          788.798583984375,
+          700.2867431640625,
+          971.9024658203125,
+          417.91912841796875,
           468.3511047363281,
           568.7670288085938,
           923.2620849609375,
-          975.230224609375,
-          671.7427978515625,
+          977.918212890625,
+          674.4307861328125,
           789.5025634765625,
-          698.5586547851562
+          697.0226440429688
         ]
       },
       {
@@ -65,18 +65,18 @@
         "style": "Regular",
         "status": "loaded",
         "widths": [
-          1054.3341064453125,
-          786.4945068359375,
-          703.3587646484375,
-          972.67041015625,
-          414.5911560058594,
+          1055.9981689453125,
+          788.798583984375,
+          700.2867431640625,
+          971.9024658203125,
+          417.91912841796875,
           468.3511047363281,
           568.7670288085938,
           923.2620849609375,
-          975.230224609375,
-          671.7427978515625,
+          977.918212890625,
+          674.4307861328125,
           789.5025634765625,
-          698.5586547851562
+          697.0226440429688
         ]
       },
       {
@@ -103,18 +103,18 @@
         "style": "Regular",
         "status": "loaded",
         "widths": [
-          1054.3341064453125,
-          786.4945068359375,
-          703.3587646484375,
-          972.67041015625,
-          414.5911560058594,
+          1055.9981689453125,
+          788.798583984375,
+          700.2867431640625,
+          971.9024658203125,
+          417.91912841796875,
           468.3511047363281,
           568.7670288085938,
           923.2620849609375,
-          975.230224609375,
-          671.7427978515625,
+          977.918212890625,
+          674.4307861328125,
           789.5025634765625,
-          698.5586547851562
+          697.0226440429688
         ]
       },
       {
@@ -146,9 +146,9 @@
         "style": "Regular",
         "status": "loaded",
         "widths": [
-          507.90625,
-          507.90625,
-          507.90625
+          505.859375,
+          505.859375,
+          505.859375
         ]
       },
       {

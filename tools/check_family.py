@@ -22,6 +22,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageChops
 from build_draft_font import native_kern
 from contour_contacts import Auditor
 from author_em import accepted as author_em_accepted, is_current as is_author_em_release
+from outline_rules import figure
 from refined_release import config as refined_config,is_current as is_refined_release
 
 CHARS = 'АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯӘҒҚҢӨҰҮҺІ'
@@ -292,7 +293,7 @@ def check(path, exhaustive=True):
     for text in ligature_texts:
         pair(text,{},'ru')
     # True pixel parity of the glyph itself (no string-pair kerning involved).
-    raster_pairs=[]
+    raster_pairs,moved_pairs=[],[]
     if style=='Regular':
         manifest=Path('build/regular-release/source/build-manifest.json')
         if refined or is_author_em_release(f):
@@ -301,10 +302,13 @@ def check(path, exhaustive=True):
         meta={r['character']:{'latin':r['native_copy']} for n,r in records.items() if 'native_copy' in r and '.' not in n}
         cmap=f.getBestCmap()
         reverse={n:chr(cp) for cp,n in native.getBestCmap().items()}
-        moved=refined_config()['shifted_glyphs'][style] if refined else {}
         for ch,r in meta.items():
-            if cmap.get(ord(ch[0])) in moved:continue
             if len(ch)!=1 or 'latin' not in r or r['latin'] not in reverse or ord(ch) not in cmap:
+                continue
+            name=cmap[ord(ch)]
+            if refined and f['hmtx'][name][1]!=native['hmtx'][r['latin']][1]:
+                ck(figure(f['glyf'],name)==figure(native['glyf'],r['latin']),f'Moved homoglyph keeps the native drawing {ch}')
+                moved_pairs.append(ch)
                 continue
             for size in (16,24,36,48,72,133):
                 raster=ImageFont.truetype(io.BytesIO(data),size,layout_engine=ImageFont.Layout.BASIC)
@@ -316,7 +320,7 @@ def check(path, exhaustive=True):
             'version':f['name'].getDebugName(5),'passed':len(checks),'failed':0,'checks':checks,
             'stress_sequences':mark_count,'feature_modes':modes_report,'harfbuzz_pairs_checked':pairs,
             'native_unicode_pairs_preserved':len(native_chars)**2,'vector_pairs_checked':len(audit.checked),
-            'raster_homoglyphs':raster_pairs}
+            'raster_homoglyphs':raster_pairs,'moved_homoglyphs':moved_pairs}
 
 
 def main():

@@ -1,8 +1,8 @@
 {
-  "version": "1.127",
-  "italic_version": "1.127",
-  "archive": "dist/VeryPeriSerif-1.127.zip",
-  "archive_sha256": "a191ba7c51002d27c5878649bd4790088fcab26cd612f186d18cc710e7d3e9e3",
+  "version": "1.128",
+  "italic_version": "1.128",
+  "archive": "dist/VeryPeriSerif-1.128.zip",
+  "archive_sha256": "fd3d4c85604560d61e9d9b8d317e19497991f01dd57289222b40d028234f1ade",
   "members": [
     "AUTHORS.txt",
     "CONTRIBUTORS.txt",
@@ -24,7 +24,7 @@
     "fonts/webfonts/VeryPeriSerif-Regular.woff2",
     "fonts/webfonts/very-peri-serif.css",
     "specimen/VeryPeriSerif-Family-Specimen.pdf",
-    "specimen/VeryPeriSerif-Refined-1.127.pdf",
+    "specimen/VeryPeriSerif-Refined-1.128.pdf",
     "specimen/VeryPeriSerif-Regular-Specimen.pdf",
     "specimen/family.html"
   ],

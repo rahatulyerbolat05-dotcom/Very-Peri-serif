@@ -1,8 +1,8 @@
 {
-  "date": "2026-12-29",
-  "baseline_commit": "e75404542548a7e7bfda22419c4c7077d8bb8ce1",
-  "release": "1.127",
-  "scope": "Pinned masters. Regular: letters yield a corner to their neighbours with one gap of 33 units, a full ear on к and қ, rebuilt tails, side bearings that hold text without kerning. Italic: handwritten г ғ ү ұ, comma tails of the capitals. Both styles: 51 characters, errors of the font files repaired, a separate family with an optical size axis, over 1.126. Drawing, spacing and kerning of the Latin and the drawing of ь ъ ы і unchanged.",
+  "date": "2026-12-30",
+  "baseline_commit": "ded3b66945a0a9e54cd0dbde3111cda80182a337",
+  "release": "1.128",
+  "scope": "Pinned masters. Regular: м wider, л and ч narrower with their relatives and contextual forms, so that they stand as dark as the native m, v and u, and the pairs of these letters respaced with the gap of 33 units kept, over 1.127. The Italic master is the 1.127 file byte for byte. Latin, ь ъ ы і and all other letters unchanged.",
   "decisions": [
     {
       "status": "measured",
@@ -323,27 +323,59 @@
     {
       "status": "open",
       "item": "The new letters outside Russian and Kazakh were not reviewed by native readers. Word, InDesign, Illustrator, Figma, Windows and macOS were not tested."
+    },
+    {
+      "status": "author_request",
+      "item": "From the list of remaining work the author chose to even м, л and ч. Trial 21 was shown as pictures, a test page and an installable font; the author then asked for release 1.128."
+    },
+    {
+      "status": "measured",
+      "item": "Black share of the set letter between н and о against the same place of the native letter between n and o: м to m 1.069 to 0.991, л to v 0.899 to 0.982, ч to u 0.880 to 0.938."
+    },
+    {
+      "status": "measured",
+      "item": "Advances: м 533 to 575, л 450 to 418, ч 448 to 422. Body of м to н 1.255 like M to H 1.254, of л to н 0.93 like v to n 0.94. Stroke weights and heights are kept; the left foot of л is redrawn after the native A, the bowl of ч stands 24 units lower."
+    },
+    {
+      "status": "measured",
+      "item": "Blurred text of frequent words, spread of darkness between the letters: Russian 0.107 to 0.097, Kazakh 0.092 to 0.079. Text length: Russian +0.04 per cent, Kazakh +0.25."
+    },
+    {
+      "status": "measured",
+      "item": "223355 pairs of characters compared with 1.127: no Latin pair and no Cyrillic pair without м л ч and their relatives moved. All 396 neighbourhoods that stood 33 units apart still do, and тл joined them."
+    },
+    {
+      "status": "decided_in_build",
+      "item": "Differs from trial 21: every contextual form of л and ч now carries the correction of its plain form, Ул and Улн had differed by 9 units; 129 pairs that appear only in stylistic sets, languages and signs got a correction. Not seen by the author, like the final build itself."
+    },
+    {
+      "status": "fixed_in_build",
+      "item": "In the files of trial 21 the outline of ҹ and its three contextual forms ran round the letter twice. FontBakery warned about it during this build. The outline is now single, the shape and the width are the same. check_refined looks for repeated segments in every glyph and quality_family stops at any FontBakery warning not known before."
+    },
+    {
+      "status": "open",
+      "item": "The change is hard to see in small text. л stays among the light letters, 0.82 of the median native letter; у is the lightest with 0.80 and ж the darkest with 1.15. To be judged on paper."
+    },
+    {
+      "status": "open",
+      "item": "ч is the lightest letter of the Italic, 0.82, and 3 to 8 per cent wider than usual. The Italic was not asked for and not changed."
     }
   ],
   "approved_fonts": {
-    "Regular": "55b2f868afc2d08d446eb059734dc0ab82f66f9f4369c4eb4e3340dac72342b5",
-    "Italic": "928ddd69d428a3702526d56f0601e43b666028714aba2b335f48d52c6b17702a"
+    "Regular": "8e2ddee4503fe4a2f19aca86698978ca8c594ba25526c8ef8f3996c7b12e07f5",
+    "Italic": "62267d55d0db02256465d65a5ad0d750bf0d96bc9e2753926674311890dc92e4"
   },
   "optical_acceptance": {
-    "date": "2026-12-29",
-    "reviewer": "Claude; the author saw pictures and test pages of the trials 17, 19 and 20 on screen and requested the release",
-    "scope": "Screen comparison only. The author saw the trials, not this final build; the equal gaps, the side bearings, the added characters and the spacing around signs were seen by Claude only. No print, no Kazakh-reading designer, no native readers of the added languages.",
+    "date": "2026-12-30",
+    "reviewer": "Claude; the author saw pictures and a test page of trial 21 on screen and requested the release",
+    "scope": "Screen comparison only. The author saw the trial, not this final build; the evened contextual forms, the pairs in stylistic sets and languages, the thin end of the size axis and small sizes were seen by Claude only. No print, no Kazakh-reading designer.",
     "viewed": [
-      "docs/img/refined-1.127-regular-comparison.png",
-      "docs/img/refined-1.127-regular-alphabet.png",
-      "docs/img/refined-1.127-regular-letters.png",
-      "docs/img/refined-1.127-regular-signs.png",
-      "docs/img/refined-1.127-regular-sizes.png",
-      "docs/img/refined-1.127-italic-comparison.png",
-      "docs/img/refined-1.127-italic-alphabet.png",
-      "docs/img/refined-1.127-italic-letters.png",
-      "docs/img/refined-1.127-italic-signs.png",
-      "docs/img/refined-1.127-italic-sizes.png"
+      "docs/img/refined-1.128-regular-comparison.png",
+      "docs/img/refined-1.128-regular-alphabet.png",
+      "docs/img/refined-1.128-regular-letters.png",
+      "docs/img/refined-1.128-regular-sizes.png",
+      "docs/img/refined-1.128-italic-alphabet.png",
+      "docs/img/refined-1.128-italic-sizes.png"
     ]
   },
   "previous_approved_fonts": {
@@ -454,6 +486,10 @@
     "1.126": {
       "Regular": "73b76c8b005920f2713fc430a8da594c477775b6179955b75df6b3037520810b",
       "Italic": "055d64f824b7454f98f288a3750a66e90b8bfa1fdaacb2a5adf6f290ea5ba4ef"
+    },
+    "1.127": {
+      "Regular": "55b2f868afc2d08d446eb059734dc0ab82f66f9f4369c4eb4e3340dac72342b5",
+      "Italic": "928ddd69d428a3702526d56f0601e43b666028714aba2b335f48d52c6b17702a"
     }
   },
   "previous_optical_acceptance": {
@@ -967,6 +1003,23 @@
         "docs/img/refined-1.126-regular-alphabet.png",
         "docs/img/refined-1.126-italic-comparison.png",
         "docs/img/refined-1.126-italic-alphabet.png"
+      ]
+    },
+    "1.127": {
+      "date": "2026-12-29",
+      "reviewer": "Claude; the author saw pictures and test pages of the trials 17, 19 and 20 on screen and requested the release",
+      "scope": "Screen comparison only. The author saw the trials, not this final build; the equal gaps, the side bearings, the added characters and the spacing around signs were seen by Claude only. No print, no Kazakh-reading designer, no native readers of the added languages.",
+      "viewed": [
+        "docs/img/refined-1.127-regular-comparison.png",
+        "docs/img/refined-1.127-regular-alphabet.png",
+        "docs/img/refined-1.127-regular-letters.png",
+        "docs/img/refined-1.127-regular-signs.png",
+        "docs/img/refined-1.127-regular-sizes.png",
+        "docs/img/refined-1.127-italic-comparison.png",
+        "docs/img/refined-1.127-italic-alphabet.png",
+        "docs/img/refined-1.127-italic-letters.png",
+        "docs/img/refined-1.127-italic-signs.png",
+        "docs/img/refined-1.127-italic-sizes.png"
       ]
     }
   }
