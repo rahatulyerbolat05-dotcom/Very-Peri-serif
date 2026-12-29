@@ -3,6 +3,7 @@
   "engine": "Chromium 159.0.8154.112",
   "checks": [
     "All six formats loaded",
+    "Both variable files loaded, text width equal at opsz 36 and 144 and in the static file",
     "CSS Regular/Italic loaded",
     "Equal cross-format sample widths",
     "Tabular figures equal in both styles",
@@ -10,12 +11,14 @@
     "Russian/Kazakh PDF text roundtrip"
   ],
   "fonts": {
-    "fonts/ttf/VeryPeriSerif-Regular.ttf": "73b76c8b005920f2713fc430a8da594c477775b6179955b75df6b3037520810b",
-    "fonts/ttf/VeryPeriSerif-Italic.ttf": "055d64f824b7454f98f288a3750a66e90b8bfa1fdaacb2a5adf6f290ea5ba4ef",
-    "fonts/otf/VeryPeriSerif-Regular.otf": "6a41114f63fbc6a861291178569c8972cc4d0c3a430630d8a8193ca36116c329",
-    "fonts/otf/VeryPeriSerif-Italic.otf": "764f8706c14e0f395b43eb9c90789c34ee2f5c07460cf436db8cb6c22cb67229",
-    "fonts/webfonts/VeryPeriSerif-Regular.woff2": "b76d009d6ea9bc32db99d0d429364a5b8fb74c6336c6417b62fd54387861d4d4",
-    "fonts/webfonts/VeryPeriSerif-Italic.woff2": "3eb748d83d13e6a98d7a878053f248a2fe126a4ee29e0101ea0d0b8a8bd1b023"
+    "fonts/variable/VeryPeriSerifVF-Regular.woff2": "a73d795889eba4940ab090043df80e81b2f34b3d5c10ba4a580b6ed16901077f",
+    "fonts/variable/VeryPeriSerifVF-Italic.woff2": "e951aae0224713c6adb5c2e73aca81f94f236cfec027889abae29ec3ae07a764",
+    "fonts/ttf/VeryPeriSerif-Regular.ttf": "55b2f868afc2d08d446eb059734dc0ab82f66f9f4369c4eb4e3340dac72342b5",
+    "fonts/ttf/VeryPeriSerif-Italic.ttf": "928ddd69d428a3702526d56f0601e43b666028714aba2b335f48d52c6b17702a",
+    "fonts/otf/VeryPeriSerif-Regular.otf": "64df9378cb6101c51c389b5f211ad797c37cab9bb8aa62edf54c7bb0c07ad732",
+    "fonts/otf/VeryPeriSerif-Italic.otf": "69f2499cd6b467f6cfd9abbf60f582fd4b205500290dc40d297820e7c42ceaab",
+    "fonts/webfonts/VeryPeriSerif-Regular.woff2": "ee48ac3d49132caf09f3a874495a1ea6acf9e76ac52f630aac40b997dc212808",
+    "fonts/webfonts/VeryPeriSerif-Italic.woff2": "7978e6e2e7b5b7a5683464985a572c9eb4f034936fc03ee68076a8d5e02278a3"
   },
   "results": {
     "results": [
@@ -24,16 +27,18 @@
         "style": "Regular",
         "status": "loaded",
         "widths": [
-          1042.6221923828125,
-          785.8546142578125,
-          698.4306640625,
-          967.9343872070312,
-          415.9351806640625,
-          467.3911437988281,
+          1054.3341064453125,
+          786.4945068359375,
+          703.3587646484375,
+          972.67041015625,
+          414.5911560058594,
+          468.3511047363281,
           568.7670288085938,
-          921.40625,
-          969.7904052734375,
-          670.65478515625
+          923.2620849609375,
+          975.230224609375,
+          671.7427978515625,
+          789.5025634765625,
+          698.5586547851562
         ]
       },
       {
@@ -41,16 +46,18 @@
         "style": "Italic",
         "status": "loaded",
         "widths": [
-          1151.7420654296875,
-          910.4624633789062,
-          749.5667114257812,
-          1042.3021240234375,
+          1150.8460693359375,
+          905.0225219726562,
+          741.82275390625,
+          1037.8221435546875,
           421.8872985839844,
-          482.0470886230469,
+          477.8871154785156,
           585.4070434570312,
-          974.5263061523438,
-          1010.7503051757812,
-          673.5347900390625
+          973.8223266601562,
+          1004.6702270507812,
+          673.5347900390625,
+          902.9103393554688,
+          716.4785766601562
         ]
       },
       {
@@ -58,16 +65,18 @@
         "style": "Regular",
         "status": "loaded",
         "widths": [
-          1042.6221923828125,
-          785.8546142578125,
-          698.4306640625,
-          967.9343872070312,
-          415.9351806640625,
-          467.3911437988281,
+          1054.3341064453125,
+          786.4945068359375,
+          703.3587646484375,
+          972.67041015625,
+          414.5911560058594,
+          468.3511047363281,
           568.7670288085938,
-          921.40625,
-          969.7904052734375,
-          670.65478515625
+          923.2620849609375,
+          975.230224609375,
+          671.7427978515625,
+          789.5025634765625,
+          698.5586547851562
         ]
       },
       {
@@ -75,16 +84,18 @@
         "style": "Italic",
         "status": "loaded",
         "widths": [
-          1151.7420654296875,
-          910.4624633789062,
-          749.5667114257812,
-          1042.3021240234375,
+          1150.8460693359375,
+          905.0225219726562,
+          741.82275390625,
+          1037.8221435546875,
           421.8872985839844,
-          482.0470886230469,
+          477.8871154785156,
           585.4070434570312,
-          974.5263061523438,
-          1010.7503051757812,
-          673.5347900390625
+          973.8223266601562,
+          1004.6702270507812,
+          673.5347900390625,
+          902.9103393554688,
+          716.4785766601562
         ]
       },
       {
@@ -92,16 +103,18 @@
         "style": "Regular",
         "status": "loaded",
         "widths": [
-          1042.6221923828125,
-          785.8546142578125,
-          698.4306640625,
-          967.9343872070312,
-          415.9351806640625,
-          467.3911437988281,
+          1054.3341064453125,
+          786.4945068359375,
+          703.3587646484375,
+          972.67041015625,
+          414.5911560058594,
+          468.3511047363281,
           568.7670288085938,
-          921.40625,
-          969.7904052734375,
-          670.65478515625
+          923.2620849609375,
+          975.230224609375,
+          671.7427978515625,
+          789.5025634765625,
+          698.5586547851562
         ]
       },
       {
@@ -109,22 +122,44 @@
         "style": "Italic",
         "status": "loaded",
         "widths": [
-          1151.7420654296875,
-          910.4624633789062,
-          749.5667114257812,
-          1042.3021240234375,
+          1150.8460693359375,
+          905.0225219726562,
+          741.82275390625,
+          1037.8221435546875,
           421.8872985839844,
-          482.0470886230469,
+          477.8871154785156,
           585.4070434570312,
-          974.5263061523438,
-          1010.7503051757812,
-          673.5347900390625
+          973.8223266601562,
+          1004.6702270507812,
+          673.5347900390625,
+          902.9103393554688,
+          716.4785766601562
         ]
       }
     ],
     "loaded": [
       true,
       true
+    ],
+    "axis": [
+      {
+        "style": "Regular",
+        "status": "loaded",
+        "widths": [
+          507.90625,
+          507.90625,
+          507.90625
+        ]
+      },
+      {
+        "style": "Italic",
+        "status": "loaded",
+        "widths": [
+          625.984375,
+          625.984375,
+          625.984375
+        ]
+      }
     ],
     "tabular_cells": [
       [
@@ -140,16 +175,16 @@
         29.453125
       ],
       [
-        29.515625,
-        29.515625,
-        29.515625,
-        29.515625,
-        29.515625,
-        29.515625,
-        29.515625,
-        29.515625,
-        29.515625,
-        29.515625
+        29.453125,
+        29.453125,
+        29.453125,
+        29.453125,
+        29.453125,
+        29.453125,
+        29.453125,
+        29.453125,
+        29.453125,
+        29.453125
       ]
     ],
     "pdf_text_occurrences": {
@@ -162,7 +197,7 @@
       "Җиңү көне · Ҡурай, ҫәскә · Ҷаҳон, ӯро · Ӗмӗр": 2
     },
     "pdf_text_roundtrip": true,
-    "pdf_font_table": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nAAAAAA+Inter-Bold                    Type 3            Custom           yes yes yes      4  0\nAAAAAA+Inter-Bold                    Type 3            Custom           yes yes yes      5  0\nAAAAAA+Inter-Bold                    Type 3            Custom           yes yes yes      6  0\nAAAAAA+Inter-Bold                    Type 3            Custom           yes yes yes      7  0\nAAAAAA+Inter-Bold                    Type 3            Custom           yes yes yes      8  0\nBAAAAA+VeryPeriSerif-Regular         CID TrueType      Identity-H       yes yes yes      9  0\nAAAAAA+Inter-Bold                    Type 3            Custom           yes yes yes     12  0\nCAAAAA+VeryPeriSerif-Italic          CID TrueType      Identity-H       yes yes yes     13  0\nAAAAAA+Inter-Bold                    Type 3            Custom           yes yes yes     16  0\n"
+    "pdf_font_table": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nAAAAAA+Inter-Bold                    Type 3            Custom           yes yes yes      4  0\nAAAAAA+Inter-Bold                    Type 3            Custom           yes yes yes      5  0\nAAAAAA+Inter-Bold                    Type 3            Custom           yes yes yes      6  0\nAAAAAA+Inter-Bold                    Type 3            Custom           yes yes yes      7  0\nAAAAAA+Inter-Bold                    Type 3            Custom           yes yes yes      8  0\nBAAAAA+VeryPeriSerif-Regular         CID TrueType      Identity-H       yes yes yes      9  0\nAAAAAA+Inter-Bold                    Type 3            Custom           yes yes yes     12  0\nCAAAAA+VeryPeriSerifVF-Regular       Type 3            Custom           yes yes yes     15  0\nCAAAAA+VeryPeriSerifVF-Regular       Type 3            Custom           yes yes yes     16  0\nDAAAAA+VeryPeriSerifVF-Regular       Type 3            Custom           yes yes yes     17  0\nDAAAAA+VeryPeriSerifVF-Regular       Type 3            Custom           yes yes yes     18  0\nAAAAAA+Inter-Bold                    Type 3            Custom           yes yes yes     19  0\nEAAAAA+VeryPeriSerif-Italic          CID TrueType      Identity-H       yes yes yes     20  0\nAAAAAA+Inter-Bold                    Type 3            Custom           yes yes yes     23  0\nFAAAAA+VeryPeriSerifVF-Italic        Type 3            Custom           yes yes yes     26  0\nFAAAAA+VeryPeriSerifVF-Italic        Type 3            Custom           yes yes yes     27  0\nGAAAAA+VeryPeriSerifVF-Italic        Type 3            Custom           yes yes yes     28  0\nGAAAAA+VeryPeriSerifVF-Italic        Type 3            Custom           yes yes yes     29  0\n"
   },
   "failed": 0,
   "not_tested": [

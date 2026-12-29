@@ -3,6 +3,7 @@
   fonts/ttf/VeryPeriSerif-{Regular,Italic}.ttf      TrueType, from regular_release.directory (tools/build_regular_release.py, tools/build_family.py)
   fonts/otf/VeryPeriSerif-{Regular,Italic}.otf      OpenType CFF (tools/ttf2otf.py, checked against the TTF)
   fonts/webfonts/*.woff2, very-peri-serif.css       WOFF2 and an @font-face stylesheet
+  fonts/variable/VeryPeriSerifVF-*.{ttf,woff2} one file per style with the opsz axis (tools/variable_release.py)
   docs/qa/                                          the validation reports of the builds and of this step (package-check.json)
   docs/specimen/VeryPeriSerif-Regular-Specimen.pdf
   dist/VeryPeriSerif-<version>.zip                  the download: one folder VeryPeriSerif-<version>/ with
@@ -44,6 +45,22 @@ CSS="""/* Very Peri Serif {version}. SIL Open Font License 1.1, see OFL.txt. */
   src: url("VeryPeriSerif-Italic.woff2") format("woff2");
 }}
 """
+VARIABLE_CSS="""/* Very Peri Serif VF {version}. SIL Open Font License 1.1, see OFL.txt. */
+@font-face {{
+  font-family: "Very Peri Serif VF";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("VeryPeriSerifVF-Regular.woff2") format("woff2");
+}}
+@font-face {{
+  font-family: "Very Peri Serif VF";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("VeryPeriSerifVF-Italic.woff2") format("woff2");
+}}
+"""
 README="""Very Peri Serif {version}
 {line}
 
@@ -53,9 +70,24 @@ Author of the Cyrillic extension / Автор кириллического ра�
 
 Install / Установка
   Desktop (Windows, macOS, Linux, Figma, Adobe, Office): install both files from fonts/ttf
-  (or fonts/otf; install one format, not both).
-  Компьютер: установите оба файла из fonts/ttf (или fonts/otf; один формат, не оба).
+  (or fonts/otf; install one format, not both). On Windows and in Office take the TTF files:
+  the OTF files, like those of Instrument Serif, carry no instructions for screen pixels.
+  Компьютер: установите оба файла из fonts/ttf (или fonts/otf; один формат, не оба). Для Windows и Office
+  берите TTF: в OTF, как и у Instrument Serif, нет подсказок для экранных пикселей.
   Web / сайт: fonts/webfonts, connect very-peri-serif.css.
+  Large headlines: fonts/variable, family Very Peri Serif VF. Its axis opsz goes from 36 (the same drawing as
+  the static files) to 144 (thinner hairlines). It can be installed beside the static files.
+  Крупные заголовки: fonts/variable, семейство Very Peri Serif VF. Ось opsz идёт от 36 (рисунок обычных файлов)
+  до 144 (тонкие линии тоньше). Его можно установить рядом с обычными файлами.
+
+Keep kerning and contextual alternates on / Держите включёнными кернинг и контекстные варианты
+  Letters adjust their corners to the neighbours (calt) and kerning keeps one gap between them (kern).
+  Буквы сами подстраивают углы под соседей (calt), кернинг держит между ними одинаковый просвет (kern).
+  Word: both are off by default. Font dialog (Ctrl+D), Advanced: Kerning for fonts, Use Contextual Alternates.
+  Word: по умолчанию выключено. Окно «Шрифт» (Ctrl+D), «Дополнительно»: кернинг и контекстные варианты.
+  InDesign, Illustrator: kerning Metrics or Auto, OpenType Contextual Alternates. / Кернинг «Метрический», OpenType.
+  CSS: with letter-spacing other than 0 the browser switches the alternates off; add font-feature-settings: "calt" 1.
+  CSS: при ненулевом letter-spacing браузер выключает варианты; добавьте font-feature-settings: "calt" 1.
 
 Versions: Regular {regular}, Italic {italic}. Designed for display use.
 Версии: Regular {regular}, Italic {italic}. Акцидентный шрифт.
@@ -72,13 +104,13 @@ Italic arched л is the default; ss10 restores the previous diagonal form.
 Курсивная л с округлой аркой — основная; ss10 включает прежнюю диагональную форму.
 Capital ligatures: dlig. Regular upright forms: ss11.
 Лигатуры прописных: dlig. Прямые формы в Regular: ss11.
-In the Regular ss11 also brings back the flat г and ғ of the releases before 1.124.
-В Regular ss11 также возвращает плоские г и ғ, какими они были до 1.124.
+In the Regular ss11 also brings back the flat г and ғ of the releases before 1.124; ss09 gives the older angular tails.
+В Regular ss11 также возвращает плоские г и ғ, какими они были до 1.124; ss09 включает прежние угловые хвосты.
+The italic г and ғ are handwritten since 1.127, ss04 gives the printed ones.
+С 1.127 курсивные г и ғ рукописные, ss04 включает печатные.
 Since 1.126 the printed т is the default in the Regular and ss08 gives the three-legged т; in the Italic it is
 the other way round, with the printed т in ss03.
 С 1.126 в Regular основная т печатная, а ss08 включает трёхногую; в Italic наоборот, печатная т в ss03.
-After a letter with a tail (қ ң ц щ) the у takes a shorter hook by itself: calt, contextual alternates.
-После буквы с хвостом (қ ң ц щ) у сама берёт короткий крючок: calt, контекстные варианты.
 family.html is a live-font specimen. Family-Specimen.pdf contains outline examples of both styles and features.
 family.html — образец с живым текстом; Family-Specimen.pdf — векторные образцы обоих начертаний и функций.
 
@@ -97,6 +129,9 @@ AI / ИИ
 
 Authors / Авторы: AUTHORS.txt, CONTRIBUTORS.txt. Source / Исходники: {url}
 """
+
+
+VARIABLE=[Path('variable')/f'VeryPeriSerifVF-{s}.{e}' for s in STYLES for e in ('ttf','woff2')]
 
 
 def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
@@ -151,7 +186,7 @@ def main():
     approved=json.loads(Path('data/premium-decisions.json').read_text()).get('approved_fonts',{})
     current={s:sha(SRC/f'VeryPeriSerif-{s}.ttf') for s in STYLES}
     if approved!=current:raise RuntimeError('Optical review is not current: inspect the proofs and record the accepted font hashes in data/premium-decisions.json')
-    for d in ('ttf','otf','webfonts'):(FONTS/d).mkdir(parents=True,exist_ok=True)
+    for d in ('ttf','otf','webfonts','variable'):(FONTS/d).mkdir(parents=True,exist_ok=True)
     QA.mkdir(parents=True,exist_ok=True);Path('docs/specimen').mkdir(parents=True,exist_ok=True);DIST.mkdir(exist_ok=True)
     italic_version=TTFont(SRC/'VeryPeriSerif-Italic.ttf')['name'].getDebugName(5).replace('Version ','')
     files={};otf_checks={}
@@ -164,6 +199,8 @@ def main():
         otf_checks=dict(zip(STYLES,pool.map(ttf2otf.check,[files[s][0] for s in STYLES],[files[s][1] for s in STYLES])))
     assert not any(c['over_limit'] for c in otf_checks.values()),otf_checks
     (FONTS/'webfonts'/'very-peri-serif.css').write_text(CSS.format(version=CONFIG['version']))
+    for p in VARIABLE:shutil.copyfile(SRC/p.name,FONTS/p)
+    (FONTS/'variable'/'very-peri-serif-variable.css').write_text(VARIABLE_CSS.format(version=CONFIG['version']))
     current_reports = REPORTS
     if AUTHOR_EM_RELEASE or REFINED_RELEASE:
         current_reports=('build-manifest.json','quality-summary.json','family-validation.json','family-acceptance.json','fontbakery-universal.json','optical-review.json')
@@ -186,6 +223,8 @@ def main():
         subprocess.run([sys.executable,'-I','tools/check_italic_revision.py','--root',str(FONTS)],check=True)
     if REFINED_RELEASE:
         subprocess.run([sys.executable,'-I','tools/check_refined.py','--root',str(FONTS),'--report',f'docs/qa/refined-{CONFIG["version"]}.json'],check=True)
+        subprocess.run([sys.executable,'-I','tools/check_variable.py','--root',str(FONTS),'--report',f'docs/qa/variable-{CONFIG["version"]}.json'],check=True)
+        subprocess.run([sys.executable,'-I','tools/check_files.py','--root',str(FONTS),'--report',f'docs/qa/files-{CONFIG["version"]}.json'],check=True)
     if AUTHOR_EM_RELEASE:
         subprocess.run([sys.executable,'-I','tools/check_author_em.py','--root',str(FONTS),'--report','docs/qa/author-em-final.json'],check=True)
     qa=json.loads((SRC/'quality-summary.json').read_text())
@@ -200,6 +239,9 @@ def main():
     for s in STYLES:
         woff=FONTS/'webfonts'/f'VeryPeriSerif-{s}.woff2'
         live=live.replace('../../fonts/webfonts/'+woff.name,'data:font/woff2;base64,'+base64.b64encode(woff.read_bytes()).decode())
+        woff=FONTS/'variable'/f'VeryPeriSerifVF-{s}.woff2'
+        live=live.replace('../../fonts/variable/'+woff.name,'data:font/woff2;base64,'+base64.b64encode(woff.read_bytes()).decode())
+    assert '../../fonts/' not in live
     # the download
     root=f'VeryPeriSerif-{CONFIG["version"]}';title=f'Very Peri Serif {CONFIG["version"]}'
     members={'README.txt':README.format(version=CONFIG['version'],line='='*len(title),regular=CONFIG['version'],italic=italic_version,url=CONFIG['project_url'],author=CONFIG['cyrillic_author']).encode(),
@@ -225,6 +267,7 @@ def main():
     for s in STYLES:
         for p in files[s]:members['fonts/'+p.parent.name+'/'+p.name]=p.read_bytes()
     members['fonts/webfonts/very-peri-serif.css']=(FONTS/'webfonts'/'very-peri-serif.css').read_bytes()
+    for p in VARIABLE+[Path('variable/very-peri-serif-variable.css')]:members['fonts/'+p.as_posix()]=(FONTS/p).read_bytes()
     members['SHA256SUMS.txt']=''.join(hashlib.sha256(members[m]).hexdigest()+'  '+m+'\n' for m in sorted(members)).encode()
     archive=DIST/f'{root}.zip';date=tuple(map(int,CONFIG['date'].split('-')))+(0,0,0)
     buffer=io.BytesIO()
@@ -241,7 +284,7 @@ def main():
     else:archive.write_bytes(content)
     with zipfile.ZipFile(archive) as z:
         checks['archive opens and every member is intact']=z.testzip() is None
-        checks['archive fonts identical to fonts/']=all(z.read(root+'/fonts/'+p.parent.name+'/'+p.name)==p.read_bytes() for s in STYLES for p in files[s])
+        checks['archive fonts identical to fonts/']=all(z.read(root+'/fonts/'+p.parent.name+'/'+p.name)==p.read_bytes() for s in STYLES for p in files[s]) and all(z.read(root+'/fonts/'+p.as_posix())==(FONTS/p).read_bytes() for p in VARIABLE)
     report=dict(version=CONFIG['version'],italic_version=italic_version,archive=str(archive),archive_sha256=sha(archive),
                 members=sorted(members),otf=otf_checks,checks=checks,passed=sum(checks.values()),failed=[k for k,v in checks.items() if not v])
     (QA/'package-check.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')

@@ -95,6 +95,11 @@ def check(ttf,otf):
         if tag in a:assert a.getTableData(tag)==b.getTableData(tag),'table '+tag
     for k in ('ascent','descent','lineGap','advanceWidthMax'):assert getattr(a['hhea'],k)==getattr(b['hhea'],k),'hhea '+k   # extents follow the cubic bounds
     assert all(a['hmtx'][n][0]==b['hmtx'][n][0] for n in a.getGlyphOrder()),'advances'
+    from refined_release import is_current as is_refined
+    if is_refined(a):
+        from check_files import EXACT,drift
+        apart=drift(a,b,'Italic' if a['post'].italicAngle else 'Regular')
+        return dict(glyphs=len(apart),hausdorff_worst=round(max(apart.values()),5),over_limit=[(n,v) for n,v in apart.items() if v>EXACT])
     for n in a.getGlyphOrder():
         pa=samples(ga,n);pb=samples(gb,n)
         dev=max(nearest(pa,pb),nearest(pb,pa));worst=max(worst,dev)   # Hausdorff distance of the outlines

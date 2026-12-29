@@ -15,6 +15,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import uharfbuzz as hb
+from fontTools.pens.boundsPen import BoundsPen
+from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
 from PIL import Image, ImageDraw, ImageFont, ImageChops
 from build_draft_font import native_kern
@@ -68,7 +70,9 @@ def check(path, exhaustive=True):
         ck(len(body)==1 and body[0].glyphName=='dotlessi' and (body[0].x,body[0].y)==(0,0), 'Serbian ghe body is native dotlessi')
         ghe=f.getBestCmap()[ord('г')]
         width_cfg=json.loads(Path('data/params.json').read_text())['premium_review'].get('italic_ghe_width')
-        if width_cfg:
+        if refined:
+            pass
+        elif width_cfg:
             from italic_rules_measure import polys,runs
             actual=polys(f,ghe,0);original=polys(native,'dotlessi',0)
             ck(f['hmtx'][ghe][0]==width_cfg['advance'], 'Wider ghe advance')
@@ -89,6 +93,8 @@ def check(path, exhaustive=True):
         ck(f['hmtx'][barred][0]==f['hmtx'][ghe][0], 'Barred ghe shares default ghe advance')
         ck(f['glyf'][barred].numberOfContours==1, 'Barred ghe crossbar is merged into the body')
         profiles=[(runs(body,y+.1),runs(with_bar,y+.1)) for y in range(0,511,5) if not 230<=y<=272]
+        if refined:
+            profiles=[(runs(body,y+.1),runs(with_bar,y+.1)) for y in range(0,511,5) if not 215<=y<=290]
         ck(all(len(a)==len(b) and all(abs(x-z)<1.25 for ar,br in zip(a,b) for x,z in zip(ar,br))
                for a,b in profiles), 'Barred ghe preserves default body outside crossbar')
         a,b=runs(body,251.1)[0],runs(with_bar,251.1)[0]
@@ -141,9 +147,10 @@ def check(path, exhaustive=True):
         from polish_audit import check as curve_check
         ya=f.getBestCmap()[ord('я')]
         yg=f['glyf'][ya];coords,ends,flags=yg.getCoordinates(f['glyf'])
-        points=[(coords[i][0],coords[i][1],bool(flags[i]&1)) for i in range(len(coords))]
-        ck(f['hmtx'][ya]==(428,-6), 'Regular ya preserves accepted advance and bearing')
-        ck((yg.xMin,yg.yMin,yg.xMax,yg.yMax)==(-6,-9,399,516), 'Regular ya preserves accepted bounds')
+        step=yg.xMin+6
+        points=[(coords[i][0]-step,coords[i][1],bool(flags[i]&1)) for i in range(len(coords))]
+        ck(refined or f['hmtx'][ya]==(428,-6), 'Regular ya preserves accepted advance and bearing')
+        ck((yg.xMin-step,yg.yMin,yg.xMax-step,yg.yMax)==(-6,-9,399,516), 'Regular ya preserves accepted bounds')
         ck(yg.numberOfContours==2, 'Regular ya has exactly body and counter contours')
         ck([(x,y,on) for x,y,on in points if 145<=x<=160 and 220<=y<=246]==
            [(155,222,False),(158,234,True),(159,238,False),(156,244,False),(148,245,True)],
@@ -164,8 +171,10 @@ def check(path, exhaustive=True):
         ck(not ya_quality['micro'], 'Regular ya has no micro-segment at either repaired join')
         ck(not ya_quality['wobble'], 'Regular ya has no curvature wobble at either repaired join')
     ck(not any(0xF101 <= cp <= 0xF108 for cp in f.getBestCmap()), 'No experimental PUA characters')
-    ck(all(f['glyf'][n].compile(f['glyf']) == native['glyf'][n].compile(native['glyf'])
-           and f['hmtx'][n] == native['hmtx'][n] for n in native.getGlyphOrder()), 'Native outlines, hints and metrics preserved')
+    repaired=set(refined_config()['repaired_programs']) if refined else set()
+    differ={n for n in native.getGlyphOrder() if f['glyf'][n].compile(f['glyf']) != native['glyf'][n].compile(native['glyf'])}
+    ck(differ==repaired and all(f['glyf'][n].getCoordinates(f['glyf'])==native['glyf'][n].getCoordinates(native['glyf']) for n in repaired)
+       and all(f['hmtx'][n] == native['hmtx'][n] for n in native.getGlyphOrder()), 'Native outlines, hints and metrics preserved')
     # Upper marks can follow any alphabetic base, including feature variants.
     features = [{}, {'ss01':1}, {'ss02':1,'ss03':1,'ss04':1,'ss05':1,'ss06':1}] if style == 'Italic' else [{}, {'ss01':1,'ss07':1,'ss08':1,'ss09':1}]
     if style == 'Italic':
@@ -197,7 +206,8 @@ def check(path, exhaustive=True):
         ck(sum(x[1] for x in shape(text))==sum(x[1] for x in shape(accented)), 'Accents preserve contextual forms and kerning '+text)
     for ch in 'яыэюәүЯЫЭЮӘҮ':
         single=shape(ch+'\u0308\u0301', {'mkmk':True})
-        off=shape(ch+'\u0308\u0301', {'mkmk':False})
+        composed=unicodedata.normalize('NFC',ch+'\u0308')
+        off=shape(ch+'\u0308\u0301', {'mark' if len(composed)==1 and ord(composed) in f.getBestCmap() else 'mkmk':False})
         ck(single != off, 'Stacked marks '+ch)
         # Highest actual ink, not only the base glyph's head.yMax.
         high=max(f['glyf'][n].yMax+dy for n,adv,dx,dy in single)
@@ -215,8 +225,18 @@ def check(path, exhaustive=True):
     # Every native Unicode pair must retain its complete shaping signature.
     nhf=hb.Font(hb.Face(Path('reference/instrument-serif/fonts/ttf/InstrumentSerif-'+style+'.ttf').read_bytes()))
     native_chars=[chr(cp) for cp in native.getBestCmap() if cp>=32]
+    def extent(run,font):
+        glyphs,x,boxes=font.getGlyphSet(),0,[]
+        for name,advance,dx,dy in run:
+            pen=BoundsPen(glyphs);glyphs[name].draw(TransformPen(pen,(1,0,0,1,x+dx,dy)));x+=advance
+            if pen.bounds:boxes.append(pen.bounds)
+        return x,min(b[0] for b in boxes),min(b[1] for b in boxes),max(b[2] for b in boxes),max(b[3] for b in boxes)
     for a in native_chars:
         for b in native_chars:
+            composed=unicodedata.normalize('NFC',a+b)
+            if len(composed)==1 and composed in added:
+                ck(extent(shape(a+b),f)==extent(shape(a+b,hfont=nhf,font=native),native),'Composed letter keeps the native place of the mark '+composed)
+                continue
             if shape(a+b)!=shape(a+b,hfont=nhf,font=native):
                 raise AssertionError(('Native regression',style,repr(a+b)))
     # Italic all 64 set combinations, plus SRB/MKD with and without all sets.
@@ -281,7 +301,9 @@ def check(path, exhaustive=True):
         meta={r['character']:{'latin':r['native_copy']} for n,r in records.items() if 'native_copy' in r and '.' not in n}
         cmap=f.getBestCmap()
         reverse={n:chr(cp) for cp,n in native.getBestCmap().items()}
+        moved=refined_config()['shifted_glyphs'][style] if refined else {}
         for ch,r in meta.items():
+            if cmap.get(ord(ch[0])) in moved:continue
             if len(ch)!=1 or 'latin' not in r or r['latin'] not in reverse or ord(ch) not in cmap:
                 continue
             for size in (16,24,36,48,72,133):

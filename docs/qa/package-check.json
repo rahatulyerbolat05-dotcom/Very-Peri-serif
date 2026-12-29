@@ -1,8 +1,8 @@
 {
-  "version": "1.126",
-  "italic_version": "1.126",
-  "archive": "dist/VeryPeriSerif-1.126.zip",
-  "archive_sha256": "c9e86889c3af98de957e68bf0ec365c3c6fa0e2f2422c277f0b00e396c35c8a2",
+  "version": "1.127",
+  "italic_version": "1.127",
+  "archive": "dist/VeryPeriSerif-1.127.zip",
+  "archive_sha256": "a191ba7c51002d27c5878649bd4790088fcab26cd612f186d18cc710e7d3e9e3",
   "members": [
     "AUTHORS.txt",
     "CONTRIBUTORS.txt",
@@ -15,37 +15,29 @@
     "fonts/otf/VeryPeriSerif-Regular.otf",
     "fonts/ttf/VeryPeriSerif-Italic.ttf",
     "fonts/ttf/VeryPeriSerif-Regular.ttf",
+    "fonts/variable/VeryPeriSerifVF-Italic.ttf",
+    "fonts/variable/VeryPeriSerifVF-Italic.woff2",
+    "fonts/variable/VeryPeriSerifVF-Regular.ttf",
+    "fonts/variable/VeryPeriSerifVF-Regular.woff2",
+    "fonts/variable/very-peri-serif-variable.css",
     "fonts/webfonts/VeryPeriSerif-Italic.woff2",
     "fonts/webfonts/VeryPeriSerif-Regular.woff2",
     "fonts/webfonts/very-peri-serif.css",
     "specimen/VeryPeriSerif-Family-Specimen.pdf",
-    "specimen/VeryPeriSerif-Refined-1.126.pdf",
+    "specimen/VeryPeriSerif-Refined-1.127.pdf",
     "specimen/VeryPeriSerif-Regular-Specimen.pdf",
     "specimen/family.html"
   ],
   "otf": {
     "Regular": {
-      "glyphs": 771,
-      "hausdorff_worst": 0.707,
-      "over_limit": [],
-      "exact_cubic_control_error": {
-        "uni044F": 7.19306215925737e-06
-      }
+      "glyphs": 977,
+      "hausdorff_worst": 1e-05,
+      "over_limit": []
     },
     "Italic": {
-      "glyphs": 669,
-      "hausdorff_worst": 0.713,
-      "over_limit": [],
-      "exact_cubic_control_error": {
-        "uni0433": 7.509777353977075e-05,
-        "uni043B": 7.193062154233074e-06,
-        "uni0446": 7.193062154233074e-06,
-        "uni0447": 7.19306215925737e-06,
-        "uni0449": 7.1930621793545535e-06,
-        "uni044F": 7.1930621793545535e-06,
-        "uni0493": 7.19306215925737e-06,
-        "uni04A3": 7.19306215925737e-06
-      }
+      "glyphs": 720,
+      "hausdorff_worst": 1e-05,
+      "over_limit": []
     }
   },
   "checks": {

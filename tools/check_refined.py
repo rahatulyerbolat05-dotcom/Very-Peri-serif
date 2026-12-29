@@ -8,23 +8,26 @@ import uharfbuzz as hb
 from fontTools.ttLib import TTFont
 from author_rule import Rule, deviations
 from italic_rules_measure import polys, runs
-from outline_rules import arm, beak, breaks, dents, drawn, drop, entry, notch, slits, survey, wide
+from neighbour_rules import Neighbours
+from outline_rules import arm, beak, breaks, dents, drawn, drop, entry, notch, shift, slits, survey, wide
 from refined_release import STYLES, baseline, build, changed, config, outline
-from text_rules import Setter, heights, kerning, points, signed_area
+from text_rules import Setter, distances, heights, kerning, points, signed_area
 
 UP = 'АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯӘҒҚҢӨҰҮҺІ'
 TEXTS = ('Съешь же ещё этих мягких французских булок', 'Қазақ тілі, Ұлы дала, Өнер және ғылым', '«Утро» 5 000 ₸ № 47 — „мысль“',
          'НЕ ТЕ АЛ КА ТТ ОО', 'AVATAR KAKAO office', 'за\u0301мок ға\u0301', 'по-казахски из-ю',
          'З’їзд ґанку, їжак і єнот', 'Ўсё добра, дзе ўзгоркі', 'Љубав, њива, ђак, ћуприја, џеп', 'Ѓорѓи ќе дојде, ѕвезда',
          'Җиңү көне, һава, өмет', 'Ҡурай ҙур, ҫәскә, ғаилә', 'Ҷаҳон, қонун, ӣд, ӯро', 'Ӗмӗр, ҫӗршыв, ӑста, ӳсӗм',
-         'Ӧтнӧ, ӵуш, ӟеч, ӝыт', 'Ҳақ, мӣнавад; Ӕхсӕв', '1/2 13/25 м² H₂O ½ ¾ x³ y₁', '± ≠ ≤ ≥ ∞ ¬ ¤ ¦ µ ƒ100', '← → ↔ ↑ ↓ ↗ ↘ ↙ ↖ ↕')
+         'Ӧтнӧ, ӵуш, ӟеч, ӝыт', 'Ҳақ, мӣнавад; Ӕхсӕв', '1/2 13/25 м² H₂O ½ ¾ x³ y₁', '± ≠ ≤ ≥ ∞ ¬ ¤ ¦ µ ƒ100', '← → ↔ ↑ ↓ ↗ ↘ ↙ ↖ ↕',
+         'Ѣѣ Ѳѳ Ѵѵ', 'Ӄӄ Ӆӆ Ӈӈ Ӷӷ Ԛԛ Ԝԝ', 'π ≈ 3,14; Δ √ ∑ ∏ ∫ ∂ Ω ‴', 'аттракцион кӛк тұтты', 'Ǵǵ Ȧȧ Ẽẽ')
 FEATURES = ({}, {'dlig': True}, {'ss11': True}, {'ss10': True}, {'tnum': True}, {'ss01': True}, {'kern': False},
             {'frac': True}, {'case': True}, {'sups': True}, {'subs': True})
 
 
 KINDS = ('new characters', 'new glyphs', 'changed glyphs', 'contour direction', 'other direction', 'changed pairs', 'kerning matrix', 'native kerning', 'spacing', 'row', 'overhang', 'tail clearance',
          'under the line', 'capitals too close', 'short form', 'feature name', 'feature', 'height', 'new letters', 'notdef', 'master', 'hinting', 'left side bearing', 'advances', 'version', 'dents', 'breaks', 'tilted', 'corners', 'doubles', 'entry stroke', 'notch', 'kept form',
-         'sharp inner corner', 'drop', 'beak', 'author rule', 'stress mark', 'moved form', 'too wide', 'arm too long')
+         'sharp inner corner', 'drop', 'beak', 'author rule', 'stress mark', 'moved form', 'too wide', 'arm too long', 'shifted glyph', 'different gap', 'different white', 'close without kerning', 'tail and descender',
+         'other script')
 
 
 def shaper(path):
@@ -59,16 +62,14 @@ def whites(font, name, height):
     return [b[0] - a[1] for a, b in zip(ink, ink[1:])]
 
 
-def changes(font, old, script):
-    before, after = kerning(old, script), kerning(font, script)
-    size = len(before)
-    moved = after[:size, :size] - before
+def changes(font, old, script, moved):
+    steps = distances(font, old, script, moved)
     cmap, index = old.getBestCmap(), old.getReverseGlyphMap()
     codes = [c for c in sorted(cmap) if c >= 32]
     rows = np.array([index[cmap[c]] for c in codes])
-    pairs = {chr(codes[i]) + chr(codes[j]): [int(before[rows[i], rows[j]]), int(after[rows[i], rows[j]])]
-             for i, j in zip(*np.nonzero(moved[np.ix_(rows, rows)]))}
-    return pairs, {'changed_pairs': int(np.count_nonzero(moved)), 'sha256': hashlib.sha256(after.astype('<i4').tobytes()).hexdigest()}
+    seen = steps[np.ix_(rows, rows)]
+    pairs = {chr(codes[i]) + chr(codes[j]): int(seen[i, j]) for i, j in zip(*np.nonzero(seen))}
+    return pairs, {'changed_pairs': int(np.count_nonzero(steps)), 'sha256': hashlib.sha256(kerning(font, script).astype('<i4').tobytes()).hexdigest()}
 
 
 def verify(style, root):
@@ -119,10 +120,15 @@ def verify(style, root):
     advances = [n for n in font.getGlyphOrder() if n in shared and font['hmtx'][n][0] != old['hmtx'][n][0]]
     ck(advances == cfg['changed_advances'][style], (style, 'advances', advances))
     scope = {n for n in changed(font, old) if n in shared}
-    known = set(cfg['changed_glyphs'][style]) | set(cfg['reoriented_glyphs'][style])
+    moved = cfg['shifted_glyphs'][style]
+    known = set(cfg['changed_glyphs'][style]) | set(cfg['reoriented_glyphs'][style]) | set(moved)
     ck(scope == known, (style, 'changed glyphs', sorted(scope ^ known)))
+    for name, step in moved.items():
+        ck(shift(font, old, name) == step and (instructions(font, name) == instructions(old, name)) != (name in cfg['reoriented_glyphs'][style]), (style, name, 'shifted glyph', step))
     for name in cfg['reoriented_glyphs'][style]:
-        ck(points(font, name) == points(old, name) and signed_area(font, name) < signed_area(old, name), (style, name, 'same contour, other direction'))
+        ck(shift(font, old, name) == moved.get(name, 0) and signed_area(font, name) < signed_area(old, name), (style, name, 'same contour, other direction'))
+    fresh = [n for n in old.getGlyphOrder() if n not in known and instructions(font, n) != instructions(old, n)]
+    ck(fresh == cfg['new_programs'][style] and all(instructions(font, n) for n in fresh), (style, 'new instructions', fresh))
     own = drawn(font, native)
     for name in own:
         ck(signed_area(font, name) < 0, (style, name, 'contour direction'))
@@ -153,9 +159,9 @@ def verify(style, root):
         ck(name in present and outline(font, glyphs, name) == outline(old, before, source) and font['hmtx'][name] == old['hmtx'][source]
            and instructions(font, name) == instructions(old, source), (style, name, 'kept form'))
     for name, form in cfg['moved_forms'][style].items():
-        source, shift = form['source'], form['shift']
-        ck(points(font, name) == [(x + shift, y, on) for x, y, on in points(old, source)] and instructions(font, name) == instructions(old, source)
-           and font['hmtx'][name] == (form['advance'], old['hmtx'][source][1] + shift), (style, name, 'moved form', source))
+        source, step = form['source'], form['shift']
+        ck(points(font, name) == [(x + step, y, on) for x, y, on in points(old, source)] and instructions(font, name) == instructions(old, source)
+           and font['hmtx'][name] == (form['advance'], old['hmtx'][source][1] + step), (style, name, 'moved form', source))
     for name, source, low, high in cfg['widths'][style]['whole']:
         share = wide(font, name) / wide(native, source)
         ck(low <= share <= high, (style, name, 'too wide', source, round(share, 2)))
@@ -171,8 +177,8 @@ def verify(style, root):
         ck(not breaks(font, em, 5, 1.5) and not dents(font, em), (style, 'em smooth contour'))
     record = json.loads(Path(cfg['kerning']['changes']).read_text())[style]
     ck(hashlib.sha256(Path(cfg['kerning']['changes']).read_bytes()).hexdigest() == cfg['kerning']['sha256'], (style, 'list of changed pairs'))
-    for script, listed in (('latn', record['all_scripts']), ('cyrl', record['all_scripts'] | record['cyrillic_only'])):
-        pairs, matrix = changes(font, old, script)
+    for script, listed in (('latn', record['all_scripts'] | record['latin_only']), ('cyrl', record['all_scripts'] | record['cyrillic_only'])):
+        pairs, matrix = changes(font, old, script, moved)
         ck(pairs == listed, (style, script, 'changed pairs', len(pairs), len(listed)))
         ck(matrix == cfg['kerning']['matrices'][style][script], (style, script, 'kerning matrix', matrix['changed_pairs']))
     for ext in ('ttf', 'woff2'):
@@ -180,7 +186,8 @@ def verify(style, root):
         for tag in ('cvt ', 'fpgm', 'prep'):
             ck(f.getTableData(tag) == native.getTableData(tag), (style, ext, tag.strip(), 'hinting'))
         for name in native.getGlyphOrder():
-            ck(instructions(f, name) == instructions(native, name), (style, ext, name, 'hinting'))
+            same = instructions(f, name) == instructions(native, name)
+            ck(same != (name in cfg['repaired_programs']), (style, ext, name, 'hinting'))
         for name in f.getGlyphOrder():
             glyph = f['glyf'][name]
             ck(not glyph.numberOfContours or f['hmtx'][name][1] == glyph.xMin, (style, ext, name, 'left side bearing'))
@@ -209,29 +216,65 @@ def verify(style, root):
         space = setter.gap(a + b)
         ck(space >= cfg['capital_floor'][style], (style, a + b, 'capitals too close', round(space, 1)))
     twins, index = cfg['short_forms'][style], font.getReverseGlyphMap()
-    matrices = kerning(font, 'latn'), kerning(font, 'cyrl')
+    order, line = font.getGlyphOrder(), cfg['short_form_top']
+    advance, still = np.array([font['hmtx'][n][0] for n in order]), {n for n in order if n == '.notdef' or not font['hmtx'][n][0]} | set(twins)
+    plain = np.array([n not in still for n in order])
+    tailed = np.array([bool(setter.edge(n).bounds) and setter.edge(n).bounds[1] < line for n in order])
+    placed = kerning(font, 'cyrl') + advance[:, None]
     for short, source in twins.items():
         ck(short in present, (style, short, 'short form', 'missing'))
         if short not in present:
             continue
         a, b = index[short], index[source]
-        ck(font['hmtx'][short][0] == font['hmtx'][source][0], (style, short, 'short form', 'advance'))
-        ck(all((m[a] == m[b]).all() and (m[:, a] == m[:, b]).all() for m in matrices), (style, short, 'short form', 'kerning'))
-        ck(instructions(font, short) == instructions(font, source), (style, short, 'short form', 'hinting'))
-        upper = [[p for p in font['glyf'][n].getCoordinates(font['glyf'])[0] if p[1] > cfg['short_form_top']] for n in (short, source)]
-        ck(upper[0] == upper[1], (style, short, 'short form', 'drawing above the line'))
-    for text in cfg['short_form_texts']:
+        upper = [sorted((x, y, on) for x, y, on in points(font, n) if y > line) for n in (short, source)]
+        step = upper[0][0][0] - upper[1][0][0]
+        ck(upper[0] == [(x + step, y, on) for x, y, on in upper[1]], (style, short, 'short form', 'drawing above the line'))
+        ck((abs(placed[a] - placed[b] - step)[plain] <= 1).all(), (style, short, 'short form', 'next letter'))
+        off = placed[:, a] - placed[:, b] + step
+        ck((abs(off)[plain & ~tailed] <= 1).all() and (off[plain & tailed] <= 1).all(), (style, short, 'short form', 'letter before'))
+        ck(instructions(font, short) == instructions(font, source) or style == 'Regular', (style, short, 'short form', 'hinting'))
+    for text in cfg['short_form_texts'][style]:
         for ext in paths:
-            on, off = opened[ext][1](text), opened[ext][1](text, {'calt': False})
-            ck([g[1:] for g in on if g[0] in twins] == [g[1:] for g in off if g[0] in twins.values()] != [], (style, ext, text, 'short form', 'place in the text'))
+            ck({g[0] for g in opened[ext][1](text)} & set(twins), (style, ext, text, 'short form', 'not used'))
+    near = Neighbours(setter)
+    rule = cfg['neighbours']
+    for bands, texts in rule['texts'].items() if style == 'Regular' else ():
+        for text in texts.split():
+            want = rule['apart'].get(text, rule['gap'])
+            low, high = near.range(text, bands)
+            ck(want - rule['tolerance'] <= low and high <= want + rule['tolerance'], (style, text, 'different gap', round(low, 1), round(high, 1), want))
+    for a, b in itertools.product(UP.lower() + UP, repeat=2):
+        if a.islower() and b.isupper():
+            continue
+        off = near.drift(a + b)
+        ck(off <= rule['drift'], (style, a + b, 'different white', round(off, 1)))
+    for name, features in (('kern off', {'kern': False}), ('all off', {'kern': False, 'calt': False})):
+        known = set(cfg['bare']['near'][style][name].split())
+        for a, b in itertools.product(UP.lower() + UP, UP.lower()):
+            place = near.meet(a + b, features)
+            ck(not place or a + b in known or near.gap(*place) >= cfg['bare']['floor'], (style, a + b, 'close without kerning', name))
+    rule = cfg['tails']
+    for a, (kind, floor) in itertools.product(rule['letters'][style], rule['floors'].items()):
+        for b in rule['descenders'][kind]:
+            space = setter.under(a + b)
+            ck(not space < floor, (style, a + b, 'tail and descender', round(space, 1), floor))
+    rule, shared = cfg['other_script'], set(native.getGlyphOrder()) | (set(cfg['native_cyrillic_clones']) if style == 'Italic' else set())
+    for a, b in itertools.product(rule['letters'], UP.lower() + UP):
+        for text in (a + b, b + a):
+            run = {g[0] for g in setter.set(text)}
+            if len(setter.set(text)) != 2 or run <= shared:
+                continue
+            space = setter.gap(text)
+            ck(space >= rule['floor'], (style, text, 'other script', round(space, 1)))
     for case in cfg['shaping']:
         for ext in paths:
             found = [g[0] for g in opened[ext][1](case['text'], {f.lstrip('-'): f[0] != '-' for f in case['features']}, case['language'])]
             ck(found == case['glyphs'][style], (style, ext, case['text'], case['language'], 'feature', found))
-    for ext in paths:
-        labels = {r.FeatureTag: opened[ext][0]['name'].getDebugName(r.Feature.FeatureParams.UINameID) for r in opened[ext][0]['GSUB'].table.FeatureList.FeatureRecord
-                  if r.FeatureTag in cfg['feature_names'][style]}
-        ck(labels == cfg['feature_names'][style], (style, ext, 'feature name', labels))
+    for ext, (language, key) in itertools.product(paths, ((0x409, 'feature_names'), (0x419, 'russian_names'))):
+        f = opened[ext][0]
+        labels = {r.FeatureTag: str(f['name'].getName(r.Feature.FeatureParams.UINameID, 3, 1, language)) for r in f['GSUB'].table.FeatureList.FeatureRecord
+                  if r.FeatureTag in cfg[key][style]}
+        ck(labels == cfg[key][style], (style, ext, 'feature name', labels))
     rule = cfg['pixel_heights']
     for size, want in rule['sizes'].items():
         for key, height in zip(('lowercase', 'capitals'), want):

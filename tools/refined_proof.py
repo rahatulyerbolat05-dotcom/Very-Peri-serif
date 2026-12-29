@@ -7,18 +7,19 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.backends.backend_pdf import PdfPages
 from author_em_proof import MemoryProof
+from check_variable import cut
 from family_proof import LOW, UP, page
 from refined_release import baseline, config
 
 CFG = config()
 matplotlib.rcParams['svg.hashsalt'] = 'VeryPeriSerifRefined' + CFG['version']
 INK, OLD = '#272333', '#8b8580'
-WORDS = {'Regular': ('тот текст', 'тұтас, өтті', 'статья, тут', 'ДӘЛ, ӘДЕМІ', 'ДОМ, СЪЕЗД'),
-         'Italic': ('ДӘЛ, ӘДЕМІ', 'ДОМ, СЪЕЗД', 'Дала, Дәнеш', 'Әже, Әділет', 'ДОДА, ОБЪЁМ')}
-LETTERS = ('ҐЄІЇЂЃЅЈЉЊЋЌЎЏЀҔҖҘҜҠҤ', 'ҪҲҶҸӀӐӔӖӢӮӲӴӜӞӤӦӰӘҒҚҢ', 'ґєіїђѓѕјљњћќўџѐҕҗҙҝҡҥ', 'ҫҳҷҹӏӑӕӗӣӯӳӵӝӟӥӧӱәғқң')
+WORDS = {'Regular': ('Книга, книжки', 'аттракцион', 'Қуаныш, ңың', 'Хлеб, жүктің', 'Щука, цунами'),
+         'Italic': ('город, ғылым', 'үміт, ұлт, күн', 'Қуаныш, Ңың', 'Щука, Цвет', 'Җиңү, Ҳуқуқ')}
+LETTERS = ('ӁӃӅӇӋӒӚӪӬӶӸԒԚԜѢѲѴ', 'ӂӄӆӈӌӓӛӫӭӷӹԓԛԝѣѳѵ', 'ҐЄІЇЂЃЅЈЉЊЋЌЎЏҔҖҘҜҠҤ', 'ҫҳҷҹӏӑӕӗӣӯӳӵӝӟӥӧӱәғқң')
 SAMPLES = (('Їжак, ґанок, мрія', 'uk'), ('Ўсё добра, воўк', 'be'), ('Љубав, њива, ђак', 'sr'), ('Ѓорѓи ќе дојде', 'mk'),
-           ('Җиңү көне, һава', 'tt'), ('Ҡурай ҙур, ҫәскә', 'ba'), ('Ҷаҳон, қонун, ӯро', 'tg'), ('Ӗмӗр, ҫӗршыв, ӑста', 'cv'))
-SIGNS = (('Н⁰¹²³⁴⁵⁶⁷⁸⁹ Н₀₁₂₃₄₅₆₇₈₉', {}), ('½ ¼ ¾ ⅓ ⅔  13/25  7/16', {'frac': True}), ('± ≠ ≤ ≥ ∞ ≈ ¬ ¤ ¦ µ ƒ100', {}),
+           ('Җиңү көне, һава', 'tt'), ('Ҡурай ҙур, ҫәскә', 'ba'), ('Ҷаҳон, қонун, ӯро', 'tg'), ('хлѣбъ, ѳита, мѵро', 'ru'))
+SIGNS = (('Н⁰¹²³⁴⁵⁶⁷⁸⁹ Н₀₁₂₃₄₅₆₇₈₉', {}), ('½ ¼ ¾ ⅓ ⅔  13/25  7/16', {'frac': True}), ('π Δ Ω √ ∑ ∏ ∫ ∂ ± ≠ ≤ ≥ ∞ ‴', {}),
          ('← → ↑ ↓ ↔ ↕ ↖ ↗ ↘ ↙ † ‡', {}), ('1500₽ 900₴ 700₸ Ə ə', {}), ('«А-Б» (Н) ¿Ю? [Е]', {'case': True}))
 
 
@@ -60,6 +61,17 @@ def signs(style, new):
     return fig
 
 
+def sizes(style):
+    spots = CFG['variable']['axis']
+    fig, ax = page(f'{style} · {CFG["version"]} · opsz {spots["minimum"]} / {spots["maximum"]}', 1700, 1180)
+    for i, spot in enumerate((spots['minimum'], spots['maximum'])):
+        proof = MemoryProof(cut(f'build/release/VeryPeriSerifVF-{style}.ttf', spot, True)[1])
+        ax.text(60, 110 + i * 560, str(spot), fontsize=15, color='#69656a')
+        assert proof.line(ax, 'Қазақ Книга', 60, 370 + i * 560, 300, color=INK) < 1690
+        assert proof.line(ax, 'Жүрегім менің', 60, 570 + i * 560, 170, color=INK) < 1690
+    return fig
+
+
 def main():
     images = Path('docs/img')
     target = Path(f'docs/specimen/VeryPeriSerif-Refined-{CFG["version"]}.pdf')
@@ -71,6 +83,7 @@ def main():
             sheets = [('comparison', comparison(style, old, new)), ('alphabet', alphabet(style, new))]
             if CFG['new_characters']:
                 sheets += [('letters', letters(style, new)), ('signs', signs(style, new))]
+            sheets.append(('sizes', sizes(style)))
             for name, fig in sheets:
                 fig.savefig(images / f'refined-{CFG["version"]}-{style.lower()}-{name}.png', dpi=150, metadata={'Software': None})
                 pdf.savefig(fig)

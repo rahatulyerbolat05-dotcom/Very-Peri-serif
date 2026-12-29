@@ -40,8 +40,23 @@ const server = http.createServer((req,res) => {
                      'моя · яркая · земля',
                      'о́ я́ ы́ э́ ю́ ә́ ү́ і́ ё́ · О́ Ә́ Ү́','office affine final · 12 500 ₸',
                      'Їжак, ґанок · Ўсё добра · Љубав, њива, ђак','Җиңү көне · Ҡурай, ҫәскә · Ҷаҳон, ӯро · Ӗмӗр',
-                     'м² H₂O ½ ¾ · ± ≠ ≤ ≥ ∞ · ← → ↑ ↓'];
+                     'м² H₂O ½ ¾ · ± ≠ ≤ ≥ ∞ · ← → ↑ ↓','аттракцион · Қуаныш · Щука · Книга','Ѣѣ Ѳѳ Ѵѵ · Ӄӄ Ӆӆ Ӈӈ Ӷӷ · π Δ √ ∑ ∏'];
         results.push({format,style,status:face.status,widths:texts.map(t=>ctx.measureText(t).width)});
+      }
+      const axis=[];
+      for(const style of ['Regular','Italic']) {
+        const face=new FontFace('Test-variable-'+style,`url("../../fonts/variable/VeryPeriSerifVF-${style}.woff2")`,{style:style==='Italic'?'italic':'normal',weight:'400'});
+        await face.load();document.fonts.add(face);
+        const row={style,status:face.status,widths:[]};
+        for(const size of [36,144]) {
+          const span=document.createElement('span');span.textContent='Қазақ тілі, аттракцион';
+          Object.assign(span.style,{fontFamily:'Test-variable-'+style,fontStyle:style==='Italic'?'italic':'normal',fontSize:'64px',display:'inline-block',fontVariationSettings:`"opsz" ${size}`});
+          document.body.append(span);row.widths.push(span.getBoundingClientRect().width);span.remove();
+        }
+        const plain=document.createElement('span');plain.textContent='Қазақ тілі, аттракцион';
+        Object.assign(plain.style,{fontFamily:'Test-webfonts-'+style,fontStyle:style==='Italic'?'italic':'normal',fontSize:'64px',display:'inline-block'});
+        document.body.append(plain);row.widths.push(plain.getBoundingClientRect().width);plain.remove();
+        axis.push(row);
       }
       await document.fonts.ready;
       const loaded=['normal','italic'].map(style=>document.fonts.check(style+' 64px VP','Қазақ өмір үміт'));
@@ -55,7 +70,7 @@ const server = http.createServer((req,res) => {
         }
         cell.push(row);
       }
-      return {results,loaded,tabular_cells:cell};
+      return {results,loaded,axis,tabular_cells:cell};
     });
     if(errors.length)throw Error(errors.join('\n'));
     if(!report.loaded.every(Boolean))throw Error('CSS family/style not loaded');
@@ -65,6 +80,8 @@ const server = http.createServer((req,res) => {
       for(let i=1;i<rows.length;i++)for(let j=0;j<rows[0].widths.length;j++)
         if(Math.abs(rows[i].widths[j]-rows[0].widths[j])>.05)throw Error('Cross-format shaping widths differ');
     }
+    for(const row of report.axis)
+      if(row.status!=='loaded'||row.widths.some(w=>Math.abs(w-row.widths[0])>.05))throw Error('Variable file: text width must not depend on opsz '+JSON.stringify(row));
     if(report.tabular_cells.some(row=>new Set(row).size!==1))throw Error('Browser tabular widths differ');
     await page.screenshot({path:path.join(dest,'family.png'),fullPage:true});
     await page.pdf({path:path.join(dest,'live-text.pdf'),format:'A4',printBackground:true});
@@ -83,13 +100,17 @@ const server = http.createServer((req,res) => {
       throw Error('Both font styles must be embedded in the PDF');
     report.pdf_text_roundtrip=true;report.pdf_font_table=embedded;
     const fonts={};
+    for(const style of ['Regular','Italic']) {
+      const rel='fonts/variable/VeryPeriSerifVF-'+style+'.woff2';
+      fonts[rel]=crypto.createHash('sha256').update(fs.readFileSync(path.join(root,rel))).digest('hex');
+    }
     for(const r of report.results) {
       const ext=r.format==='webfonts'?'woff2':r.format;
       const rel='fonts/'+r.format+'/VeryPeriSerif-'+r.style+'.'+ext;
       fonts[rel]=crypto.createHash('sha256').update(fs.readFileSync(path.join(root,rel))).digest('hex');
     }
     fs.writeFileSync(path.join(root,'docs/qa/browser-check.json'),JSON.stringify({platform:'Linux',engine:'Chromium '+browser.version(),
-      checks:['All six formats loaded','CSS Regular/Italic loaded','Equal cross-format sample widths','Tabular figures equal in both styles','PDF with both styles embedded','Russian/Kazakh PDF text roundtrip'],
+      checks:['All six formats loaded','Both variable files loaded, text width equal at opsz 36 and 144 and in the static file','CSS Regular/Italic loaded','Equal cross-format sample widths','Tabular figures equal in both styles','PDF with both styles embedded','Russian/Kazakh PDF text roundtrip'],
       fonts,results:report,failed:0,not_tested:['Windows native apps','macOS native apps','Adobe','Office','Figma application','Physical print']},null,2)+'\n');
     console.log('Browser PASS: six formats, both styles, tabular figures, PDF.');
   } finally {await browser.close();server.close();}

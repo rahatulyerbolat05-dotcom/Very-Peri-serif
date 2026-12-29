@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-25</dc:date>
+    <dc:date>2026-12-29</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -448,8 +448,8 @@ z
 " clip-path="url(#p6e0883a279)" style="fill: #272333"/>
    </g>
    <g id="text_2">
-    <!-- ж · After 1.126 -->
-    <g style="fill: #69656a" transform="translate(809.38125 26.3) scale(0.16 -0.16)">
+    <!-- ж · After 1.127 -->
+    <g style="fill: #69656a" transform="translate(809.815 26.3) scale(0.16 -0.16)">
      <defs>
       <path id="Inter-Regular-2" d="M 163 0 
 L 794 0 
@@ -512,25 +512,6 @@ L 481 428
 L 481 0 
 z
 " transform="scale(0.015625)"/>
-      <path id="Inter-Regular-547" d="M 2019 -63 
-C 2969 -63 3588 634 3588 1503 
-C 3588 2403 2925 3044 2128 3044 
-C 1644 3044 1231 2813 981 2425 
-L 944 2425 
-C 944 3544 1375 4194 2091 4194 
-C 2575 4194 2866 3888 2969 3484 
-L 3550 3484 
-C 3438 4216 2872 4719 2091 4719 
-C 1034 4719 381 3788 381 2150 
-C 381 434 1241 -63 2019 -63 
-z
-M 2019 459 
-C 1447 459 1028 947 1028 1497 
-C 1028 2041 1469 2528 2034 2528 
-C 2597 2528 3013 2072 3013 1503 
-C 3013 922 2578 459 2019 459 
-z
-" transform="scale(0.015625)"/>
      </defs>
      <use xlink:href="#Inter-Regular-4ed"/>
      <use xlink:href="#Inter-Regular-6eb" transform="translate(81 0)"/>
@@ -546,7 +527,7 @@ z
      <use xlink:href="#Inter-Regular-5e0" transform="translate(465.140625 0)"/>
      <use xlink:href="#Inter-Regular-540" transform="translate(485.3125 0)"/>
      <use xlink:href="#Inter-Regular-541" transform="translate(525.984375 0)"/>
-     <use xlink:href="#Inter-Regular-547" transform="translate(586.96875 0)"/>
+     <use xlink:href="#Inter-Regular-548" transform="translate(586.96875 0)"/>
     </g>
    </g>
   </g>
@@ -725,8 +706,8 @@ z
 " clip-path="url(#p5ca7b1f54f)" style="fill: #272333"/>
    </g>
    <g id="text_4">
-    <!-- з · After 1.126 -->
-    <g style="fill: #69656a" transform="translate(811.9075 415.061364) scale(0.16 -0.16)">
+    <!-- з · After 1.127 -->
+    <g style="fill: #69656a" transform="translate(812.34125 415.061364) scale(0.16 -0.16)">
      <use xlink:href="#Inter-Regular-4ef"/>
      <use xlink:href="#Inter-Regular-6eb" transform="translate(49.421875 0)"/>
      <use xlink:href="#Inter-Regular-5e7" transform="translate(77.546875 0)"/>
@@ -741,7 +722,7 @@ z
      <use xlink:href="#Inter-Regular-5e0" transform="translate(433.5625 0)"/>
      <use xlink:href="#Inter-Regular-540" transform="translate(453.734375 0)"/>
      <use xlink:href="#Inter-Regular-541" transform="translate(494.40625 0)"/>
-     <use xlink:href="#Inter-Regular-547" transform="translate(555.390625 0)"/>
+     <use xlink:href="#Inter-Regular-548" transform="translate(555.390625 0)"/>
     </g>
    </g>
   </g>

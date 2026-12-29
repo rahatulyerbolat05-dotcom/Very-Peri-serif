@@ -1,7 +1,7 @@
 {
   "font": "Very Peri Serif",
-  "statement": "The Cyrillic extension of this font (Russian, Kazakh and other Cyrillic letters, their alternates, the added signs, spacing and kerning) was made with the assistance of AI systems under the direction of Yerbolat Rakhatuly (DEW). The Latin is Instrument Serif, drawn by people, and is unchanged.",
-  "statement_ru": "Кириллическое расширение шрифта (русские, казахские и другие кириллические буквы, их альтернативы, добавленные знаки, поля и кернинг) сделано с помощью систем искусственного интеллекта под руководством автора-человека. Латиница — Instrument Serif, нарисована людьми, не изменена.",
+  "statement": "The Cyrillic extension of this font (Russian, Kazakh and other Cyrillic letters, their alternates, the added signs, spacing and kerning) was made with the assistance of AI systems under the direction of Yerbolat Rakhatuly (DEW). The Latin is Instrument Serif, drawn by people, and its drawing, spacing and kerning are unchanged; since 1.127 the broken screen programs of four signs and of the empty glyph are repaired.",
+  "statement_ru": "Кириллическое расширение шрифта (русские, казахские и другие кириллические буквы, их альтернативы, добавленные знаки, поля и кернинг) сделано с помощью систем искусственного интеллекта под руководством автора-человека. Латиница — Instrument Serif, нарисована людьми, её рисунок, поля и кернинг не изменены; с 1.127 исправлены сломанные экранные программы четырёх знаков и пустого глифа.",
   "digital_source_type": "http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia",
   "ai_systems": [
     {
@@ -25,7 +25,11 @@
     "the go-ahead for release 1.123, with the shorter hook of the letter u and the capital spacing, after seeing pictures of trial 14",
     "the question about the corner strokes of the native n and u, and the go-ahead for release 1.124 after seeing a picture of the redrawn heads of г ғ к қ в",
     "the go-ahead for release 1.125 with all ten edits after seeing two pictures of trial 15, letters and spacing",
-    "the question whether some Cyrillic letters are too wide for Instrument Serif, and the choice of the printed т for the Regular and of the narrower Д, Ә, Ъ for release 1.126 after seeing two pictures of trial 16"
+    "the question whether some Cyrillic letters are too wide for Instrument Serif, and the choice of the printed т for the Regular and of the narrower Д, Ә, Ъ for release 1.126 after seeing two pictures of trial 16",
+    "the wish for handwritten г ғ and forked ү ұ in the Italic, and the size axis with the base and the thin drawing only, the heavy one rejected, after seeing the pictures of trial 17",
+    "the rule of neighbours for release 1.127, dictated in the author's own words: the upper left corner of a letter obeys the letter before it, the lower right corner the letter after it, and the standard forms stay standard (trial 19)",
+    "the full ear of the letter к everywhere except before т, ъ and б, т ruling on both sides, the double т as two letters without a ligature, the drop of the tails kept on a yielding foot, and the comma below the Italic capitals, circled on a picture (trial 20)",
+    "the request for one equal gap between the yielding and the ruling part, marked on a screenshot of the word Книга, and for a search of errors in the font files; the final build of 1.127 was not seen by the author"
   ],
   "unchanged_human_work": "Instrument Serif Latin by Rodrigo Fuenzalida with direction from Instrument (https://github.com/Instrument/instrument-serif)",
   "where_marked": [

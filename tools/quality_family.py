@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Fresh offline FontBakery Universal and Hyperglot checks of both final TTFs."""
+import concurrent.futures
 import hashlib
 import importlib.metadata
 import json
@@ -36,9 +37,12 @@ def main():
               for section in fb['sections'] for c in section['checks']
               if any(l['status']=='WARN' for l in c['logs'])]
     languages={};counts={};wanted=config()['cyrillic_languages']
-    for path in fonts:
-        previous=root/('previous-'+path.name);previous.write_bytes(baseline(path.stem.split('-')[1]))
-        before,found=supported(previous),supported(path);previous.unlink()
+    previous=[root/('previous-'+path.name) for path in fonts]
+    for path in previous:path.write_bytes(baseline(path.stem.split('-')[2]))
+    with concurrent.futures.ProcessPoolExecutor(4) as pool:
+        known=dict(zip(previous+fonts,pool.map(supported,previous+fonts)))
+    for path,earlier in zip(fonts,previous):
+        before,found=known[earlier],known[path];earlier.unlink()
         languages[path.name]={iso:iso in found for iso in wanted}
         assert all(languages[path.name].values()),sorted(set(wanted)-found)
         assert not before-found,sorted(before-found)

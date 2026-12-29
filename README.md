@@ -2,11 +2,13 @@
 
 **[СКАЧАТЬ / DOWNLOAD — Very Peri Serif: Regular + Italic](dist/VeryPeriSerif-latest.zip)**
 
-This link serves **1.117**, the release the author keeps for download. Releases 1.118 to 1.126 are kept separately in `dist/`.
+This link serves **1.117**, the release the author keeps for download. Releases 1.118 to 1.127 are kept separately in `dist/`.
 The single working/default branch is `claude/upbeat-faraday-mzabid`.
 [Repository and archive guide](docs/repository.md).
 
-[What changed in release 1.126](docs/release-1.126.md).
+[What changed in release 1.127](docs/release-1.127.md) (in Russian).
+
+[Where to switch on kerning and contextual alternates in Word, InDesign, Illustrator, Figma and CSS](docs/programs.md) (in Russian, with the English menu names).
 
 [Client presentation: PDF, PowerPoint and posters](docs/presentation/README.md).
 
@@ -25,29 +27,35 @@ original, it is made for large sizes.
 
 | | |
 |---|---|
-| [`dist/VeryPeriSerif-1.126.zip`](dist/VeryPeriSerif-1.126.zip) | everything below with the licence, in one archive |
+| [`dist/VeryPeriSerif-1.127.zip`](dist/VeryPeriSerif-1.127.zip) | everything below with the licence, in one archive |
 | [`fonts/ttf`](fonts/ttf) | TrueType, for desktop apps (Windows, macOS, Linux, Figma, Adobe, Office) |
 | [`fonts/otf`](fonts/otf) | OpenType CFF, the same design with cubic outlines (install TTF or OTF, not both) |
 | [`fonts/webfonts`](fonts/webfonts) | WOFF2 and [`very-peri-serif.css`](fonts/webfonts/very-peri-serif.css) for websites |
+| [`fonts/variable`](fonts/variable) | the family **Very Peri Serif VF** with an optical size axis, `opsz` 36–144, for large headlines, TTF and WOFF2 |
 | [`docs/specimen`](docs/specimen) | specimen PDF |
 
-Regular and Italic share release **1.126**, dated 25 December 2026. In the Regular the printed,
-single-stem т is now the default; the three-legged т moves to **ss08** and stays the default in
-Bulgarian text and in the Italic. Anyone who had ss08 on for the printed т should turn it off.
-Д, Ә and Ъ are narrower in both styles, in line with A, C and T, and their pairs follow the rule
-measured on the Latin pairs of Instrument Serif. Russian and Kazakh text in the Regular sets about
-4 to 6 per cent shorter, so finished layouts will reflow. All other letters, ь ъ ы and the tails of
-қ ң ц щ among them, and the Latin are unchanged. The author’s own Italic м
-from 1.118 is kept in [`data/italic-author-em`](data/italic-author-em).
-[Changes, checks and limits](docs/release-1.126.md).
+Regular and Italic share release **1.127**, dated 29 December 2026. In the Regular the letters adjust their
+corners to their neighbours: one part stays full, the other yields, and almost everywhere one gap of 33 units
+is kept between them. The tails of қ ң ц щ are rebuilt with the author's drop. In the Italic г ғ ү ұ are handwritten
+(**ss04** gives the printed г and ғ) and the tailed capitals carry a comma below. New: 34 rare Cyrillic letters,
+√ ∑ ∏ ∫ ∂ π Ω Δ and files with an optical size axis. Errors in the font files themselves are fixed: screen
+hinting, OTF curves, thin spaces, letters touching in the stylistic sets. The Latin, ь ъ ы and і are not redrawn.
+
+Kerning and contextual alternates (`calt`) have to be on. Word has both switched off by default:
+[where to switch them on](docs/programs.md).
+
+[Changes, checks and limits](docs/release-1.127.md).
+
+The author’s own Italic м from 1.118 is kept in [`data/italic-author-em`](data/italic-author-em).
+Since 1.126 the default т of the Regular is the printed one; **ss08** gives the three-legged т.
 
 The rounded-arch Cyrillic **л with an exit stroke remains the default in Italic**;
 **ss10** and `aalt` retain its previous diagonal form.
 [The 1.115 change](docs/el-default-1.115.md).
 
-[Renamed installation copy of 1.126](dist/VeryPeriSerif-T1126.zip): two TTFs under
-**Very Peri Serif T1126**, for installation alongside the main family.
-Earlier releases, including 1.117 to 1.125, remain archived.
+[Renamed installation copy of 1.127](dist/VeryPeriSerif-T1127.zip): two TTFs under
+**Very Peri Serif T1127**, for installation alongside the main family.
+Earlier releases, including 1.117 to 1.126, remain archived.
 
 [Contour roughness review is ongoing](docs/final-1.113.md): new detectors,
 a complete outline atlas and a candidate queue inspect the current release.
@@ -58,21 +66,21 @@ The rounded Regular д retains its bowl with a quieter lower loop. [Acceptance a
 
 ## Language support
 
-Latin: the 86 languages of Instrument Serif. Cyrillic: **Russian** and **Kazakh**, and since 1.121 also Ukrainian,
-Belarusian, Serbian, Macedonian, Bulgarian, Rusyn, Tatar, Bashkir, Kyrgyz, Tajik, Mongolian, Chuvash, Ossetian, Udmurt,
-Komi and others: 66 Cyrillic languages pass the Hyperglot 0.8.1 character and shaping check. That check does not judge
-the drawing, and native readers have not yet reviewed the letters outside Russian and Kazakh. Abkhaz and some rarer
-Cyrillic letters are not included.
+Latin: the 86 languages of Instrument Serif. Cyrillic: **Russian** and **Kazakh**, Ukrainian, Belarusian, Serbian,
+Macedonian, Bulgarian, Rusyn, Tatar, Bashkir, Kyrgyz, Tajik, Mongolian, Chuvash, Ossetian, Udmurt, Komi and others:
+92 Cyrillic languages pass the Hyperglot 0.8.1 character and shaping check. That check does not judge the drawing,
+and native readers have not yet reviewed the letters outside Russian and Kazakh. Letters for Abkhaz, Kildin and Ter
+Sami, Nivkh, Orok, Enets and Church Slavonic are missing.
 
 ## OpenType features
 
 | Feature | Regular | Italic |
 |---|---|---|
-| `kern` | Cyrillic kerning, every Cyrillic and mixed pair checked in HarfBuzz | Cyrillic kerning, tails below the line kept clear |
-| `calt` | п, к, қ, н change their foot by the next letter; у shortens its hook after қ ң ц щ | у shortens its hook after қ ң ц щ ү ұ |
+| `kern` | Cyrillic kerning, one gap between the yielding and the full part; every Cyrillic and mixed pair checked in HarfBuzz | Cyrillic kerning, tails below the line kept clear |
+| `calt` | the upper left corner follows the letter before, the lower right one the letter after; у shortens its hook after қ ң ц щ | у shortens its hook after қ ң ц щ ү ұ |
 | `ss01` | а с е ё from the native ss01 set of a c e ë | the same, from the native Italic set |
-| `ss02`–`ss06` | — | д with an ascender, printed т, printed г, к and ж with an ascender, э from the native c |
-| `ss07` `ss08` `ss09` | printed д, three-legged т, previous tail style | — |
+| `ss02`–`ss06` | — | д with an ascender, printed т, printed г and ғ, к and ж with an ascender, э from the native c |
+| `ss07` `ss08` `ss09` | printed д, three-legged т, older angular tails | — |
 | `ss11` | upright lowercase forms | — |
 | `tnum` | tabular lining figures; proportional by default | the same |
 | `locl` | Serbian and Macedonian: upright lowercase forms, Serbian б; Bulgarian: three-legged т | Serbian and Macedonian forms of г д п т ѓ, Serbian б |
@@ -89,15 +97,17 @@ python -m pip install -r requirements.txt -r requirements-quality.txt
 make
 ```
 
-For 1.126, `make family` reproduces both styles from the SHA-pinned masters in
-[`data/release-1.126`](data/release-1.126) and the 1.125 archive through
-`tools/refined_release.py`. `make` then checks the family, creates proofs and packages
+For 1.127, `make family` reproduces both styles from the SHA-pinned masters in
+[`data/release-1.127`](data/release-1.127) and the 1.126 archive through
+`tools/refined_release.py`, then the files with the size axis through `tools/variable_release.py`.
+`make` then checks the family, creates proofs and packages
 `fonts/`, [`docs/qa`](docs/qa) and `dist/`. `latest_pinned` in `data/params.json` keeps
 the download link at 1.117.
 Steps and checks: [font/README.md](font/README.md).
 
 ## Changelog
 
+- 29.12.2026: family 1.127, letters of the Regular adjust their corners to the neighbours with one common gap, a full ear on к, rebuilt tails; handwritten Italic г ғ ү ұ; 51 new characters; files with an optical size axis; errors of the font files fixed.
 - 25.12.2026: family 1.126, printed т by default in the Regular with the three-legged т in ss08, narrower Д Ә Ъ in both styles.
 - 24.12.2026: family 1.125, sharp beaks on Э Ә, fuller drops on з б, native entry strokes in the Italic, Russian and Kazakh pairs spaced by the rule of the native Latin.
 - 24.12.2026: family 1.124, the native slanted entry stroke on г ғ к қ and a notch in в in the Regular, г spaced like н, аз яз тз opened; the Italic unchanged.

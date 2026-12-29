@@ -4,12 +4,16 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from fontTools.ttLib import TTFont
 from fontTools.ttLib.tables.DefaultTable import DefaultTable
+from fontTools.misc.roundTools import otRound
+from fontTools.pens.boundsPen import BoundsPen
 from fontTools.pens.recordingPen import DecomposingRecordingPen
 from fontTools.pens.reverseContourPen import ReverseContourPen
-from fontTools.pens.t2CharStringPen import T2CharStringPen
+from fontTools.pens.transformPen import TransformPen
 from fontTools.misc.timeTools import timestampSinceEpoch
+from cff_outlines import put, share
 
-MANIFEST = Path('data/release-1.126/manifest.json')
+MANIFEST = Path('data/release-1.127/manifest.json')
+NATIVE = Path('reference/instrument-serif/fonts')
 STYLES = ('Regular', 'Italic')
 SHARED = ('GSUB', 'GPOS', 'GDEF', 'name', 'cmap', 'STAT', 'meta', 'OS/2')
 
@@ -54,34 +58,52 @@ def changed(new, old):
             or new['hmtx'][n][0] != old['hmtx'][n][0]]
 
 
+def native(style, fmt='ttf'):
+    return TTFont(NATIVE / fmt / f'InstrumentSerif-{style}.{fmt}')
+
+
+def origins(font, style):
+    first = native(style)
+    own, glyphs = first.getGlyphSet(), font.getGlyphSet()
+    drawings = {n: repr(outline(first, own, n)) for n in first.getGlyphOrder() if first['glyf'][n].numberOfContours}
+    same = {drawing: n for n, drawing in reversed(drawings.items())}
+    return {n: n if n in own else same.get(repr(outline(font, glyphs, n))) for n in font.getGlyphOrder()
+            if n in own or not font['glyf'][n].isComposite()}
+
+
 def convert(src, dst):
     tt = TTFont(src)
     style = 'Italic' if tt['post'].italicAngle else 'Regular'
-    old = TTFont(io.BytesIO(baseline(style)))
     otf = TTFont(io.BytesIO(baseline(style, 'otf')))
     otf.recalcTimestamp = False
-    order = tt.getGlyphOrder()
-    assert order[:len(old.getGlyphOrder())] == old.getGlyphOrder() == otf.getGlyphOrder()
-    cff = otf['CFF '].cff
-    top = cff.topDictIndex[0]
-    strings = top.CharStrings
-    glyphs = tt.getGlyphSet()
-    private = strings['A'].private
-    for name in changed(tt, old):
-        pen = T2CharStringPen(tt['hmtx'][name][0], glyphs, roundTolerance=0)
-        pen.round = lambda value: round(value * 65536) / 65536
-        glyphs[name].draw(ReverseContourPen(pen))
-        program = pen.getCharString(private=private, globalSubrs=cff.GlobalSubrs)
-        if name in strings.charStrings:
-            strings[name] = program
+    order, glyphs = tt.getGlyphOrder(), tt.getGlyphSet()
+    assert order[:len(otf.getGlyphOrder())] == otf.getGlyphOrder()
+    first = native(style, 'otf')
+    known, source = origins(tt, style), first.getGlyphSet()
+    top = otf['CFF '].cff.topDictIndex[0]
+    top.version, top.Weight = config()['version'], 'Regular'
+    for key in ('BlueScale', 'BlueFuzz', 'StdHW', 'StdVW', 'StemSnapH', 'StemSnapV'):
+        setattr(top.Private, key, getattr(first['CFF '].cff.topDictIndex[0].Private, key))
+
+    def place(name, pen, x=0, y=0):
+        if name not in known:
+            for part in tt['glyf'][name].components:
+                place(part.glyphName, pen, x + part.x, y + part.y)
+        elif known[name]:
+            source[known[name]].draw(TransformPen(pen, (1, 0, 0, 1, x, y)))
         else:
-            strings.charStringsIndex.append(program)
-            strings.charStrings[name] = len(strings.charStringsIndex) - 1
-            if name not in top.charset:
-                top.charset.append(name)
-    top.version = config()['version']
+            glyphs[name].draw(ReverseContourPen(TransformPen(pen, (1, 0, 0, 1, x, y))))
+
+    for name in order:
+        put(otf, name, tt['hmtx'][name][0], lambda pen: place(name, pen))
+    share(otf)
     otf.setGlyphOrder(order)
     otf['hmtx'] = copy.deepcopy(tt['hmtx'])
+    drawn = otf.getGlyphSet()
+    for name in order:
+        pen = BoundsPen(drawn)
+        drawn[name].draw(pen)
+        otf['hmtx'][name] = tt['hmtx'][name][0], otRound(pen.bounds[0]) if pen.bounds else 0
     for tag in SHARED:
         otf[tag] = DefaultTable(tag)
         otf[tag].data = tt.getTableData(tag)

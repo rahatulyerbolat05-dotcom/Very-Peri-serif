@@ -115,7 +115,7 @@ def main():
         for style,p in proofs.items():
             ax.text(45,y-35,style,fontsize=16,color='#777777')
             modes=[('Default',{},'ru')]
-            if style=='Regular':modes += [('ss01',{'ss01':1},'ru'),('ss07',{'ss07':1},'ru'),('ss08',{'ss08':1},'ru'),('ss09',{'ss09':1},'ru')]
+            if style=='Regular':modes += [('ss01',{'ss01':1},'ru'),('ss07',{'ss07':1},'ru'),('ss08',{'ss08':1},'ru'),('ss09',{'ss09':1},'ru'),('ss11',{'ss11':1},'ru')]
             else:modes += [('ss%02d'%i,{'ss%02d'%i:1},'ru') for i in range(1,7)]+[('ss10',{'ss10':1},'ru'),('locl SRB',{},'sr'),('locl MKD',{},'mk')]
             for label,features,lang in modes:
                 ax.text(45,y+10,label,fontsize=10,color='#777777')
@@ -289,6 +289,9 @@ def main():
     # Minimal portable live-font specimen (PDF above uses outlines deliberately).
     styles='''@font-face{font-family:VP;src:url('../../fonts/webfonts/VeryPeriSerif-Regular.woff2');font-style:normal}
 @font-face{font-family:VP;src:url('../../fonts/webfonts/VeryPeriSerif-Italic.woff2');font-style:italic}
+@font-face{font-family:VPV;src:url('../../fonts/variable/VeryPeriSerifVF-Regular.woff2');font-style:normal}
+@font-face{font-family:VPV;src:url('../../fonts/variable/VeryPeriSerifVF-Italic.woff2');font-style:italic}
+.big{font-family:VPV,serif;font-size:150px;line-height:1.15;margin:24px 0;white-space:nowrap}.thin{font-variation-settings:"opsz" 144}.base{font-variation-settings:"opsz" 36}
 body{margin:48px;background:#f5f2ec;color:#272333;font-family:system-ui}main{max-width:1200px;margin:auto}
 .sample{font-family:VP,serif;font-size:64px;line-height:1.35;margin:32px 0;overflow-wrap:anywhere}.italic{font-style:italic}.tabular{font-variant-numeric:tabular-nums}
 @media print{body{margin:20px}.sample{break-inside:avoid;font-size:40px}}'''
@@ -302,14 +305,20 @@ body{margin:48px;background:#f5f2ec;color:#272333;font-family:system-ui}main{max
                      'моя · яркая · земля',
                      'о́ я́ ы́ э́ ю́ ә́ ү́ і́ ё́ · О́ Я́ Ы́ Э́ Ю́ Ә́ Ү́','office affine final · 12 500 ₸',
                      'Їжак, ґанок · Ўсё добра · Љубав, њива, ђак','Җиңү көне · Ҡурай, ҫәскә · Ҷаҳон, ӯро · Ӗмӗр',
-                     'м² H₂O ½ ¾ · ± ≠ ≤ ≥ ∞ · ← → ↑ ↓']:
+                     'м² H₂O ½ ¾ · ± ≠ ≤ ≥ ∞ · ← → ↑ ↓',
+                     'аттракцион · Қуаныш · Щука · тұтты · жүктің','Ѣѣ Ѳѳ Ѵѵ · Ӄӄ Ӆӆ Ӈӈ Ӷӷ · Ԛԛ Ԝԝ · Ӛӛ Ӫӫ','π · Δ · Ω · √ · ∑ · ∏ · ∫ · ∂ · ″ · ‴']:
             blocks.append('<p class="'+klass+'">'+html.escape(text)+'</p>')
         blocks.append('<p class="'+klass+'" style="font-feature-settings: &quot;frac&quot; 1">1/2 13/25 7/16</p>')
         blocks.append('<p class="'+klass+'" style="font-feature-settings: &quot;case&quot; 1">«АЛМА-АТА» ('+version+')</p>')
         blocks.append('<p class="'+klass+' tabular">0123456789 · 111 000 · 888 000</p>')
-        if style == 'Italic':
-            blocks.append('<h3>ss10 — л: прежняя диагональная форма</h3>')
-            blocks.append('<p class="'+klass+'" style="font-feature-settings: &quot;ss10&quot; 1">лилия · аллея · люблю · гүл · әлем</p>')
+        alternates={'Regular':(('ss08','трёхногая т','тот текст, өтті'),('ss09','прежние хвосты','Қаңтар, щука, цвет, Ңың'),('ss11','прямые формы','кино, книга, линия, қан')),
+                    'Italic':(('ss04','печатные г ғ','город, ғылым'),('ss10','прежняя диагональная л','лилия · аллея · люблю · гүл · әлем'))}
+        for tag,label,text in alternates[style]:
+            blocks.append('<h3>'+tag+' — '+label+'</h3>')
+            blocks.append('<p class="'+klass+'" style="font-feature-settings: &quot;'+tag+'&quot; 1">'+text+'</p>')
+        blocks.append('<h3>Variable, opsz 36 / 144</h3>')
+        for size in ('base','thin'):
+            blocks.append('<p class="big '+size+(' italic' if style=='Italic' else '')+'">Қазақ Книга</p>')
     blocks.append('</main>')
     Path('docs/specimen').mkdir(parents=True,exist_ok=True)
     Path('docs/specimen/family.html').write_text('\n'.join(blocks))

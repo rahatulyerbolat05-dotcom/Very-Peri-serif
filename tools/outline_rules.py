@@ -6,6 +6,7 @@ from shapely.affinity import scale, skew, translate
 from shapely.geometry import LineString, Polygon, box
 from shapely.ops import unary_union
 from polish_audit import contours, segments, tangent_out
+from text_rules import points
 
 DENT_SPAN, DENT_TURN = 16, 6
 ARM, BREAK = 20, 4
@@ -219,8 +220,20 @@ def survey(font, names):
     return result
 
 
+def figure(glyf, name):
+    spots, ends, flags = glyf[name].getCoordinates(glyf)
+    left = min(x for x, _ in spots)
+    return tuple((x - left, y, flag & 1) for (x, y), flag in zip(spots, flags)), tuple(ends)
+
+
 def drawn(font, native):
     glyf, source = font['glyf'], native['glyf']
     known = set(native.getGlyphOrder())
-    prints = {source[n].compile(source) for n in known}
-    return [n for n in font.getGlyphOrder() if n not in known and glyf[n].numberOfContours > 0 and glyf[n].compile(glyf) not in prints]
+    prints = {figure(source, n) for n in known if source[n].numberOfContours > 0}
+    return [n for n in font.getGlyphOrder() if n not in known and glyf[n].numberOfContours > 0 and figure(glyf, n) not in prints]
+
+
+def shift(font, old, name):
+    a, b = points(old, name), points(font, name)
+    step = {(q[0] - p[0], q[1] - p[1], q[2] - p[2]) for p, q in zip(a, b)}
+    return next(iter(step))[0] if len(a) == len(b) and len(step) == 1 and next(iter(step))[1:] == (0, 0) else None

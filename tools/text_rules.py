@@ -166,3 +166,13 @@ def heights(raw, characters, size):
         face.load_char(character, freetype.FT_LOAD_DEFAULT)
         tops[character] = max(y for _, y in face.glyph.outline.points) / 64
     return tops
+
+
+def distances(font, old, script, moved):
+    order = old.getGlyphOrder()
+    size = len(order)
+    wide = [np.array([f['hmtx'][n][0] for n in order]) for f in (old, font)]
+    blank = [i for i, n in enumerate(order) if not font['glyf'][n].numberOfContours]
+    wide[1][blank] = wide[0][blank]
+    step = np.array([moved.get(n, 0) for n in order])
+    return kerning(font, script)[:size, :size] + wide[1][:, None] + step[None] - step[:, None] - kerning(old, script) - wide[0][:, None]
