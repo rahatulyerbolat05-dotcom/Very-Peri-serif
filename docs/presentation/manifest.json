@@ -1,9 +1,9 @@
 {
-  "date": "2026-10-27",
+  "date": "2026-12-29",
   "purpose": "Client-facing presentation",
-  "font_version": "1.114",
+  "font_version": "1.127",
   "author": "Yerbolat Rakhatuly (DEW)",
-  "slides": 14,
+  "slides": 16,
   "social_posters": 3,
   "slide_size": [
     1600,
@@ -18,9 +18,11 @@
     2700
   ],
   "font_sha256": {
-    "R": "1da6e514fcf34d28f922aaecf86d642b0cd8bd323930d6570b882cbda483d96e",
-    "I": "d347b537a60da23f03b0f25af8a7465f96684d70b121a8834ae533328f4d3f9f",
-    "S": "89c3c497f618fdaa0b2d1e98fef93582f28c71debd2c4a8cdf41f190ced2909d"
+    "R": "55b2f868afc2d08d446eb059734dc0ab82f66f9f4369c4eb4e3340dac72342b5",
+    "I": "928ddd69d428a3702526d56f0601e43b666028714aba2b335f48d52c6b17702a",
+    "RL": "53d089be576a271337beacf8a937c99f54c8615823473d622095445a4c3dee85",
+    "IL": "8ca64e1202fc02f1aa38d71b061cf6af593a0cdcc04b35749bfc4fa7005c462d",
+    "S": "478c558ea716033cd60c03438f628dfa75694dcf6b5f6d505a2f05fd2b4f3823"
   },
   "pages": [
     {
@@ -45,10 +47,10 @@
           "face": "S",
           "size": 16,
           "bounds": [
-            1286.992,
-            51.416,
+            1288.032,
+            51.384,
             1514.448,
-            66.008
+            65.528
           ],
           "features": {},
           "intentional_crop": false
@@ -67,13 +69,13 @@
           "intentional_crop": false
         },
         {
-          "text": "01 / 14",
+          "text": "01 / 16",
           "face": "S",
           "size": 13,
           "bounds": [
             1470.497,
             842.575,
-            1515.74,
+            1515.389,
             852.13
           ],
           "features": {},
@@ -112,8 +114,8 @@
           "bounds": [
             88.0,
             602.792,
-            349.528,
-            624.464
+            345.976,
+            623.36
           ],
           "features": {},
           "intentional_crop": false
@@ -124,8 +126,8 @@
           "size": 24,
           "bounds": [
             90.328,
-            639.808,
-            367.576,
+            640.24,
+            365.464,
             663.76
           ],
           "features": {},
@@ -168,7 +170,7 @@
           "face": "S",
           "size": 16,
           "bounds": [
-            1433.0,
+            1432.904,
             51.528,
             1515.184,
             63.0
@@ -190,13 +192,13 @@
           "intentional_crop": false
         },
         {
-          "text": "02 / 14",
+          "text": "02 / 16",
           "face": "S",
           "size": 13,
           "bounds": [
             1470.497,
             842.575,
-            1515.74,
+            1515.389,
             852.13
           ],
           "features": {},
@@ -205,12 +207,12 @@
         {
           "text": "Характер",
           "face": "R",
-          "size": 227.32,
+          "size": 229.14,
           "bounds": [
-            88.546,
+            88.583,
             110.0,
-            918.02,
-            320.267
+            833.76,
+            321.958
           ],
           "features": {},
           "intentional_crop": false
@@ -218,12 +220,12 @@
         {
           "text": "в каждой",
           "face": "I",
-          "size": 227.32,
+          "size": 229.14,
           "bounds": [
-            89.642,
-            340.267,
-            894.789,
-            555.08
+            89.687,
+            341.958,
+            887.526,
+            553.459
           ],
           "features": {},
           "intentional_crop": false
@@ -231,11 +233,11 @@
         {
           "text": "букве.",
           "face": "R",
-          "size": 227.32,
+          "size": 229.14,
           "bounds": [
-            91.274,
-            575.08,
-            577.275,
+            95.457,
+            573.459,
+            585.368,
             790.0
           ],
           "features": {},
@@ -246,9 +248,9 @@
           "face": "S",
           "size": 23,
           "bounds": [
-            1130.253,
+            1130.115,
             218.578,
-            1334.976,
+            1330.399,
             240.52
           ],
           "features": {},
@@ -260,8 +262,8 @@
           "size": 23,
           "bounds": [
             1132.231,
-            253.566,
-            1423.526,
+            253.98,
+            1418.328,
             276.52
           ],
           "features": {},
@@ -274,7 +276,7 @@
           "bounds": [
             1130.23,
             290.578,
-            1381.275,
+            1377.94,
             307.23
           ],
           "features": {},
@@ -285,9 +287,9 @@
           "face": "S",
           "size": 23,
           "bounds": [
-            1131.265,
+            1131.104,
             330.442,
-            1363.381,
+            1359.149,
             348.52
           ],
           "features": {},
@@ -298,10 +300,10 @@
           "face": "S",
           "size": 23,
           "bounds": [
-            1130.138,
-            492.405,
-            1412.325,
-            514.324
+            1130.23,
+            492.29,
+            1412.049,
+            513.634
           ],
           "features": {},
           "intentional_crop": false
@@ -311,9 +313,9 @@
           "face": "S",
           "size": 23,
           "bounds": [
-            1131.058,
+            1131.035,
             528.52,
-            1318.232,
+            1315.104,
             551.52
           ],
           "features": {},
@@ -326,7 +328,7 @@
           "bounds": [
             1131.955,
             569.442,
-            1435.785,
+            1431.392,
             587.52
           ],
           "features": {},
@@ -352,7 +354,7 @@
           "bounds": [
             1241.445,
             709.862,
-            1472.764,
+            1469.687,
             726.08
           ],
           "features": {},
@@ -382,10 +384,10 @@
           "face": "S",
           "size": 16,
           "bounds": [
-            1363.864,
+            1364.072,
             51.528,
             1514.448,
-            66.008
+            65.528
           ],
           "features": {},
           "intentional_crop": false
@@ -404,13 +406,13 @@
           "intentional_crop": false
         },
         {
-          "text": "03 / 14",
+          "text": "03 / 16",
           "face": "S",
           "size": 13,
           "bounds": [
             1470.497,
             842.575,
-            1515.74,
+            1515.389,
             852.13
           ],
           "features": {},
@@ -432,12 +434,12 @@
         {
           "text": "Внимание",
           "face": "R",
-          "size": 176.37,
+          "size": 175.19,
           "bounds": [
-            87.351,
-            268.012,
-            709.591,
-            396.587
+            87.329,
+            268.86,
+            709.62,
+            396.577
           ],
           "features": {},
           "intentional_crop": false
@@ -445,12 +447,12 @@
         {
           "text": "к деталям.",
           "face": "R",
-          "size": 151.92,
+          "size": 167.33,
           "bounds": [
-            86.886,
-            511.553,
-            705.796,
-            627.979
+            87.012,
+            503.594,
+            704.964,
+            631.833
           ],
           "features": {},
           "intentional_crop": false
@@ -471,12 +473,12 @@
         {
           "text": "Внимание",
           "face": "I",
-          "size": 165.96,
+          "size": 163.21,
           "bounds": [
-            874.025,
-            275.506,
-            1511.494,
-            396.494
+            874.124,
+            277.487,
+            1511.469,
+            396.469
           ],
           "features": {},
           "intentional_crop": false
@@ -484,12 +486,12 @@
         {
           "text": "к деталям.",
           "face": "I",
-          "size": 148.06,
+          "size": 148.58,
           "bounds": [
-            881.184,
-            513.6,
-            1495.046,
-            621.833
+            881.155,
+            513.33,
+            1494.993,
+            621.946
           ],
           "features": {},
           "intentional_crop": false
@@ -499,9 +501,9 @@
           "face": "S",
           "size": 22,
           "bounds": [
-            85.342,
-            713.17,
-            274.146,
+            85.32,
+            713.06,
+            271.462,
             735.28
           ],
           "features": {},
@@ -512,9 +514,9 @@
           "face": "S",
           "size": 22,
           "bounds": [
-            85.342,
-            745.324,
-            419.302,
+            85.32,
+            745.72,
+            414.506,
             767.28
           ],
           "features": {},
@@ -527,7 +529,7 @@
           "bounds": [
             882.134,
             714.292,
-            1125.872,
+            1122.484,
             735.28
           ],
           "features": {},
@@ -539,8 +541,8 @@
           "size": 22,
           "bounds": [
             880.0,
-            745.324,
-            1217.37,
+            745.72,
+            1212.816,
             767.28
           ],
           "features": {},
@@ -570,9 +572,9 @@
           "face": "S",
           "size": 16,
           "bounds": [
-            1433.44,
-            51.416,
-            1515.984,
+            1433.696,
+            51.384,
+            1516.0,
             66.008
           ],
           "features": {},
@@ -592,13 +594,13 @@
           "intentional_crop": false
         },
         {
-          "text": "04 / 14",
+          "text": "04 / 16",
           "face": "S",
           "size": 13,
           "bounds": [
             1470.497,
             842.575,
-            1515.74,
+            1515.389,
             852.13
           ],
           "features": {},
@@ -607,12 +609,12 @@
         {
           "text": "Әсемдік",
           "face": "R",
-          "size": 230.42,
+          "size": 222.55,
           "bounds": [
-            93.217,
+            90.677,
             110.0,
-            743.459,
-            335.811
+            712.263,
+            328.1
           ],
           "features": {},
           "intentional_crop": false
@@ -620,12 +622,12 @@
         {
           "text": "әріптен",
           "face": "I",
-          "size": 230.42,
+          "size": 222.55,
           "bounds": [
-            87.456,
-            355.811,
-            827.746,
-            566.644
+            86.443,
+            348.1,
+            792.523,
+            551.735
           ],
           "features": {},
           "intentional_crop": false
@@ -633,11 +635,11 @@
         {
           "text": "басталады.",
           "face": "R",
-          "size": 205.31,
+          "size": 220.47,
           "bounds": [
-            90.57,
-            586.644,
-            977.521,
+            95.023,
+            571.735,
+            945.815,
             790.0
           ],
           "features": {},
@@ -648,10 +650,10 @@
           "face": "R",
           "size": 78,
           "bounds": [
-            1243.12,
+            1242.34,
             208.06,
-            1483.282,
-            274.906
+            1481.956,
+            275.062
           ],
           "features": {},
           "intentional_crop": false
@@ -663,7 +665,7 @@
           "bounds": [
             1241.482,
             363.06,
-            1511.284,
+            1509.724,
             435.99
           ],
           "features": {},
@@ -674,9 +676,9 @@
           "face": "R",
           "size": 78,
           "bounds": [
-            1238.596,
+            1240.546,
             517.28,
-            1464.016,
+            1466.122,
             590.99
           ],
           "features": {},
@@ -688,8 +690,8 @@
           "size": 19,
           "bounds": [
             1241.843,
-            675.465,
-            1419.113,
+            675.37,
+            1416.548,
             694.56
           ],
           "features": {},
@@ -700,9 +702,9 @@
           "face": "S",
           "size": 19,
           "bounds": [
-            1241.406,
+            1241.14,
             707.626,
-            1395.173,
+            1392.019,
             722.56
           ],
           "features": {},
@@ -714,8 +716,8 @@
           "size": 19,
           "bounds": [
             1241.615,
-            731.465,
-            1442.502,
+            731.37,
+            1438.531,
             750.56
           ],
           "features": {},
@@ -745,10 +747,10 @@
           "face": "S",
           "size": 16,
           "bounds": [
-            1323.544,
+            1324.12,
             51.528,
-            1514.464,
-            66.008
+            1514.448,
+            65.528
           ],
           "features": {},
           "intentional_crop": false
@@ -767,13 +769,13 @@
           "intentional_crop": false
         },
         {
-          "text": "05 / 14",
+          "text": "05 / 16",
           "face": "S",
           "size": 13,
           "bounds": [
             1470.497,
             842.575,
-            1515.74,
+            1515.389,
             852.13
           ],
           "features": {},
@@ -784,10 +786,36 @@
           "face": "R",
           "size": 135,
           "bounds": [
-            81.23,
-            96.036,
-            1211.25,
+            85.28,
+            96.1,
+            1161.975,
             229.75
+          ],
+          "features": {},
+          "intentional_crop": false
+        },
+        {
+          "text": "қ",
+          "face": "R",
+          "size": 620,
+          "bounds": [
+            132.9,
+            276.94,
+            397.02,
+            674.98
+          ],
+          "features": {},
+          "intentional_crop": false
+        },
+        {
+          "text": "Хвост продолжает стопу",
+          "face": "S",
+          "size": 18,
+          "bounds": [
+            154.178,
+            782.148,
+            365.912,
+            799.32
           ],
           "features": {},
           "intentional_crop": false
@@ -795,103 +823,77 @@
         {
           "text": "д",
           "face": "R",
-          "size": 650,
+          "size": 620,
           "bounds": [
-            133.9,
-            259.6,
-            363.35,
-            757.5
+            499.1,
+            275.08,
+            717.96,
+            750.0
           ],
           "features": {},
           "intentional_crop": false
         },
         {
-          "text": "Регулярная д",
+          "text": "Круглая чаша и петля",
           "face": "S",
           "size": 18,
           "bounds": [
-            203.768,
+            526.508,
             782.148,
-            317.618,
+            713.726,
             799.32
           ],
           "features": {},
           "intentional_crop": false
         },
         {
-          "text": "ж",
+          "text": "ғ",
           "face": "I",
-          "size": 405.98,
+          "size": 560,
           "bounds": [
-            481.154,
-            385.513,
-            761.417,
-            598.654
+            895.253,
+            306.04,
+            1063.179,
+            600.04
           ],
           "features": {},
           "intentional_crop": false
         },
         {
-          "text": "Курсивная ж",
+          "text": "Рукописная ғ",
           "face": "S",
           "size": 18,
           "bounds": [
-            565.865,
+            924.326,
             782.148,
-            675.827,
+            1037.042,
             799.32
           ],
           "features": {},
           "intentional_crop": false
         },
         {
-          "text": "я",
-          "face": "R",
-          "size": 650,
-          "bounds": [
-            837.0,
-            259.6,
-            1100.25,
-            600.85
-          ],
-          "features": {},
-          "intentional_crop": false
-        },
-        {
-          "text": "Регулярная я",
-          "face": "S",
-          "size": 18,
-          "bounds": [
-            923.966,
-            782.148,
-            1036.25,
-            799.32
-          ],
-          "features": {},
-          "intentional_crop": false
-        },
-        {
-          "text": "ң",
+          "text": "Щ",
           "face": "I",
-          "size": 620.92,
+          "size": 414.94,
           "bounds": [
-            1210.408,
-            274.608,
-            1472.441,
-            688.137
+            1177.344,
+            296.245,
+            1520.913,
+            657.241
           ],
           "features": {},
           "intentional_crop": false
         },
         {
-          "text": "Курсивная ң",
+          "text": "Запятая под стопой",
           "face": "S",
           "size": 18,
           "bounds": [
-            1286.702,
-            782.148,
-            1394.576,
-            799.32
+            1254.356,
+            781.68,
+            1424.816,
+            797.52
           ],
           "features": {},
           "intentional_crop": false
@@ -900,7 +902,260 @@
     },
     {
       "number": 6,
-      "title": "Альтернативная л — своё написание",
+      "title": "Буквы уступают друг другу",
+      "text_objects": [
+        {
+          "text": "VERY PERI SERIF",
+          "face": "S",
+          "size": 16,
+          "bounds": [
+            84.0,
+            51.416,
+            227.168,
+            63.16
+          ],
+          "features": {},
+          "intentional_crop": false
+        },
+        {
+          "text": "СОСЕДСТВО",
+          "face": "S",
+          "size": 16,
+          "bounds": [
+            1414.352,
+            51.4,
+            1515.04,
+            65.528
+          ],
+          "features": {},
+          "intentional_crop": false
+        },
+        {
+          "text": "YERBOLAT RAKHATULY / DEW",
+          "face": "S",
+          "size": 13,
+          "bounds": [
+            84.0,
+            842.575,
+            280.708,
+            852.13
+          ],
+          "features": {},
+          "intentional_crop": false
+        },
+        {
+          "text": "06 / 16",
+          "face": "S",
+          "size": 13,
+          "bounds": [
+            1470.497,
+            842.575,
+            1515.389,
+            852.13
+          ],
+          "features": {},
+          "intentional_crop": false
+        },
+        {
+          "text": "Буквы уступают друг другу.",
+          "face": "R",
+          "size": 135,
+          "bounds": [
+            86.565,
+            98.8,
+            1403.625,
+            229.75
+          ],
+          "features": {},
+          "intentional_crop": false
+        },
+        {
+          "text": "Стиль",
+          "face": "R",
+          "size": 470,
+          "bounds": [
+            83.51,
+            258.9,
+            1020.69,
+            606.23
+          ],
+          "features": {},
+          "intentional_crop": false
+        },
+        {
+          "text": "Верхний левый угол",
+          "face": "S",
+          "size": 22,
+          "bounds": [
+            1162.134,
+            290.72,
+            1375.402,
+            312.28
+          ],
+          "features": {},
+          "intentional_crop": false
+        },
+        {
+          "text": "подчиняется букве слева,",
+          "face": "S",
+          "size": 22,
+          "bounds": [
+            1161.87,
+            324.06,
+            1432.998,
+            346.28
+          ],
+          "features": {},
+          "intentional_crop": false
+        },
+        {
+          "text": "нижний правый угол",
+          "face": "S",
+          "size": 22,
+          "bounds": [
+            1161.87,
+            358.72,
+            1382.574,
+            380.28
+          ],
+          "features": {},
+          "intentional_crop": false
+        },
+        {
+          "text": "подчиняется букве справа.",
+          "face": "S",
+          "size": 22,
+          "bounds": [
+            1161.87,
+            392.06,
+            1446.99,
+            414.28
+          ],
+          "features": {},
+          "intentional_crop": false
+        },
+        {
+          "text": "Между уступающей",
+          "face": "S",
+          "size": 22,
+          "bounds": [
+            1190.134,
+            470.72,
+            1396.208,
+            492.28
+          ],
+          "features": {},
+          "intentional_crop": false
+        },
+        {
+          "text": "и главной частью почти",
+          "face": "S",
+          "size": 22,
+          "bounds": [
+            1189.87,
+            504.72,
+            1442.584,
+            521.22
+          ],
+          "features": {},
+          "intentional_crop": false
+        },
+        {
+          "text": "везде один просвет.",
+          "face": "S",
+          "size": 22,
+          "bounds": [
+            1189.87,
+            542.988,
+            1402.148,
+            560.28
+          ],
+          "features": {},
+          "intentional_crop": false
+        },
+        {
+          "text": "кн",
+          "face": "R",
+          "size": 165,
+          "bounds": [
+            86.805,
+            702.355,
+            229.285,
+            787.825
+          ],
+          "features": {},
+          "intentional_crop": false
+        },
+        {
+          "text": "тт",
+          "face": "R",
+          "size": 165,
+          "bounds": [
+            360.155,
+            702.85,
+            459.32,
+            787.0
+          ],
+          "features": {},
+          "intentional_crop": false
+        },
+        {
+          "text": "ки",
+          "face": "R",
+          "size": 165,
+          "bounds": [
+            576.97,
+            702.355,
+            718.045,
+            788.485
+          ],
+          "features": {},
+          "intentional_crop": false
+        },
+        {
+          "text": "қы",
+          "face": "R",
+          "size": 165,
+          "bounds": [
+            822.135,
+            702.355,
+            976.33,
+            808.285
+          ],
+          "features": {},
+          "intentional_crop": false
+        },
+        {
+          "text": "ың",
+          "face": "R",
+          "size": 165,
+          "bounds": [
+            1066.64,
+            702.355,
+            1227.35,
+            808.285
+          ],
+          "features": {},
+          "intentional_crop": false
+        },
+        {
+          "text": "жи",
+          "face": "R",
+          "size": 165,
+          "bounds": [
+            1309.495,
+            702.355,
+            1470.7,
+            788.485
+          ],
+          "features": {},
+          "intentional_crop": false
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Варианты написания",
       "text_objects": [
         {
           "text": "VERY PERI SERIF",
@@ -920,7 +1175,7 @@
           "face": "S",
           "size": 16,
           "bounds": [
-            1308.328,
+            1308.872,
             51.416,
             1514.448,
             63.16
@@ -942,13 +1197,13 @@
           "intentional_crop": false
         },
         {
-          "text": "06 / 14",
+          "text": "07 / 16",
           "face": "S",
           "size": 13,
           "bounds": [
             1470.497,
             842.575,
-            1515.74,
+            1515.389,
             852.13
           ],
           "features": {},
@@ -957,12 +1212,12 @@
         {
           "text": "Своё написание.",
           "face": "R",
-          "size": 160,
+          "size": 135,
           "bounds": [
-            90.4,
-            90.2,
-            1014.4,
-            208.44
+            88.455,
+            97.45,
+            866.46,
+            197.215
           ],
           "features": {},
           "intentional_crop": false
@@ -970,12 +1225,12 @@
         {
           "text": "л",
           "face": "I",
-          "size": 650,
+          "size": 190,
           "bounds": [
-            273.025,
-            318.25,
-            562.443,
-            658.85
+            152.66,
+            312.96,
+            221.869,
+            412.71
           ],
           "features": {},
           "intentional_crop": false
@@ -983,12 +1238,12 @@
         {
           "text": "л",
           "face": "I",
-          "size": 650,
+          "size": 190,
           "bounds": [
-            1039.1,
-            317.6,
-            1275.868,
-            658.85
+            284.115,
+            313.15,
+            368.714,
+            412.71
           ],
           "features": {
             "ss10": 1
@@ -996,68 +1251,418 @@
           "intentional_crop": false
         },
         {
-          "text": "ОСНОВНАЯ ФОРМА",
+          "text": "ss10",
           "face": "S",
           "size": 15,
           "bounds": [
-            116.915,
-            299.125,
-            275.585,
-            310.15
+            106.765,
+            478.125,
+            139.195,
+            489.15
           ],
           "features": {},
           "intentional_crop": false
         },
         {
-          "text": "ОКРУГЛАЯ АРКА И ХВОСТ",
+          "text": "диагональная л",
           "face": "S",
           "size": 15,
           "bounds": [
-            833.915,
-            299.125,
-            1041.965,
-            310.165
+            292.62,
+            480.81,
+            406.725,
+            491.1
           ],
           "features": {},
           "intentional_crop": false
         },
         {
-          "text": "лилия · люблю",
+          "text": "г",
           "face": "I",
-          "size": 95,
+          "size": 190,
           "bounds": [
-            166.255,
-            659.655,
-            668.71,
-            730.855
+            521.247,
+            312.96,
+            578.221,
+            412.71
           ],
           "features": {},
           "intentional_crop": false
         },
         {
-          "text": "лилия · люблю",
+          "text": "г",
           "face": "I",
-          "size": 95,
+          "size": 190,
           "bounds": [
-            915.085,
-            659.655,
-            1398.73,
-            730.855
+            668.155,
+            311.25,
+            729.525,
+            412.71
           ],
           "features": {
-            "ss10": 1
+            "ss04": 1
           },
           "intentional_crop": false
         },
         {
-          "text": "Включаемая альтернатива в Italic / стилистический набор ss10",
+          "text": "ss04",
           "face": "S",
-          "size": 19,
+          "size": 15,
           "bounds": [
-            85.843,
-            788.465,
-            672.145,
-            807.56
+            468.765,
+            478.125,
+            501.63,
+            489.15
+          ],
+          "features": {},
+          "intentional_crop": false
+        },
+        {
+          "text": "печатная г",
+          "face": "S",
+          "size": 15,
+          "bounds": [
+            693.395,
+            480.81,
+            769.685,
+            489.15
+          ],
+          "features": {},
+          "intentional_crop": false
+        },
+        {
+          "text": "к",
+          "face": "I",
+          "size": 190,
+          "bounds": [
+            867.117,
+            312.96,
+            953.42,
+            412.71
+          ],
+          "features": {},
+          "intentional_crop": false
+        },
+        {
+          "text": "к",
+          "face": "I",
+          "size": 190,
+          "bounds": [
+            1012.764,
+            269.83,
+            1092.285,
+            412.71
+          ],
+          "features": {
+            "ss05": 1
+          },
+          "intentional_crop": false
+        },
+        {
+          "text": "ss05",
+          "face": "S",
+          "size": 15,
+          "bounds": [
+            830.765,
+            478.125,
+            863.075,
+            489.15
+          ],
+          "features": {},
+          "intentional_crop": false
+        },
+        {
+          "text": "к с выносом",
+          "face": "S",
+          "size": 15,
+          "bounds": [
+            1044.475,
+            480.81,
+            1130.725,
+            489.15
+          ],
+          "features": {},
+          "intentional_crop": false
+        },
+        {
+          "text": "т",
+          "face": "I",
+          "size": 190,
+          "bounds": [
+            1206.792,
+            312.96,
+            1340.622,
+            412.71
+          ],
+          "features": {},
+          "intentional_crop": false
+        },
+        {
+          "text": "т",
+          "face": "I",
+          "size": 190,
+          "bounds": [
+            1386.17,
+            311.25,
+            1445.83,
+            412.71
+          ],
+          "features": {
+            "ss03": 1
+          },
+          "intentional_crop": false
+        },
+        {
+          "text": "ss03",
+          "face": "S",
+          "size": 15,
+          "bounds": [
+            1192.765,
+            478.125,
+            1225.075,
+            489.15
+          ],
+          "features": {},
+          "intentional_crop": false
+        },
+        {
+          "text": "печатная т",
+          "face": "S",
+          "size": 15,
+          "bounds": [
+            1416.99,
+            480.81,
+            1493.775,
+            489.15
+          ],
+          "features": {},
+          "intentional_crop": false
+        },
+        {
+          "text": "т",
+          "face": "R",
+          "size": 190,
+          "bounds": [
+            157.695,
+            586.1,
+            218.115,
+            683.0
+          ],
+          "features": {},
+          "intentional_crop": false
+        },
+        {
+          "text": "т",
+          "face": "R",
+          "size": 190,
+          "bounds": [
+            263.405,
+            584.96,
+            394.885,
+            684.71
+          ],
+          "features": {
+            "ss08": 1
+          },
+          "intentional_crop": false
+        },
+        {
+          "text": "ss08",
+          "face": "S",
+          "size": 15,
+          "bounds": [
+            106.765,
+            750.125,
+            139.18,
+            761.15
+          ],
+          "features": {},
+          "intentional_crop": false
+        },
+        {
+          "text": "трёхногая т",
+          "face": "S",
+          "size": 15,
+          "bounds": [
+            323.94,
+            750.11,
+            407.775,
+            764.6
+          ],
+          "features": {},
+          "intentional_crop": false
+        },
+        {
+          "text": "д",
+          "face": "R",
+          "size": 190,
+          "bounds": [
+            512.95,
+            584.96,
+            580.02,
+            730.5
+          ],
+          "features": {},
+          "intentional_crop": false
+        },
+        {
+          "text": "д",
+          "face": "R",
+          "size": 190,
+          "bounds": [
+            654.19,
+            586.1,
+            724.11,
+            700.1
+          ],
+          "features": {
+            "ss07": 1
+          },
+          "intentional_crop": false
+        },
+        {
+          "text": "ss07",
+          "face": "S",
+          "size": 15,
+          "bounds": [
+            468.765,
+            750.125,
+            501.195,
+            761.15
+          ],
+          "features": {},
+          "intentional_crop": false
+        },
+        {
+          "text": "печатная д",
+          "face": "S",
+          "size": 15,
+          "bounds": [
+            690.86,
+            752.81,
+            769.85,
+            763.1
+          ],
+          "features": {},
+          "intentional_crop": false
+        },
+        {
+          "text": "қ",
+          "face": "R",
+          "size": 190,
+          "bounds": [
+            873.05,
+            585.53,
+            953.99,
+            707.51
+          ],
+          "features": {},
+          "intentional_crop": false
+        },
+        {
+          "text": "қ",
+          "face": "R",
+          "size": 190,
+          "bounds": [
+            1012.2,
+            585.53,
+            1103.21,
+            720.81
+          ],
+          "features": {
+            "ss09": 1
+          },
+          "intentional_crop": false
+        },
+        {
+          "text": "ss09",
+          "face": "S",
+          "size": 15,
+          "bounds": [
+            830.765,
+            750.125,
+            863.15,
+            761.15
+          ],
+          "features": {},
+          "intentional_crop": false
+        },
+        {
+          "text": "угловой хвост",
+          "face": "S",
+          "size": 15,
+          "bounds": [
+            1030.54,
+            749.9,
+            1131.775,
+            764.6
+          ],
+          "features": {},
+          "intentional_crop": false
+        },
+        {
+          "text": "п",
+          "face": "R",
+          "size": 190,
+          "bounds": [
+            1232.105,
+            584.96,
+            1316.465,
+            683.0
+          ],
+          "features": {},
+          "intentional_crop": false
+        },
+        {
+          "text": "п",
+          "face": "R",
+          "size": 190,
+          "bounds": [
+            1374.675,
+            586.1,
+            1457.135,
+            683.0
+          ],
+          "features": {
+            "ss11": 1
+          },
+          "intentional_crop": false
+        },
+        {
+          "text": "ss11",
+          "face": "S",
+          "size": 15,
+          "bounds": [
+            1192.765,
+            750.29,
+            1222.675,
+            761.15
+          ],
+          "features": {},
+          "intentional_crop": false
+        },
+        {
+          "text": "прямая п",
+          "face": "S",
+          "size": 15,
+          "bounds": [
+            1427.055,
+            752.81,
+            1492.725,
+            764.6
+          ],
+          "features": {},
+          "intentional_crop": false
+        },
+        {
+          "text": "Слева основная форма, справа вариант. Верхний ряд Italic, нижний Regular.",
+          "face": "S",
+          "size": 15,
+          "bounds": [
+            84.9,
+            806.6,
+            638.55,
+            821.6
           ],
           "features": {},
           "intentional_crop": false
@@ -1065,8 +1670,8 @@
       ]
     },
     {
-      "number": 7,
-      "title": "Цифры и знак тенге",
+      "number": 8,
+      "title": "Цифры и знаки",
       "text_objects": [
         {
           "text": "VERY PERI SERIF",
@@ -1086,10 +1691,10 @@
           "face": "S",
           "size": 16,
           "bounds": [
-            1370.864,
-            51.416,
-            1514.464,
-            66.008
+            1371.44,
+            51.384,
+            1514.448,
+            65.528
           ],
           "features": {},
           "intentional_crop": false
@@ -1108,13 +1713,13 @@
           "intentional_crop": false
         },
         {
-          "text": "07 / 14",
+          "text": "08 / 16",
           "face": "S",
           "size": 13,
           "bounds": [
             1470.497,
             842.575,
-            1515.74,
+            1515.389,
             852.13
           ],
           "features": {},
@@ -1152,9 +1757,9 @@
           "size": 20,
           "bounds": [
             1160.2,
-            549.7,
-            1340.34,
-            569.8
+            531.6,
+            1338.04,
+            551.8
           ],
           "features": {},
           "intentional_crop": false
@@ -1164,10 +1769,10 @@
           "face": "S",
           "size": 20,
           "bounds": [
-            1160.38,
-            585.08,
-            1364.84,
-            600.8
+            1160.2,
+            567.08,
+            1363.74,
+            582.8
           ],
           "features": {},
           "intentional_crop": false
@@ -1178,9 +1783,9 @@
           "size": 86,
           "bounds": [
             1167.546,
-            621.79,
+            604.79,
             1406.884,
-            685.774
+            668.774
           ],
           "features": {
             "tnum": 1
@@ -1193,9 +1798,9 @@
           "size": 86,
           "bounds": [
             1161.612,
-            697.22,
+            685.22,
             1406.884,
-            760.774
+            748.774
           ],
           "features": {
             "tnum": 1
@@ -1203,14 +1808,14 @@
           "intentional_crop": false
         },
         {
-          "text": "₸  ₽  €  $",
+          "text": "₸ ₽ € $ № √ ∑ ∫ π ≈ ±",
           "face": "R",
           "size": 105,
           "bounds": [
             86.625,
             685.85,
-            379.995,
-            784.445
+            847.035,
+            794.525
           ],
           "features": {},
           "intentional_crop": false
@@ -1218,7 +1823,7 @@
       ]
     },
     {
-      "number": 8,
+      "number": 9,
       "title": "Пластика строки и лигатуры",
       "text_objects": [
         {
@@ -1239,9 +1844,9 @@
           "face": "S",
           "size": 16,
           "bounds": [
-            1351.376,
+            1352.08,
             51.4,
-            1514.464,
+            1514.448,
             63.176
           ],
           "features": {},
@@ -1261,13 +1866,13 @@
           "intentional_crop": false
         },
         {
-          "text": "08 / 14",
+          "text": "09 / 16",
           "face": "S",
           "size": 13,
           "bounds": [
             1470.497,
             842.575,
-            1515.74,
+            1515.389,
             852.13
           ],
           "features": {},
@@ -1280,7 +1885,7 @@
           "bounds": [
             88.275,
             113.0,
-            1012.35,
+            926.4,
             277.025
           ],
           "features": {},
@@ -1293,7 +1898,7 @@
           "bounds": [
             89.956,
             340.16,
-            1043.04,
+            1031.76,
             515.6
           ],
           "features": {},
@@ -1319,9 +1924,9 @@
           "face": "S",
           "size": 22,
           "bounds": [
-            85.342,
+            85.32,
             604.072,
-            332.094,
+            328.926,
             625.28
           ],
           "features": {},
@@ -1334,7 +1939,7 @@
           "bounds": [
             85.87,
             640.988,
-            359.638,
+            356.8,
             658.28
           ],
           "features": {},
@@ -1345,9 +1950,9 @@
           "face": "S",
           "size": 22,
           "bounds": [
-            85.21,
-            669.17,
-            242.158,
+            85.056,
+            669.06,
+            239.782,
             691.28
           ],
           "features": {},
@@ -1386,7 +1991,195 @@
       ]
     },
     {
-      "number": 9,
+      "number": 10,
+      "title": "Чем крупнее, тем тоньше",
+      "text_objects": [
+        {
+          "text": "VERY PERI SERIF",
+          "face": "S",
+          "size": 16,
+          "bounds": [
+            84.0,
+            51.416,
+            227.168,
+            63.16
+          ],
+          "features": {},
+          "intentional_crop": false
+        },
+        {
+          "text": "РАЗМЕР",
+          "face": "S",
+          "size": 16,
+          "bounds": [
+            1451.144,
+            51.384,
+            1515.184,
+            63.16
+          ],
+          "features": {},
+          "intentional_crop": false
+        },
+        {
+          "text": "YERBOLAT RAKHATULY / DEW",
+          "face": "S",
+          "size": 13,
+          "bounds": [
+            84.0,
+            842.575,
+            280.708,
+            852.13
+          ],
+          "features": {},
+          "intentional_crop": false
+        },
+        {
+          "text": "10 / 16",
+          "face": "S",
+          "size": 13,
+          "bounds": [
+            1471.017,
+            842.575,
+            1515.389,
+            852.13
+          ],
+          "features": {},
+          "intentional_crop": false
+        },
+        {
+          "text": "БАЗОВЫЙ РИСУНОК",
+          "face": "S",
+          "size": 19,
+          "bounds": [
+            85.843,
+            167.862,
+            298.979,
+            185.209
+          ],
+          "features": {},
+          "intentional_crop": false
+        },
+        {
+          "text": "Әуен",
+          "face": "R",
+          "size": 330,
+          "bounds": [
+            93.9,
+            229.1,
+            636.591,
+            537.65
+          ],
+          "features": {},
+          "intentional_crop": false
+        },
+        {
+          "text": "тонкие линии",
+          "face": "I",
+          "size": 114.59,
+          "bounds": [
+            86.151,
+            580.87,
+            721.666,
+            641.031
+          ],
+          "features": {},
+          "intentional_crop": false
+        },
+        {
+          "text": "Обычные файлы и ось opsz 36.",
+          "face": "S",
+          "size": 22,
+          "bounds": [
+            85.32,
+            713.06,
+            412.944,
+            735.28
+          ],
+          "features": {},
+          "intentional_crop": false
+        },
+        {
+          "text": "Заголовки внутри страницы.",
+          "face": "S",
+          "size": 22,
+          "bounds": [
+            84.858,
+            746.028,
+            389.294,
+            767.28
+          ],
+          "features": {},
+          "intentional_crop": false
+        },
+        {
+          "text": "ТОНКИЙ РИСУНОК",
+          "face": "S",
+          "size": 19,
+          "bounds": [
+            880.19,
+            167.862,
+            1080.287,
+            185.209
+          ],
+          "features": {},
+          "intentional_crop": false
+        },
+        {
+          "text": "Әуен",
+          "face": "RL",
+          "size": 330,
+          "bounds": [
+            889.9,
+            229.1,
+            1430.941,
+            537.65
+          ],
+          "features": {},
+          "intentional_crop": false
+        },
+        {
+          "text": "тонкие линии",
+          "face": "IL",
+          "size": 114.59,
+          "bounds": [
+            882.613,
+            580.87,
+            1517.164,
+            641.031
+          ],
+          "features": {},
+          "intentional_crop": false
+        },
+        {
+          "text": "Файлы VF, ось opsz 144.",
+          "face": "S",
+          "size": 22,
+          "bounds": [
+            881.144,
+            713.72,
+            1131.24,
+            735.28
+          ],
+          "features": {},
+          "intentional_crop": false
+        },
+        {
+          "text": "Афиши, обложки, первый экран.",
+          "face": "S",
+          "size": 22,
+          "bounds": [
+            880.0,
+            745.06,
+            1227.336,
+            767.28
+          ],
+          "features": {},
+          "intentional_crop": false
+        }
+      ]
+    },
+    {
+      "number": 11,
       "title": "Обложка — пример применения",
       "text_objects": [
         {
@@ -1407,9 +2200,9 @@
           "face": "S",
           "size": 16,
           "bounds": [
-            1293.8,
+            1293.992,
             51.4,
-            1515.984,
+            1516.0,
             63.176
           ],
           "features": {},
@@ -1429,13 +2222,13 @@
           "intentional_crop": false
         },
         {
-          "text": "09 / 14",
+          "text": "11 / 16",
           "face": "S",
           "size": 13,
           "bounds": [
-            1470.497,
-            842.575,
-            1515.74,
+            1471.017,
+            842.588,
+            1515.389,
             852.13
           ],
           "features": {},
@@ -1448,7 +2241,7 @@
           "bounds": [
             87.895,
             172.4,
-            600.19,
+            596.09,
             362.025
           ],
           "features": {},
@@ -1457,12 +2250,12 @@
         {
           "text": "впечатление.",
           "face": "I",
-          "size": 130.84,
+          "size": 132.15,
           "bounds": [
-            87.247,
-            442.486,
-            770.785,
-            511.189
+            87.28,
+            441.81,
+            770.653,
+            511.201
           ],
           "features": {},
           "intentional_crop": false
@@ -1472,9 +2265,9 @@
           "face": "S",
           "size": 23,
           "bounds": [
-            85.403,
-            647.405,
-            241.711,
+            85.38,
+            647.29,
+            240.676,
             665.322
           ],
           "features": {},
@@ -1487,7 +2280,7 @@
           "bounds": [
             86.231,
             683.578,
-            323.913,
+            320.693,
             700.23
           ],
           "features": {},
@@ -1499,8 +2292,8 @@
           "size": 23,
           "bounds": [
             85.955,
-            717.405,
-            363.036,
+            717.29,
+            360.0,
             740.52
           ],
           "features": {},
@@ -1511,9 +2304,9 @@
           "face": "S",
           "size": 13,
           "bounds": [
-            953.013,
+            953.052,
             172.575,
-            1134.735,
+            1134.267,
             182.143
           ],
           "features": {},
@@ -1522,12 +2315,12 @@
         {
           "text": "Культура",
           "face": "R",
-          "size": 122.55,
+          "size": 137.14,
           "bounds": [
-            952.328,
-            286.765,
-            1374.387,
-            400.123
+            952.606,
+            276.258,
+            1374.314,
+            403.114
           ],
           "features": {},
           "intentional_crop": false
@@ -1535,12 +2328,12 @@
         {
           "text": "паузы",
           "face": "I",
-          "size": 185,
+          "size": 183.19,
           "bounds": [
-            953.473,
-            429.54,
-            1372.688,
-            564.775
+            953.439,
+            430.474,
+            1372.918,
+            564.386
           ],
           "features": {},
           "intentional_crop": false
@@ -1550,9 +2343,9 @@
           "face": "S",
           "size": 20,
           "bounds": [
-            954.22,
+            954.2,
             655.5,
-            1189.54,
+            1186.56,
             674.8
           ],
           "features": {},
@@ -1565,7 +2358,7 @@
           "bounds": [
             954.7,
             690.08,
-            1218.42,
+            1217.76,
             705.8
           ],
           "features": {},
@@ -1578,8 +2371,8 @@
           "bounds": [
             954.164,
             735.3,
-            1086.676,
-            746.256
+            1086.484,
+            745.896
           ],
           "features": {},
           "intentional_crop": false
@@ -1587,7 +2380,7 @@
       ]
     },
     {
-      "number": 10,
+      "number": 12,
       "title": "Афиша — пример применения",
       "text_objects": [
         {
@@ -1608,10 +2401,10 @@
           "face": "S",
           "size": 16,
           "bounds": [
-            1313.544,
+            1314.12,
             51.416,
-            1515.984,
-            63.16
+            1516.0,
+            63.208
           ],
           "features": {},
           "intentional_crop": false
@@ -1630,13 +2423,13 @@
           "intentional_crop": false
         },
         {
-          "text": "10 / 14",
+          "text": "12 / 16",
           "face": "S",
           "size": 13,
           "bounds": [
             1471.017,
-            842.575,
-            1515.74,
+            842.588,
+            1515.389,
             852.13
           ],
           "features": {},
@@ -1644,12 +2437,12 @@
         },
         {
           "text": "Голос",
-          "face": "R",
+          "face": "RL",
           "size": 365,
           "bounds": [
-            84.935,
+            87.125,
             119.2,
-            736.314,
+            755.857,
             385.285
           ],
           "features": {},
@@ -1657,12 +2450,12 @@
         },
         {
           "text": "формы",
-          "face": "I",
+          "face": "IL",
           "size": 385,
           "bounds": [
-            516.325,
-            426.945,
-            1495.688,
+            505.545,
+            427.33,
+            1493.936,
             791.925
           ],
           "features": {},
@@ -1675,8 +2468,8 @@
           "bounds": [
             86.18,
             536.95,
-            262.238,
-            550.18
+            260.942,
+            550.234
           ],
           "features": {},
           "intentional_crop": false
@@ -1688,18 +2481,18 @@
           "bounds": [
             87.746,
             564.95,
-            279.626,
-            581.384
+            279.518,
+            580.844
           ],
           "features": {},
           "intentional_crop": false
         },
         {
           "text": "2026",
-          "face": "R",
+          "face": "RL",
           "size": 86,
           "bounds": [
-            1368.444,
+            1368.616,
             113.22,
             1507.592,
             176.774
@@ -1710,7 +2503,7 @@
       ]
     },
     {
-      "number": 11,
+      "number": 13,
       "title": "Редакционная веб-страница — пример применения",
       "text_objects": [
         {
@@ -1731,7 +2524,7 @@
           "face": "S",
           "size": 16,
           "bounds": [
-            1312.856,
+            1313.144,
             51.416,
             1515.6,
             63.16
@@ -1753,14 +2546,14 @@
           "intentional_crop": false
         },
         {
-          "text": "11 / 14",
+          "text": "13 / 16",
           "face": "S",
           "size": 13,
           "bounds": [
             1471.017,
-            842.666,
-            1515.74,
-            852.0
+            842.588,
+            1515.389,
+            852.13
           ],
           "features": {},
           "intentional_crop": false
@@ -1783,10 +2576,10 @@
           "face": "S",
           "size": 13,
           "bounds": [
-            1258.578,
-            204.832,
-            1474.987,
-            219.444
+            1260.19,
+            205.274,
+            1475.0,
+            219.054
           ],
           "features": {},
           "intentional_crop": false
@@ -1796,9 +2589,9 @@
           "face": "R",
           "size": 188,
           "bounds": [
-            131.52,
+            130.204,
             272.76,
-            532.524,
+            522.56,
             411.692
           ],
           "features": {},
@@ -1807,12 +2600,12 @@
         {
           "text": "обретает форму",
           "face": "I",
-          "size": 123.0,
+          "size": 121.95,
           "bounds": [
-            126.46,
-            474.61,
-            922.77,
-            592.445
+            126.439,
+            475.39,
+            922.78,
+            592.22
           ],
           "features": {},
           "intentional_crop": false
@@ -1823,8 +2616,8 @@
           "size": 20,
           "bounds": [
             128.94,
-            630.7,
-            675.82,
+            630.6,
+            667.2,
             650.8
           ],
           "features": {},
@@ -1835,9 +2628,9 @@
           "face": "S",
           "size": 20,
           "bounds": [
-            127.76,
-            663.4,
-            670.24,
+            127.78,
+            663.48,
+            663.0,
             682.8
           ],
           "features": {},
@@ -1848,9 +2641,9 @@
           "face": "S",
           "size": 13,
           "bounds": [
-            128.04,
+            127.975,
             714.679,
-            257.67,
+            256.409,
             724.143
           ],
           "features": {},
@@ -1875,9 +2668,9 @@
           "size": 14,
           "bounds": [
             85.358,
-            792.85,
-            465.576,
-            805.632
+            792.836,
+            464.526,
+            805.212
           ],
           "features": {},
           "intentional_crop": false
@@ -1885,7 +2678,7 @@
       ]
     },
     {
-      "number": 12,
+      "number": 14,
       "title": "Слова, которые остаются",
       "text_objects": [
         {
@@ -1928,14 +2721,14 @@
           "intentional_crop": false
         },
         {
-          "text": "12 / 14",
+          "text": "14 / 16",
           "face": "S",
           "size": 13,
           "bounds": [
             1471.017,
             842.588,
-            1515.74,
-            852.0
+            1515.389,
+            852.13
           ],
           "features": {},
           "intentional_crop": false
@@ -1945,10 +2738,10 @@
           "face": "R",
           "size": 280,
           "bounds": [
-            95.2,
-            105.6,
-            743.68,
-            355.562
+            93.24,
+            99.6,
+            727.72,
+            349.562
           ],
           "features": {},
           "intentional_crop": false
@@ -1958,10 +2751,10 @@
           "face": "I",
           "size": 280,
           "bounds": [
-            86.24,
-            356.76,
-            1053.08,
-            577.4
+            86.176,
+            368.76,
+            1053.92,
+            589.4
           ],
           "features": {},
           "intentional_crop": false
@@ -1971,10 +2764,10 @@
           "face": "R",
           "size": 280,
           "bounds": [
-            90.44,
-            607.52,
-            1260.56,
-            754.52
+            89.32,
+            615.52,
+            1007.16,
+            762.52
           ],
           "features": {},
           "intentional_crop": false
@@ -1982,7 +2775,7 @@
       ]
     },
     {
-      "number": 13,
+      "number": 15,
       "title": "Кириллический набор",
       "text_objects": [
         {
@@ -2003,7 +2796,7 @@
           "face": "S",
           "size": 16,
           "bounds": [
-            1319.416,
+            1319.72,
             51.4,
             1515.184,
             63.176
@@ -2025,13 +2818,13 @@
           "intentional_crop": false
         },
         {
-          "text": "13 / 14",
+          "text": "15 / 16",
           "face": "S",
           "size": 13,
           "bounds": [
             1471.017,
             842.588,
-            1515.74,
+            1515.389,
             852.13
           ],
           "features": {},
@@ -2043,567 +2836,567 @@
           "size": 112,
           "bounds": [
             86.128,
-            92.24,
-            804.944,
+            93.36,
+            814.576,
             196.96
           ],
           "features": {},
           "intentional_crop": false
         },
         {
-          "text": "Аа",
+          "text": "А а",
           "face": "R",
           "size": 90,
           "bounds": [
-            142.86,
+            136.2,
             214.3,
-            221.07,
+            229.71,
             280.81
           ],
           "features": {},
           "intentional_crop": false
         },
         {
-          "text": "Бб",
+          "text": "Б б",
           "face": "R",
           "size": 90,
           "bounds": [
-            348.67,
-            213.358,
-            425.17,
+            341.875,
+            213.4,
+            433.135,
             280.81
           ],
           "features": {},
           "intentional_crop": false
         },
         {
-          "text": "Вв",
+          "text": "В в",
           "face": "R",
           "size": 90,
           "bounds": [
-            553.625,
+            546.245,
             215.2,
-            630.845,
+            638.765,
             280.0
           ],
           "features": {},
           "intentional_crop": false
         },
         {
-          "text": "Гг",
+          "text": "Г г",
           "face": "R",
           "size": 90,
           "bounds": [
-            774.285,
+            760.605,
             215.2,
-            824.055,
+            837.195,
             280.0
           ],
           "features": {},
           "intentional_crop": false
         },
         {
-          "text": "Дд",
+          "text": "Д д",
           "face": "R",
           "size": 90,
           "bounds": [
-            957.712,
+            952.267,
             215.2,
-            1041.97,
+            1046.965,
             302.5
           ],
           "features": {},
           "intentional_crop": false
         },
         {
-          "text": "Ее",
+          "text": "Е е",
           "face": "R",
           "size": 90,
           "bounds": [
-            1173.35,
+            1165.835,
             215.2,
-            1242.11,
+            1249.895,
             280.81
           ],
           "features": {},
           "intentional_crop": false
         },
         {
-          "text": "Ёё",
+          "text": "Ё ё",
           "face": "R",
           "size": 90,
           "bounds": [
-            1378.35,
+            1370.88,
             197.56,
-            1447.74,
+            1455.57,
             280.81
           ],
           "features": {},
           "intentional_crop": false
         },
         {
-          "text": "Жж",
+          "text": "Ж ж",
           "face": "R",
           "size": 90,
           "bounds": [
-            126.39,
+            119.595,
             309.2,
-            242.22,
+            246.855,
             374.0
           ],
           "features": {},
           "intentional_crop": false
         },
         {
-          "text": "Зз",
+          "text": "З з",
           "face": "R",
           "size": 90,
           "bounds": [
-            359.74,
+            349.84,
             308.3,
-            412.75,
+            423.82,
             374.81
           ],
           "features": {},
           "intentional_crop": false
         },
         {
-          "text": "Ии",
+          "text": "И и",
           "face": "R",
           "size": 90,
           "bounds": [
-            550.25,
+            542.375,
             309.2,
-            636.11,
+            644.615,
             374.81
           ],
           "features": {},
           "intentional_crop": false
         },
         {
-          "text": "Йй",
+          "text": "Й й",
           "face": "R",
           "size": 90,
           "bounds": [
-            755.25,
-            289.4,
-            841.157,
+            747.15,
+            290.3,
+            849.437,
             374.81
           ],
           "features": {},
           "intentional_crop": false
         },
         {
-          "text": "Кк",
+          "text": "К к",
           "face": "R",
           "size": 90,
           "bounds": [
-            961.915,
+            954.355,
             309.2,
-            1047.055,
-            374.45
-          ],
-          "features": {},
-          "intentional_crop": false
-        },
-        {
-          "text": "Лл",
-          "face": "R",
-          "size": 90,
-          "bounds": [
-            1167.365,
-            309.2,
-            1246.565,
+            1053.535,
             374.0
           ],
           "features": {},
           "intentional_crop": false
         },
         {
-          "text": "Мм",
+          "text": "Л л",
           "face": "R",
           "size": 90,
           "bounds": [
-            1361.295,
+            1161.425,
             309.2,
-            1465.695,
+            1253.855,
             374.0
           ],
           "features": {},
           "intentional_crop": false
         },
         {
-          "text": "Нн",
+          "text": "М м",
           "face": "R",
           "size": 90,
           "bounds": [
-            138.9,
+            1353.465,
+            309.2,
+            1472.985,
+            374.0
+          ],
+          "features": {},
+          "intentional_crop": false
+        },
+        {
+          "text": "Н н",
+          "face": "R",
+          "size": 90,
+          "bounds": [
+            131.43,
             403.2,
-            227.507,
+            234.797,
             468.45
           ],
           "features": {},
           "intentional_crop": false
         },
         {
-          "text": "Оо",
+          "text": "О о",
           "face": "R",
           "size": 90,
           "bounds": [
-            348.94,
+            341.2,
             402.3,
-            428.41,
+            435.97,
             468.81
           ],
           "features": {},
           "intentional_crop": false
         },
         {
-          "text": "Пп",
+          "text": "П п",
           "face": "R",
           "size": 90,
           "bounds": [
-            548.99,
+            541.25,
             403.2,
-            637.73,
+            645.29,
             468.0
           ],
           "features": {},
           "intentional_crop": false
         },
         {
-          "text": "Рр",
+          "text": "Р р",
           "face": "R",
           "size": 90,
           "bounds": [
-            758.76,
+            751.11,
             403.2,
-            836.25,
+            843.9,
             486.45
           ],
           "features": {},
           "intentional_crop": false
         },
         {
-          "text": "Сс",
+          "text": "С с",
           "face": "R",
           "size": 90,
           "bounds": [
-            969.745,
+            961.78,
             402.3,
-            1037.839,
+            1045.174,
             468.81
           ],
           "features": {},
           "intentional_crop": false
         },
         {
-          "text": "Тт",
+          "text": "Т т",
           "face": "R",
           "size": 90,
           "bounds": [
-            1157.444,
+            1165.094,
             401.85,
-            1257.185,
-            468.81
+            1251.245,
+            468.0
           ],
           "features": {},
           "intentional_crop": false
         },
         {
-          "text": "Уу",
+          "text": "У у",
           "face": "R",
           "size": 90,
           "bounds": [
-            1378.663,
+            1369.033,
             403.2,
-            1446.21,
+            1457.46,
             486.45
           ],
           "features": {},
           "intentional_crop": false
         },
         {
-          "text": "Фф",
+          "text": "Ф ф",
           "face": "R",
           "size": 90,
           "bounds": [
-            133.86,
+            126.345,
             495.4,
-            230.16,
+            237.225,
             580.45
           ],
           "features": {},
           "intentional_crop": false
         },
         {
-          "text": "Хх",
+          "text": "Х х",
           "face": "R",
           "size": 90,
           "bounds": [
-            347.905,
+            340.255,
             497.2,
-            430.255,
+            437.905,
             562.0
           ],
           "features": {},
           "intentional_crop": false
         },
         {
-          "text": "Цц",
+          "text": "Ц ц",
           "face": "R",
           "size": 90,
           "bounds": [
-            549.71,
+            542.105,
             497.2,
-            636.38,
-            573.79
-          ],
-          "features": {},
-          "intentional_crop": false
-        },
-        {
-          "text": "Чч",
-          "face": "R",
-          "size": 90,
-          "bounds": [
-            754.755,
-            497.2,
-            837.195,
-            562.45
-          ],
-          "features": {},
-          "intentional_crop": false
-        },
-        {
-          "text": "Шш",
-          "face": "R",
-          "size": 90,
-          "bounds": [
-            944.635,
-            497.2,
-            1061.545,
-            562.54
-          ],
-          "features": {},
-          "intentional_crop": false
-        },
-        {
-          "text": "Щщ",
-          "face": "R",
-          "size": 90,
-          "bounds": [
-            1149.185,
-            497.2,
-            1266.725,
+            644.255,
             573.61
           ],
           "features": {},
           "intentional_crop": false
         },
         {
-          "text": "Ъъ",
+          "text": "Ч ч",
           "face": "R",
           "size": 90,
           "bounds": [
-            1371.6,
+            748.41,
+            497.2,
+            847.23,
+            562.45
+          ],
+          "features": {},
+          "intentional_crop": false
+        },
+        {
+          "text": "Ш ш",
+          "face": "R",
+          "size": 90,
+          "bounds": [
+            936.85,
+            497.2,
+            1069.6,
+            562.54
+          ],
+          "features": {},
+          "intentional_crop": false
+        },
+        {
+          "text": "Щ щ",
+          "face": "R",
+          "size": 90,
+          "bounds": [
+            1141.58,
+            497.2,
+            1274.69,
+            573.61
+          ],
+          "features": {},
+          "intentional_crop": false
+        },
+        {
+          "text": "Ъ ъ",
+          "face": "R",
+          "size": 90,
+          "bounds": [
+            1364.715,
             496.3,
-            1455.39,
+            1461.825,
             562.81
           ],
           "features": {},
           "intentional_crop": false
         },
         {
-          "text": "Ыы",
+          "text": "Ы ы",
           "face": "R",
           "size": 90,
           "bounds": [
-            129.54,
+            122.88,
             591.2,
-            235.967,
+            244.607,
             656.81
           ],
           "features": {},
           "intentional_crop": false
         },
         {
-          "text": "Ьь",
+          "text": "Ь ь",
           "face": "R",
           "size": 90,
           "bounds": [
-            351.955,
+            345.025,
             591.2,
-            425.755,
+            433.045,
             656.81
           ],
           "features": {},
           "intentional_crop": false
         },
         {
-          "text": "Ээ",
+          "text": "Э э",
           "face": "R",
           "size": 90,
           "bounds": [
-            556.386,
+            550.88,
             590.3,
-            625.85,
+            636.29,
             656.81
           ],
           "features": {},
           "intentional_crop": false
         },
         {
-          "text": "Юю",
+          "text": "Ю ю",
           "face": "R",
           "size": 90,
           "bounds": [
-            742.515,
+            735.315,
             590.3,
-            851.685,
+            859.425,
             656.81
           ],
           "features": {},
           "intentional_crop": false
         },
         {
-          "text": "Яя",
+          "text": "Я я",
           "face": "R",
           "size": 90,
           "bounds": [
-            959.995,
+            953.875,
             591.2,
-            1042.465,
+            1051.645,
             656.81
           ],
           "features": {},
           "intentional_crop": false
         },
         {
-          "text": "Әә",
+          "text": "Ә ә",
           "face": "R",
           "size": 90,
           "bounds": [
-            1170.38,
+            1165.025,
             590.3,
-            1246.97,
+            1251.155,
             656.81
           ],
           "features": {},
           "intentional_crop": false
         },
         {
-          "text": "Ғғ",
+          "text": "Ғ ғ",
           "face": "R",
           "size": 90,
           "bounds": [
-            1388.925,
+            1375.785,
             591.2,
-            1439.595,
+            1452.375,
             656.0
           ],
           "features": {},
           "intentional_crop": false
         },
         {
-          "text": "Ққ",
+          "text": "Қ қ",
           "face": "R",
           "size": 90,
           "bounds": [
-            142.5,
+            134.58,
             685.2,
-            225.57,
-            761.43
+            232.86,
+            761.61
           ],
           "features": {},
           "intentional_crop": false
         },
         {
-          "text": "Ңң",
+          "text": "Ң ң",
           "face": "R",
           "size": 90,
           "bounds": [
-            343.36,
+            336.16,
             685.2,
-            432.55,
-            761.88
+            440.02,
+            761.61
           ],
           "features": {},
           "intentional_crop": false
         },
         {
-          "text": "Өө",
+          "text": "Ө ө",
           "face": "R",
           "size": 90,
           "bounds": [
-            553.94,
+            545.48,
             684.3,
-            633.41,
+            640.25,
             750.81
           ],
           "features": {},
           "intentional_crop": false
         },
         {
-          "text": "Ұұ",
+          "text": "Ұ ұ",
           "face": "R",
           "size": 90,
           "bounds": [
-            760.38,
+            750.75,
             685.2,
-            835.8,
+            846.87,
             768.45
           ],
           "features": {},
           "intentional_crop": false
         },
         {
-          "text": "Үү",
+          "text": "Ү ү",
           "face": "R",
           "size": 90,
           "bounds": [
-            965.47,
+            955.345,
             685.2,
-            1040.71,
+            1051.465,
             768.45
           ],
           "features": {},
           "intentional_crop": false
         },
         {
-          "text": "Һһ",
+          "text": "Һ һ",
           "face": "R",
           "size": 90,
           "bounds": [
-            1166.825,
+            1158.725,
             683.4,
-            1249.535,
+            1257.635,
             750.0
           ],
           "features": {},
           "intentional_crop": false
         },
         {
-          "text": "Іі",
+          "text": "І і",
           "face": "R",
           "size": 90,
           "bounds": [
-            1394.01,
+            1386.045,
             685.2,
-            1432.71,
+            1441.125,
             750.0
           ],
           "features": {},
           "intentional_crop": false
         },
         {
-          "text": "Также: исходная латиница Instrument Serif, цифры и знаки.",
+          "text": "92 языка на кириллице по базе Hyperglot, исходная латиница Instrument Serif, цифры и знаки.",
           "face": "S",
           "size": 18,
           "bounds": [
-            84.18,
-            811.23,
-            606.504,
+            84.9,
+            811.14,
+            913.206,
             829.32
           ],
           "features": {},
@@ -2612,7 +3405,7 @@
       ]
     },
     {
-      "number": 14,
+      "number": 16,
       "title": "Авторство, лицензия и файлы",
       "text_objects": [
         {
@@ -2633,7 +3426,7 @@
           "face": "S",
           "size": 16,
           "bounds": [
-            1282.408,
+            1282.888,
             51.4,
             1515.04,
             63.176
@@ -2655,14 +3448,14 @@
           "intentional_crop": false
         },
         {
-          "text": "14 / 14",
+          "text": "16 / 16",
           "face": "S",
           "size": 13,
           "bounds": [
             1471.017,
-            842.666,
-            1515.74,
-            852.0
+            842.588,
+            1515.389,
+            852.13
           ],
           "features": {},
           "intentional_crop": false
@@ -2707,27 +3500,27 @@
           "intentional_crop": false
         },
         {
-          "text": "Версия 1.114",
+          "text": "Версия 1.127",
           "face": "S",
           "size": 21,
           "bounds": [
             90.037,
-            629.922,
-            220.447,
+            629.796,
+            219.607,
             650.04
           ],
           "features": {},
           "intentional_crop": false
         },
         {
-          "text": "СКАЧАТЬ ГАРНИТУРУ",
+          "text": "СТРАНИЦА ПРОЕКТА",
           "face": "S",
           "size": 18,
           "bounds": [
-            112.098,
-            736.968,
-            310.24,
-            750.18
+            112.08,
+            736.95,
+            304.74,
+            752.844
           ],
           "features": {},
           "intentional_crop": false
@@ -2739,7 +3532,7 @@
           "bounds": [
             902.134,
             193.17,
-            1389.786,
+            1385.452,
             215.28
           ],
           "features": {},
@@ -2751,8 +3544,8 @@
           "size": 22,
           "bounds": [
             900.0,
-            227.17,
-            1404.658,
+            227.06,
+            1396.606,
             249.28
           ],
           "features": {},
@@ -2776,9 +3569,9 @@
           "face": "S",
           "size": 19,
           "bounds": [
-            900.019,
+            900.076,
             355.465,
-            1247.092,
+            1244.774,
             370.266
           ],
           "features": {},
@@ -2802,9 +3595,9 @@
           "face": "S",
           "size": 19,
           "bounds": [
-            901.159,
+            901.14,
             417.56,
-            1303.674,
+            1301.508,
             436.56
           ],
           "features": {},
@@ -2842,8 +3635,8 @@
           "size": 19,
           "bounds": [
             900.19,
-            577.598,
-            1339.622,
+            577.94,
+            1340.116,
             596.56
           ],
           "features": {},
@@ -2856,7 +3649,7 @@
           "bounds": [
             901.843,
             609.434,
-            1283.458,
+            1279.639,
             627.56
           ],
           "features": {},
@@ -2869,7 +3662,7 @@
           "bounds": [
             901.615,
             643.626,
-            1142.896,
+            1140.673,
             658.56
           ],
           "features": {},
@@ -2882,7 +3675,7 @@
           "bounds": [
             901.455,
             726.29,
-            1291.725,
+            1284.33,
             740.6
           ],
           "features": {},
@@ -2893,9 +3686,9 @@
           "face": "S",
           "size": 15,
           "bounds": [
-            900.915,
-            750.525,
-            1148.49,
+            900.9,
+            750.45,
+            1146.885,
             765.6
           ],
           "features": {},

@@ -1,0 +1,39 @@
+{
+  "passed": 6101,
+  "failed": 0,
+  "slides": 16,
+  "social_posters": 3,
+  "pdf_vector": true,
+  "source_font_version": "1.127",
+  "actual_text_intersection_candidates": 3,
+  "text_intersections": [
+    {
+      "page": 1,
+      "texts": [
+        "Very Peri",
+        "Serif"
+      ],
+      "intersecting_pixels": 0
+    },
+    {
+      "page": 9,
+      "texts": [
+        "в деталях.",
+        "office"
+      ],
+      "intersecting_pixels": 0
+    },
+    {
+      "page": 16,
+      "texts": [
+        "Very Peri",
+        "Serif"
+      ],
+      "intersecting_pixels": 0
+    }
+  ],
+  "unintended_intersections": 0,
+  "least_distance_between_texts": 8,
+  "pptx": "16 embedded SVG slides with PNG fallback; PowerPoint itself not tested",
+  "visual_review": "All slides and posters seen enlarged."
+}
