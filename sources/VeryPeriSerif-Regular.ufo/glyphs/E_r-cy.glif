@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Er-cy" format="2">
+  <advance width="466"/>
+  <unicode hex="0420"/>
+  <anchor x="234" y="720" name="top"/>
+  <anchor x="234" y="0" name="bottom"/>
+  <anchor x="392" y="0" name="ogonek"/>
+  <outline>
+    <component base="P"/>
+  </outline>
+</glyph>

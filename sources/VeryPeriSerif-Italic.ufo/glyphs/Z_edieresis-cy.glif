@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Zedieresis-cy" format="2">
+  <advance width="407"/>
+  <unicode hex="04DE"/>
+  <anchor x="356" y="916" name="top"/>
+  <anchor x="560" y="720" name="topright"/>
+  <anchor x="144" y="0" name="bottom"/>
+  <anchor x="362" y="10" name="ogonek"/>
+  <outline>
+    <component base="Ze-cy"/>
+    <component base="dieresiscomb" xOffset="47" yOffset="210"/>
+  </outline>
+</glyph>

@@ -1,0 +1,108 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="yu-cy" format="2">
+  <advance width="622"/>
+  <unicode hex="044E"/>
+  <anchor x="370" y="510" name="top"/>
+  <anchor x="557" y="510" name="topright"/>
+  <anchor x="252" y="0" name="bottom"/>
+  <anchor x="420" y="10" name="ogonek"/>
+  <outline>
+    <contour>
+      <point x="350" y="-9" type="curve" smooth="yes"/>
+      <point x="465" y="-9"/>
+      <point x="589" y="151"/>
+      <point x="589" y="325" type="curve" smooth="yes"/>
+      <point x="589" y="443"/>
+      <point x="538" y="516"/>
+      <point x="455" y="516" type="curve" smooth="yes"/>
+      <point x="378" y="516"/>
+      <point x="320" y="451"/>
+      <point x="287" y="407" type="curve" smooth="yes"/>
+      <point x="275" y="391"/>
+      <point x="247" y="351"/>
+      <point x="228" y="276" type="curve" smooth="yes"/>
+      <point x="227" y="272"/>
+      <point x="224" y="268"/>
+      <point x="218" y="268" type="curve" smooth="yes"/>
+      <point x="177" y="268" type="line" smooth="yes"/>
+      <point x="170" y="268"/>
+      <point x="170" y="272"/>
+      <point x="171" y="276" type="curve" smooth="yes"/>
+      <point x="177" y="301" type="line" smooth="yes"/>
+      <point x="202" y="411" type="line" smooth="yes"/>
+      <point x="208" y="437"/>
+      <point x="208" y="457"/>
+      <point x="208" y="458" type="curve" smooth="yes"/>
+      <point x="208" y="506"/>
+      <point x="179" y="516"/>
+      <point x="154" y="516" type="curve" smooth="yes"/>
+      <point x="138" y="516"/>
+      <point x="122" y="509"/>
+      <point x="108" y="500" type="curve" smooth="yes"/>
+      <point x="83" y="484"/>
+      <point x="62" y="450"/>
+      <point x="59" y="445" type="curve" smooth="yes"/>
+      <point x="37" y="413"/>
+      <point x="9" y="335"/>
+      <point x="10" y="327" type="curve" smooth="yes"/>
+      <point x="11" y="319"/>
+      <point x="14" y="319"/>
+      <point x="20" y="319" type="curve" smooth="yes"/>
+      <point x="40" y="319"/>
+      <point x="33" y="362"/>
+      <point x="83" y="433" type="curve" smooth="yes"/>
+      <point x="85" y="436"/>
+      <point x="104" y="459"/>
+      <point x="122" y="459" type="curve" smooth="yes"/>
+      <point x="141" y="459"/>
+      <point x="146" y="443"/>
+      <point x="139" y="412" type="curve" smooth="yes"/>
+      <point x="112" y="300" type="line" smooth="yes"/>
+      <point x="55" y="60" type="line" smooth="yes"/>
+      <point x="44" y="13" type="line" smooth="yes"/>
+      <point x="43" y="5"/>
+      <point x="47" y="0"/>
+      <point x="55" y="0" type="curve" smooth="yes"/>
+      <point x="96" y="0" type="line" smooth="yes"/>
+      <point x="103" y="0"/>
+      <point x="109" y="5"/>
+      <point x="111" y="13" type="curve" smooth="yes"/>
+      <point x="162" y="235" type="line" smooth="yes"/>
+      <point x="163" y="239"/>
+      <point x="166" y="243"/>
+      <point x="172" y="243" type="curve" smooth="yes"/>
+      <point x="213" y="243" type="line" smooth="yes"/>
+      <point x="217" y="243"/>
+      <point x="220" y="241"/>
+      <point x="220" y="237" type="curve" smooth="yes"/>
+      <point x="220" y="234"/>
+      <point x="216" y="214"/>
+      <point x="216" y="182" type="curve" smooth="yes"/>
+      <point x="216" y="64"/>
+      <point x="267" y="-9"/>
+    </contour>
+    <contour>
+      <point x="348" y="15" type="curve" smooth="yes"/>
+      <point x="305" y="15"/>
+      <point x="284" y="59"/>
+      <point x="284" y="141" type="curve" smooth="yes"/>
+      <point x="284" y="191"/>
+      <point x="291" y="233"/>
+      <point x="299" y="267" type="curve" smooth="yes"/>
+      <point x="323" y="367"/>
+      <point x="383" y="492"/>
+      <point x="456" y="492" type="curve" smooth="yes"/>
+      <point x="500" y="492"/>
+      <point x="521" y="449"/>
+      <point x="521" y="367" type="curve" smooth="yes"/>
+      <point x="521" y="199"/>
+      <point x="432" y="15"/>
+    </contour>
+  </outline>
+  <lib>
+    <dict>
+      <key>public.markColor</key>
+      <string>0.4,0.404,0.671,1</string>
+    </dict>
+  </lib>
+</glyph>

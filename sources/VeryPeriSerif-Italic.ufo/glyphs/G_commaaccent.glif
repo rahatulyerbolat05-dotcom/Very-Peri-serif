@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Gcommaaccent" format="2">
+  <advance width="514"/>
+  <unicode hex="0122"/>
+  <anchor x="394" y="720" name="top"/>
+  <anchor x="159" y="-298" name="bottom"/>
+  <outline>
+    <component base="G"/>
+    <component base="commaaccentcomb" xOffset="171.0"/>
+  </outline>
+</glyph>

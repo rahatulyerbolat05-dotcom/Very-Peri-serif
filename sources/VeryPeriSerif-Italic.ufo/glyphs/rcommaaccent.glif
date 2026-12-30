@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="rcommaaccent" format="2">
+  <advance width="368"/>
+  <unicode hex="0157"/>
+  <anchor x="243" y="510" name="top"/>
+  <anchor x="17" y="-298" name="bottom"/>
+  <outline>
+    <component base="r"/>
+    <component base="commaaccentcomb" xOffset="29.0"/>
+  </outline>
+</glyph>

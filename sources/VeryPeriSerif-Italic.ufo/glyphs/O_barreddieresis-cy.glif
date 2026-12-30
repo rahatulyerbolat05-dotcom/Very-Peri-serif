@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Obarreddieresis-cy" format="2">
+  <advance width="540"/>
+  <unicode hex="04EA"/>
+  <anchor x="377" y="916" name="top"/>
+  <anchor x="627" y="720" name="topright"/>
+  <anchor x="211" y="0" name="bottom"/>
+  <anchor x="429" y="10" name="ogonek"/>
+  <outline>
+    <component base="Obarred-cy"/>
+    <component base="dieresiscomb" xOffset="114" yOffset="210"/>
+  </outline>
+</glyph>

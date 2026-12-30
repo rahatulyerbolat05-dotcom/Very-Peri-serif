@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="schwadieresis-cy" format="2">
+  <advance width="359"/>
+  <unicode hex="04DB"/>
+  <anchor x="203" y="706" name="top"/>
+  <anchor x="387" y="510" name="topright"/>
+  <anchor x="203" y="0" name="bottom"/>
+  <anchor x="366" y="10" name="ogonek"/>
+  <outline>
+    <component base="schwa-cy"/>
+    <component base="dieresiscomb" xOffset="-2"/>
+  </outline>
+</glyph>

@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="schwa" format="2">
+  <advance width="347"/>
+  <unicode hex="0259"/>
+  <anchor x="263" y="510" name="top"/>
+  <anchor x="450" y="510" name="topright"/>
+  <anchor x="145" y="0" name="bottom"/>
+  <anchor x="313" y="10" name="ogonek"/>
+  <outline>
+    <component base="schwa-cy"/>
+  </outline>
+</glyph>

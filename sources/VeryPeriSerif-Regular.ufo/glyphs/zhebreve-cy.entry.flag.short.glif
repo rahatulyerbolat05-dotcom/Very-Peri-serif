@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="zhebreve-cy.entry.flag.short" format="2">
+  <advance width="557"/>
+  <anchor x="308" y="706" name="top"/>
+  <anchor x="292" y="0" name="bottom"/>
+  <anchor x="354" y="0" name="ogonek"/>
+  <outline>
+    <component base="zhe-cy.entry.flag.short" xOffset="4"/>
+    <component base="brevecomb" xOffset="104"/>
+  </outline>
+</glyph>

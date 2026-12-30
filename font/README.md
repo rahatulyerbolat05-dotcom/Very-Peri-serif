@@ -33,6 +33,7 @@ Matplotlib при необходимости направляется в дос�
 | `make family` | `tools/refined_release.py`: шесть файлов 1.128 из закреплённых мастеров и архива 1.127; `tools/variable_release.py`: четыре файла с осью размера; всё в `build/release/` |
 | `make quality` | проверка области изменений всех шести файлов, оси размера и самих файлов (`tools/check_files.py`), общая проверка TTF, FontBakery Universal без сети и Hyperglot с shaping |
 | `make` | `make family`, проверки, семейный и авторский образцы, оптический отчёт, десять шрифтов в `fonts/`, отчёты в `docs/qa/`, ZIP |
+| `make sources` | сборка из редактируемых исходников [`sources/`](../sources/README.md) в `build/sources/` и сверка с 1.128; нужен ещё `requirements-sources.txt`; `fonts/` и `dist/` не меняются |
 | `make clean` | удалить только `build/`; исходники, готовые и старые выпуски сохраняются |
 
 В исторической цепочке `tools/italic_kern.py` применяется один раз к свежему шрифту внутри `build_family.py`.

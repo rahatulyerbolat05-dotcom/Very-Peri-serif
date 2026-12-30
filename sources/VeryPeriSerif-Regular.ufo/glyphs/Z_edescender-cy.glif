@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Zedescender-cy" format="2">
+  <advance width="346"/>
+  <unicode hex="0498"/>
+  <anchor x="191" y="720" name="top"/>
+  <anchor x="114" y="-215" name="bottom"/>
+  <outline>
+    <component base="Ze-cy"/>
+    <component base="cedillacomb" xOffset="-40"/>
+  </outline>
+</glyph>

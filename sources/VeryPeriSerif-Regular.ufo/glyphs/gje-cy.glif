@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="gje-cy" format="2">
+  <advance width="319"/>
+  <unicode hex="0453"/>
+  <anchor x="171" y="740" name="top"/>
+  <anchor x="121" y="0" name="bottom"/>
+  <outline>
+    <component base="ge-cy"/>
+    <component base="acutecomb" xOffset="-6"/>
+  </outline>
+</glyph>

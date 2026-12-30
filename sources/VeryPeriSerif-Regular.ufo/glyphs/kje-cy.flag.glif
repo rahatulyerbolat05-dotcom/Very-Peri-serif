@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="kje-cy.flag" format="2">
+  <advance width="454"/>
+  <anchor x="230" y="740" name="top"/>
+  <anchor x="230" y="0" name="bottom"/>
+  <outline>
+    <component base="ka-cy.flag" xOffset="2"/>
+    <component base="acutecomb" xOffset="53"/>
+  </outline>
+</glyph>

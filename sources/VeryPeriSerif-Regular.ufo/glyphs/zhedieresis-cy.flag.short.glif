@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="zhedieresis-cy.flag.short" format="2">
+  <advance width="557"/>
+  <anchor x="308" y="706" name="top"/>
+  <anchor x="292" y="0" name="bottom"/>
+  <anchor x="354" y="0" name="ogonek"/>
+  <outline>
+    <component base="zhe-cy.flag.short" xOffset="6"/>
+    <component base="dieresiscomb" xOffset="103"/>
+  </outline>
+</glyph>

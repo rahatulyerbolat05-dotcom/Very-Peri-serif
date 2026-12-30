@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="dollar" format="2">
+  <advance width="417"/>
+  <outline>
+    <contour>
+      <point x="212" y="-106" type="curve" smooth="yes"/>
+      <point x="217" y="-106" type="line" smooth="yes"/>
+      <point x="220" y="-106"/>
+      <point x="221" y="-103"/>
+      <point x="221" y="-99" type="curve" smooth="yes"/>
+      <point x="221" y="820" type="line" smooth="yes"/>
+      <point x="221" y="824"/>
+      <point x="220" y="828"/>
+      <point x="216" y="828" type="curve" smooth="yes"/>
+      <point x="212" y="828" type="line" smooth="yes"/>
+      <point x="208" y="828"/>
+      <point x="207" y="824"/>
+      <point x="207" y="820" type="curve" smooth="yes"/>
+      <point x="207" y="-99" type="line" smooth="yes"/>
+      <point x="207" y="-104"/>
+      <point x="209" y="-106"/>
+    </contour>
+    <component base="S"/>
+  </outline>
+</glyph>

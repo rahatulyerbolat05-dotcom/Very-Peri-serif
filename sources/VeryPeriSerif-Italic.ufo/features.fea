@@ -1,0 +1,470 @@
+languagesystem DFLT dflt;
+languagesystem latn dflt;
+languagesystem latn AZE;
+languagesystem latn CRT;
+languagesystem latn KAZ;
+languagesystem latn TAT;
+languagesystem latn TRK;
+languagesystem latn ROM;
+languagesystem latn MOL;
+languagesystem latn CAT;
+languagesystem cyrl dflt;
+languagesystem cyrl MKD;
+languagesystem cyrl SRB;
+
+@tail_right = [
+    De-cy de-cy.locl de-cy.locl.ss01 tse-cy shcha-cy Kadescender-cy kadescender-cy endescender-cy
+    ustraight-cy ustraightstroke-cy Hadescender-cy chedescender-cy eltail-cy
+];
+
+feature aalt {
+    feature locl;
+    feature ss01;
+    feature ss02;
+    feature ss03;
+    feature ss04;
+    feature ss05;
+    feature ss06;
+    feature ss10;
+    feature ordn;
+    feature case;
+} aalt;
+
+feature ccmp {
+    lookup dotless_before_accents {
+        @accents_above = [acutecomb brevecomb caroncomb circumflexcomb commaturnedabovecomb dieresiscomb dotaccentcomb gravecomb hungarumlautcomb macroncomb ringcomb tildecomb];
+        @accents_below = [cedillacomb ogonekcomb];
+        sub [i j]' @accents_above by [idotless jdotless];
+        sub [i j]' @accents_below @accents_above by [idotless jdotless];
+        sub iogonek' @accents_above by idotless ogonekcomb;
+    } dotless_before_accents;
+} ccmp;
+
+feature locl {
+    lookup locl_dotted_i {
+        script latn;
+        language AZE;
+        sub i by idotaccent;
+        language CRT;
+        sub i by idotaccent;
+        language KAZ;
+        sub i by idotaccent;
+        language TAT;
+        sub i by idotaccent;
+        language TRK;
+        sub i by idotaccent;
+    } locl_dotted_i;
+    lookup locl_comma_accent {
+        script latn;
+        language ROM;
+        sub Scedilla by Scommaaccent;
+        sub scedilla by scommaaccent;
+        language MOL;
+        sub Scedilla by Scommaaccent;
+        sub scedilla by scommaaccent;
+    } locl_comma_accent;
+    lookup locl_catalan_l {
+        script latn;
+        language CAT;
+        sub l periodcentered' l by periodcentered.loclCAT;
+        sub L periodcentered' L by periodcentered.loclCAT.case;
+    } locl_catalan_l;
+} locl;
+
+feature ordn {
+    sub [zero one two three four five six seven eight nine] [A a]' by ordfeminine;
+    sub [zero one two three four five six seven eight nine] [O o]' by ordmasculine;
+} ordn;
+
+feature case {
+    sub parenleft by parenleft.case;
+    sub parenright by parenright.case;
+    sub hyphen by hyphen.case;
+    sub at by at.case;
+    sub bracketleft by bracketleft.case;
+    sub bracketright by bracketright.case;
+    sub braceleft by braceleft.case;
+    sub braceright by braceright.case;
+    sub exclamdown by exclamdown.case;
+    sub guillemetleft by guillemetleft.case;
+    sub periodcentered.loclCAT by periodcentered.loclCAT.case;
+    sub guillemetright by guillemetright.case;
+    sub questiondown by questiondown.case;
+    sub endash by endash.case;
+    sub emdash by emdash.case;
+    sub guilsinglleft by guilsinglleft.case;
+    sub guilsinglright by guilsinglright.case;
+} case;
+
+feature dlig {
+    lookupflag IgnoreMarks;
+    sub A A by A_A;
+    sub A K by A_K;
+    sub A El-cy by A_El-cy;
+    sub A Em-cy by A_Em-cy;
+    sub A En-cy by A_En-cy;
+    sub A Ha-cy by A_Ha-cy;
+    sub K A by K_A;
+    sub O O by O_O;
+    sub T E by T_E;
+    sub T K by T_K;
+    sub T T by T_T;
+    sub T Ii-cy by T_Ii-cy;
+    sub T El-cy by T_El-cy;
+    sub T En-cy by T_En-cy;
+    sub T Er-cy by T_Er-cy;
+    sub T U-cy by T_U-cy;
+    sub T Kadescender-cy by T_Kadescender-cy;
+    sub T Endescender-cy by T_Endescender-cy;
+    sub T Ustraight-cy by T_Ustraight-cy;
+    sub T Ustraightstroke-cy by T_Ustraightstroke-cy;
+    sub f b by f_b;
+    sub f h by f_h;
+    sub q j by q_j;
+    sub Ii-cy E by Ii-cy_E;
+    sub Ii-cy Be-cy by Ii-cy_Be-cy;
+    sub Ii-cy Ve-cy by Ii-cy_Ve-cy;
+    sub Ii-cy Er-cy by Ii-cy_Er-cy;
+    sub El-cy A by El-cy_A;
+    sub Em-cy A by Em-cy_A;
+    sub Em-cy E by Em-cy_E;
+    sub Em-cy Er-cy by Em-cy_Er-cy;
+    sub En-cy A by En-cy_A;
+    sub En-cy E by En-cy_E;
+    sub En-cy Be-cy by En-cy_Be-cy;
+    sub En-cy Ve-cy by En-cy_Ve-cy;
+    sub En-cy Er-cy by En-cy_Er-cy;
+    sub Pe-cy E by Pe-cy_E;
+    sub Pe-cy K by Pe-cy_K;
+    sub Pe-cy Be-cy by Pe-cy_Be-cy;
+    sub Pe-cy Ve-cy by Pe-cy_Ve-cy;
+    sub Pe-cy Er-cy by Pe-cy_Er-cy;
+    sub Pe-cy Kadescender-cy by Pe-cy_Kadescender-cy;
+    sub Ha-cy A by Ha-cy_A;
+    sub Che-cy E by Che-cy_E;
+} dlig;
+
+feature liga {
+    lookupflag IgnoreMarks;
+    sub f f i by f_f_i;
+    sub f f l by f_f_l;
+    sub f i by f_i;
+    sub f l by f_l;
+} liga;
+
+feature ss01 {
+    featureNames {
+        name "Text Version";
+        name 3 1 0x0419 "Текстовый вариант";
+    };
+    sub a by a.ss01;
+    sub c by c.ss01;
+    sub d by d.ss01;
+    sub e by e.ss01;
+    sub g by g.ss01;
+    sub agrave by agrave.ss01;
+    sub aacute by aacute.ss01;
+    sub acircumflex by acircumflex.ss01;
+    sub atilde by atilde.ss01;
+    sub adieresis by adieresis.ss01;
+    sub aring by aring.ss01;
+    sub ccedilla by ccedilla.ss01;
+    sub egrave by egrave.ss01;
+    sub eacute by eacute.ss01;
+    sub ecircumflex by ecircumflex.ss01;
+    sub edieresis by edieresis.ss01;
+    sub amacron by amacron.ss01;
+    sub abreve by abreve.ss01;
+    sub aogonek by aogonek.ss01;
+    sub cacute by cacute.ss01;
+    sub cdotaccent by cdotaccent.ss01;
+    sub ccaron by ccaron.ss01;
+    sub dcaron by dcaron.ss01;
+    sub dcroat by dcroat.ss01;
+    sub emacron by emacron.ss01;
+    sub edotaccent by edotaccent.ss01;
+    sub eogonek by eogonek.ss01;
+    sub ecaron by ecaron.ss01;
+    sub gbreve by gbreve.ss01;
+    sub gdotaccent by gdotaccent.ss01;
+    sub gcommaaccent by gcommaaccent.ss01;
+    sub acaron by acaron.ss01;
+    sub adotaccent by adotaccent.ss01;
+    sub a-cy by a-cy.ss01;
+    sub de-cy.locl by de-cy.locl.ss01;
+    sub ie-cy by ie-cy.ss01;
+    sub iebreve-cy by iebreve-cy.ss01;
+    sub etilde by etilde.ss01;
+} ss01;
+
+feature locl {
+    script cyrl;
+    language SRB;
+    lookup locl_serbian {
+        sub m by te-cy.srb;
+        sub n by umacron;
+        sub be-cy by be-cy.srb;
+        sub ge-cy by imacron;
+        sub de-cy by de-cy.locl;
+        sub te-cy by te-cy.srb;
+        sub gje-cy by gje-cy.locl;
+    } locl_serbian;
+    language MKD;
+    lookup locl_macedonian {
+        sub m by te-cy.srb;
+        sub n by umacron;
+        sub ge-cy by imacron;
+        sub de-cy by de-cy.locl;
+        sub te-cy by te-cy.srb;
+        sub gje-cy by gje-cy.locl;
+    } locl_macedonian;
+} locl;
+
+feature ss02 {
+    featureNames {
+        name "Cyrillic de with ascender";
+        name 3 1 0x0419 "д с верхним выносом";
+    };
+    script cyrl;
+    sub de-cy by de-cy.ss02;
+} ss02;
+
+feature ss03 {
+    featureNames {
+        name "Cyrillic printed te";
+        name 3 1 0x0419 "Печатная т";
+    };
+    script cyrl;
+    sub m by te-cy.ss03;
+    sub te-cy by te-cy.ss03;
+} ss03;
+
+feature ss04 {
+    featureNames {
+        name "Cyrillic printed ghe";
+        name 3 1 0x0419 "Печатная г";
+    };
+    script cyrl;
+    sub ge-cy by ge-cy.ss04;
+    sub gestroke-cy by gestroke-cy.ss04;
+} ss04;
+
+feature ss05 {
+    featureNames {
+        name "Cyrillic ka and zhe with ascender";
+        name 3 1 0x0419 "к и ж с верхним выносом";
+    };
+    script cyrl;
+    sub zhe-cy by zhe-cy.ss05;
+    sub ka-cy by k;
+} ss05;
+
+feature ss06 {
+    featureNames {
+        name "Cyrillic e from the native c";
+        name 3 1 0x0419 "Другая форма э";
+    };
+    script cyrl;
+    sub ereversed-cy by ereversed-cy.ss06;
+    sub edieresis-cy by edieresis-cy.ss06;
+} ss06;
+
+feature ccmp {
+    lookup grave_ii_apart {
+        sub Iigrave-cy by Ii-cy gravecomb;
+        sub iigrave-cy by u gravecomb;
+    } grave_ii_apart;
+} ccmp;
+
+@figures = [zero one two three four five six seven eight nine];
+@figures_tabular = [zero.tnum one.tnum two.tnum three.tnum four.tnum five.tnum six.tnum seven.tnum eight.tnum nine.tnum];
+@figures_all = [@figures @figures_tabular];
+@superiors = [zerosuperior onesuperior twosuperior threesuperior foursuperior fivesuperior sixsuperior sevensuperior eightsuperior ninesuperior];
+@numerators = @superiors;
+@denominators = [zero.dnom one.dnom two.dnom three.dnom four.dnom five.dnom six.dnom seven.dnom eight.dnom nine.dnom];
+@inferiors = [zeroinferior oneinferior twoinferior threeinferior fourinferior fiveinferior sixinferior seveninferior eightinferior nineinferior];
+
+feature tnum {
+    sub @figures by @figures_tabular;
+} tnum;
+
+feature numr {
+    lookup figures_to_superiors {
+        sub @figures by @superiors;
+        sub @figures_tabular by @superiors;
+    } figures_to_superiors;
+} numr;
+
+feature sups {
+    lookup figures_to_superiors;
+} sups;
+
+feature dnom {
+    lookup figures_to_denominators {
+        sub @figures by @denominators;
+        sub @figures_tabular by @denominators;
+    } figures_to_denominators;
+} dnom;
+
+feature sinf {
+    lookup figures_to_inferiors {
+        sub @figures by @inferiors;
+        sub @figures_tabular by @inferiors;
+    } figures_to_inferiors;
+} sinf;
+
+feature subs {
+    lookup figures_to_inferiors;
+} subs;
+
+lookup slash_to_fraction {
+    sub slash by fraction;
+} slash_to_fraction;
+
+feature frac {
+    lookup frac_numerators {
+        sub @figures_all' lookup figures_to_superiors [slash fraction];
+        sub @figures_all' lookup figures_to_superiors @figures_all [slash fraction];
+        sub @figures_all' lookup figures_to_superiors @figures_all @figures_all [slash fraction];
+        sub @figures_all' lookup figures_to_superiors @figures_all @figures_all @figures_all [slash fraction];
+        sub @figures_all' lookup figures_to_superiors @figures_all @figures_all @figures_all @figures_all [slash fraction];
+        sub @figures_all' lookup figures_to_superiors @figures_all @figures_all @figures_all @figures_all @figures_all [slash fraction];
+    } frac_numerators;
+    lookup frac_slash {
+        sub @superiors slash' lookup slash_to_fraction @figures_all;
+    } frac_slash;
+    lookup frac_denominators {
+        sub [fraction @denominators] @figures_all' lookup figures_to_denominators;
+    } frac_denominators;
+} frac;
+
+feature ss10 {
+    featureNames {
+        name "Cyrillic el: previous diagonal form";
+        name 3 1 0x0419 "л: прежняя диагональная форма";
+    };
+    script cyrl;
+    sub el-cy by el-cy.ss10;
+    language MKD;
+    language SRB;
+} ss10;
+
+lookup tuck_u {
+    sub y by u-cy.tuck;
+    sub ydieresis by udieresis-cy.tuck;
+    sub ushort-cy by ushort-cy.tuck;
+    sub umacron-cy by umacron-cy.tuck;
+    sub uhungarumlaut-cy by uhungarumlaut-cy.tuck;
+} tuck_u;
+
+feature calt {
+    script cyrl;
+    lookup u_after_tail {
+        lookupflag IgnoreMarks;
+        sub @tail_right [y ydieresis ushort-cy umacron-cy uhungarumlaut-cy]' lookup tuck_u;
+    } u_after_tail;
+    language MKD;
+    language SRB;
+} calt;
+
+feature kern {
+    # Automatic Code
+    script cyrl;
+    language dflt;
+    lookup kern_shared_letters {
+        lookupflag IgnoreMarks;
+        enum pos [A Abreve] [numero ruble tenge] 6;
+        enum pos [A Abreve] two 8;
+        enum pos [A Abreve] Odieresis 9;
+        enum pos [A Abreve] one 22;
+        enum pos [A Abreve] [E Edieresis Egrave I K] 23;
+        enum pos [A Abreve] AE 47;
+        enum pos [A Abreve] [A Abreve] 69;
+        pos AE tenge 5;
+        enum pos [C Ccedilla] AE -9;
+        enum pos [C Ccedilla] tenge 6;
+        enum pos [E Edieresis Egrave] tenge 6;
+        pos I tenge 5;
+        pos I AE 10;
+        enum pos I [A Abreve] 18;
+        enum pos I [periodcentered yen] 21;
+        pos J tenge 5;
+        pos J AE 8;
+        pos J Odieresis 18;
+        pos J periodcentered 20;
+        pos J yen 28;
+        pos K Odieresis 4;
+        enum pos K [numero ruble tenge] 6;
+        pos K T 8;
+        pos K two 10;
+        enum pos K [hbar k] 15;
+        enum pos K [E Edieresis Egrave I K] 21;
+        pos K one 24;
+        pos K quotedblleft 40;
+        pos K AE 49;
+        pos K yen 69;
+        enum pos K [A Abreve] 77;
+        pos O AE -20;
+        pos O periodcentered 47;
+        pos Odieresis AE -20;
+        pos Odieresis T -4;
+        pos Odieresis S 13;
+        pos Odieresis periodcentered 67;
+        pos S Odieresis -4;
+        pos S AE 6;
+        pos T AE -35;
+        enum pos T [Odieresis tenge] 6;
+        pos T imacron 12;
+        pos T quotedblleft 29;
+        pos ae periodcentered 61;
+        enum pos [c ccedilla c.ss01 ccedilla.ss01] periodcentered 53;
+        pos edieresis seven 4;
+        pos edieresis k 17;
+        enum pos edieresis [hbar quoteleft] 18;
+        pos edieresis imacron 29;
+        pos edieresis quotedblleft 58;
+        pos edieresis periodcentered 82;
+        enum pos [egrave egrave.ss01] periodcentered 82;
+        enum pos [hbar n] periodcentered 9;
+        pos imacron quoteleft 10;
+        pos imacron hbar 15;
+        pos imacron imacron 20;
+        pos imacron quotedblleft 50;
+        pos j periodcentered 23;
+        pos k periodcentered 30;
+        pos o periodcentered 31;
+        pos odieresis periodcentered 59;
+        pos s periodcentered 54;
+        pos y periodcentered 42;
+        pos ydieresis periodcentered 70;
+        enum pos edieresis.ss01 [hbar quoteleft] 18;
+        pos edieresis.ss01 quotedblleft 58;
+        pos edieresis.ss01 periodcentered 82;
+        enum pos one [A AE Abreve] 19;
+        enum pos four [A AE Abreve] 15;
+        enum pos seven [hbar k] 12;
+        pos seven quotedblleft 36;
+        enum pos periodcentered [u udieresis umacron] 9;
+        enum pos periodcentered [i imacron n] 11;
+        pos periodcentered j 32;
+        enum pos periodcentered [y ydieresis] 38;
+        enum pos [quotesinglbase quotedblbase] [A AE Abreve] 5;
+        enum pos [quotedblleft quoteleft] AE -90;
+        enum pos [quotedblleft quoteleft] [comma ellipsis period] -70;
+        enum pos [quotedblright quoteright] AE -90;
+        enum pos [quotedbl quotesingle] AE -80;
+        enum pos ampersand [y ydieresis] 7;
+        pos yen AE -62;
+        pos yen k 13;
+        pos yen hbar 14;
+        pos yen J 23;
+        enum pos yen [E Edieresis Egrave I K abreve.ss01] 25;
+        enum pos tenge [A Abreve E Edieresis Egrave I J K S T] 6;
+        enum pos numero [hbar odieresis s y ydieresis] 6;
+        enum pos numero [i j n o u udieresis umacron] 7;
+        enum pos [onequarter threequarters] [A AE Abreve] 23;
+        enum pos onehalf [A AE Abreve] 10;
+    } kern_shared_letters;
+    language MKD;
+    language SRB;
+} kern;

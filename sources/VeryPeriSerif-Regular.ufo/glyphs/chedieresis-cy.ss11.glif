@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="chedieresis-cy.ss11" format="2">
+  <advance width="447"/>
+  <anchor x="216" y="706" name="top"/>
+  <anchor x="436" y="510" name="topright"/>
+  <anchor x="226" y="0" name="bottom"/>
+  <anchor x="336" y="0" name="ogonek"/>
+  <outline>
+    <component base="che-cy.ss11"/>
+    <component base="dieresiscomb" xOffset="6"/>
+  </outline>
+</glyph>

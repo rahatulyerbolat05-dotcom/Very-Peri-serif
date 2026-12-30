@@ -1,0 +1,8 @@
+sources:
+  - VeryPeriSerif.designspace
+  - VeryPeriSerif-Italic.designspace
+familyName: Very Peri Serif
+outputDir: ../build/gftools
+axisOrder:
+  - opsz
+buildStatic: false

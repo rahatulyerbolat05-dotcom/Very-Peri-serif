@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Etilde" format="2">
+  <advance width="454"/>
+  <unicode hex="1EBC"/>
+  <anchor x="334" y="916" name="top"/>
+  <anchor x="168" y="0" name="bottom"/>
+  <anchor x="326" y="0" name="ogonek"/>
+  <outline>
+    <component base="E"/>
+    <component base="tildecomb" xOffset="52" yOffset="210"/>
+  </outline>
+</glyph>

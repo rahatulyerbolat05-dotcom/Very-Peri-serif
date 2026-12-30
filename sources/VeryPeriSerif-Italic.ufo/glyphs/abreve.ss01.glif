@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="abreve.ss01" format="2">
+  <advance width="474"/>
+  <anchor x="313" y="730" name="top"/>
+  <anchor x="178" y="0" name="bottom"/>
+  <anchor x="363" y="0" name="ogonek"/>
+  <outline>
+    <component base="a.ss01"/>
+    <component base="brevecomb"/>
+  </outline>
+</glyph>

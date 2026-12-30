@@ -107,6 +107,8 @@ make
 и `dist/`. `latest_pinned` в `data/params.json` держит ссылку на 1.117.
 Шаги и проверки: [font/README.md](font/README.md).
 
+Редактируемые исходники (UFO, designspace), как их открыть и собрать: [sources/README.md](sources/README.md).
+
 ## Изменения
 
 - 30.12.2026: семейство 1.128, в прямом м л ч такие же тёмные в слове, как родные m v u; курсив прежний.

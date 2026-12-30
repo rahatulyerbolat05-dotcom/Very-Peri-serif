@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="lslash" format="2">
+  <advance width="279"/>
+  <outline>
+    <contour>
+      <point x="135" y="360" type="line"/>
+      <point x="143" y="380" type="line"/>
+      <point x="20" y="305" type="line" smooth="yes"/>
+      <point x="12" y="300"/>
+      <point x="15" y="295"/>
+      <point x="16" y="294" type="curve" smooth="yes"/>
+      <point x="20" y="289" type="line" smooth="yes"/>
+      <point x="22" y="286"/>
+      <point x="25" y="284"/>
+      <point x="31" y="288" type="curve" smooth="yes"/>
+    </contour>
+    <contour>
+      <point x="138" y="379" type="line"/>
+      <point x="131" y="357" type="line"/>
+      <point x="257" y="438" type="line" smooth="yes"/>
+      <point x="259" y="439"/>
+      <point x="265" y="444"/>
+      <point x="261" y="450" type="curve" smooth="yes"/>
+      <point x="258" y="454" type="line" smooth="yes"/>
+      <point x="255" y="459"/>
+      <point x="250" y="457"/>
+      <point x="246" y="454" type="curve" smooth="yes"/>
+    </contour>
+    <component base="l" xOffset="26.0"/>
+  </outline>
+</glyph>

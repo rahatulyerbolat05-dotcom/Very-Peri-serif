@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<designspace format="5.0">
+  <axes>
+    <axis tag="opsz" name="Optical Size" minimum="36" maximum="144" default="36">
+      <map input="36" output="0"/>
+      <map input="72" output="570"/>
+      <map input="144" output="1000"/>
+      <labels ordering="0">
+        <label uservalue="36" name="Regular" elidable="true"/>
+        <label uservalue="144" name="Display"/>
+      </labels>
+    </axis>
+  </axes>
+  <sources>
+    <source filename="VeryPeriSerif-Italic.ufo" name="Italic" familyname="Very Peri Serif" stylename="Italic">
+      <lib copy="1"/>
+      <groups copy="1"/>
+      <features copy="1"/>
+      <info copy="1"/>
+      <location>
+        <dimension name="Optical Size" xvalue="0"/>
+      </location>
+    </source>
+    <source filename="VeryPeriSerif-Italic.ufo" name="Display Italic" familyname="Very Peri Serif" stylename="Display Italic" layer="Display">
+      <location>
+        <dimension name="Optical Size" xvalue="1000"/>
+      </location>
+    </source>
+  </sources>
+  <instances>
+    <instance name="Very Peri Serif Italic" familyname="Very Peri Serif" stylename="Italic">
+      <location>
+        <dimension name="Optical Size" xvalue="0"/>
+      </location>
+    </instance>
+    <instance name="Very Peri Serif Display Italic" familyname="Very Peri Serif" stylename="Display Italic">
+      <location>
+        <dimension name="Optical Size" xvalue="1000"/>
+      </location>
+    </instance>
+  </instances>
+</designspace>

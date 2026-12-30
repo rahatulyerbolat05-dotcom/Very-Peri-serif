@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="uhungarumlaut-cy.tuck" format="2">
+  <advance width="418"/>
+  <anchor x="320" y="740" name="top"/>
+  <anchor x="149" y="0" name="bottom"/>
+  <outline>
+    <component base="u-cy.tuck"/>
+    <component base="hungarumlautcomb" xOffset="4"/>
+  </outline>
+</glyph>

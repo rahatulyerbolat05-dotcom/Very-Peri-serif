@@ -1,0 +1,1025 @@
+languagesystem DFLT dflt;
+languagesystem latn dflt;
+languagesystem latn AZE;
+languagesystem latn CRT;
+languagesystem latn KAZ;
+languagesystem latn TAT;
+languagesystem latn TRK;
+languagesystem latn ROM;
+languagesystem latn MOL;
+languagesystem latn CAT;
+languagesystem cyrl dflt;
+languagesystem cyrl BGR;
+languagesystem cyrl MKD;
+languagesystem cyrl SRB;
+
+@foot = [
+    Iegrave-cy Io-cy Dje-cy Gje-cy I-cy Yi-cy Lje-cy Nje-cy Tshe-cy Kje-cy Iigrave-cy Dzhe-cy A-cy Be-cy
+    Ve-cy Ge-cy De-cy Ie-cy Zhe-cy Ii-cy Iishort-cy Ka-cy Ka-cy.flag El-cy Em-cy En-cy Pe-cy Er-cy Ha-cy
+    Tse-cy Tse-cy.tail_old Sha-cy Shcha-cy Shcha-cy.tail_old Yeru-cy Softsign-cy Yu-cy Ya-cy ve-cy ge-cy
+    de-cy.ss07 zhe-cy ka-cy ka-cy.short ka-cy.flag ka-cy.short.flag el-cy em-cy en-cy en-cy.flat pe-cy
+    pe-cy.flag te-cy.ss08 ha-cy hardsign-cy yeru-cy softsign-cy yu-cy dje-cy gje-cy i-cy i-cy.dotless yi-cy
+    lje-cy nje-cy tshe-cy kje-cy yat-cy Geupturn-cy geupturn-cy Gestroke-cy gestroke-cy Gemiddlehook-cy
+    gemiddlehook-cy Zhedescender-cy zhedescender-cy Kadescender-cy Kadescender-cy.tail_old kadescender-cy
+    kadescender-cy.alternate kadescender-cy.context kadescender-cy.tail_old
+    kadescender-cy.alternate.tail_old kadescender-cy.context.tail_old Kaverticalstroke-cy
+    kaverticalstroke-cy Endescender-cy Endescender-cy.tail_old endescender-cy endescender-cy.tail_old
+    EnGe-cy enge-cy Hadescender-cy hadescender-cy Shha-cy shha-cy Palochka-cy Zhebreve-cy zhebreve-cy
+    Kahook-cy kahook-cy Eltail-cy eltail-cy Enhook-cy enhook-cy palochka-cy Abreve-cy Adieresis-cy Aie-cy
+    Iebreve-cy Zhedieresis-cy zhedieresis-cy Imacron-cy Idieresis-cy Gedescender-cy gedescender-cy
+    Yerudieresis-cy yerudieresis-cy Elhook-cy elhook-cy
+];
+
+@foot_upright = [
+    ve-cy.ss11 ge-cy.ss11 de-cy.ss11 ii-cy.ss11 iishort-cy.ss11 ka-cy.ss11 ka-cy.short.ss11 ka-cy.flag.ss11
+    ka-cy.short.flag.ss11 el-cy.ss11 en-cy.ss11 pe-cy.ss11 tse-cy.ss11 sha-cy.ss11 shcha-cy.ss11
+    hardsign-cy.ss11 yeru-cy.ss11 softsign-cy.ss11 yu-cy.ss11 ya-cy.ss11 gje-cy.ss11 lje-cy.ss11 nje-cy.ss11
+    kje-cy.ss11 dzhe-cy.ss11 yat-cy.ss11 geupturn-cy.ss11 gestroke-cy.ss11 gemiddlehook-cy.ss11
+    kadescender-cy.ss11 kadescender-cy.alternate.ss11 kadescender-cy.context.ss11
+    kadescender-cy.tail_old.ss11 kadescender-cy.alternate.tail_old.ss11 kadescender-cy.context.tail_old.ss11
+    kaverticalstroke-cy.ss11 kabashkir-cy.ss11 endescender-cy.ss11 enge-cy.ss11 kahook-cy.ss11
+    eltail-cy.ss11 enhook-cy.ss11 imacron-cy.ss11 idieresis-cy.ss11 gedescender-cy.ss11 yerudieresis-cy.ss11
+    elhook-cy.ss11
+];
+
+@foot_yielding = [
+    Kje-cy.flag Zhe-cy.flag Ha-cy.flag zhe-cy.entry zhe-cy.flag zhe-cy.short zhe-cy.entry.flag
+    zhe-cy.entry.short zhe-cy.flag.short zhe-cy.entry.flag.short el-cy.flag el-cy.tight el-cy.tight.flag
+    em-cy.entry em-cy.flag em-cy.entry.flag ha-cy.entry ha-cy.flag ha-cy.short ha-cy.entry.flag
+    ha-cy.entry.short ha-cy.flag.short ha-cy.entry.flag.short kje-cy.flag kje-cy.short kje-cy.short.flag
+    zhedescender-cy.entry zhedescender-cy.short zhedescender-cy.entry.short Kaverticalstroke-cy.flag
+    kaverticalstroke-cy.flag kaverticalstroke-cy.short kaverticalstroke-cy.short.flag hadescender-cy.entry
+    hadescender-cy.short hadescender-cy.entry.short shha-cy.flag Zhebreve-cy.flag zhebreve-cy.entry
+    zhebreve-cy.flag zhebreve-cy.short zhebreve-cy.entry.flag zhebreve-cy.entry.short zhebreve-cy.flag.short
+    zhebreve-cy.entry.flag.short Zhedieresis-cy.flag zhedieresis-cy.entry zhedieresis-cy.flag
+    zhedieresis-cy.short zhedieresis-cy.entry.flag zhedieresis-cy.entry.short zhedieresis-cy.flag.short
+    zhedieresis-cy.entry.flag.short
+];
+
+@open_below = [
+    E-cy Dze-cy Je-cy Ushort-cy Ze-cy O-cy Es-cy Te-cy U-cy Ef-cy Che-cy Hardsign-cy Ereversed-cy a-cy
+    a-cy.ss01 be-cy be-cy.srb de-cy de-cy.ss11 ie-cy ie-cy.ss01 ze-cy ii-cy ii-cy.ss11 iishort-cy
+    iishort-cy.ss11 o-cy er-cy es-cy es-cy.ss01 te-cy u-cy u-cy.tuck ef-cy tse-cy tse-cy.tail_old
+    tse-cy.ss11 che-cy che-cy.ss11 sha-cy sha-cy.ss11 shcha-cy shcha-cy.tail_old shcha-cy.ss11 ereversed-cy
+    ya-cy ya-cy.ss11 iegrave-cy iegrave-cy.ss01 io-cy io-cy.ss01 e-cy dze-cy je-cy iigrave-cy ushort-cy
+    ushort-cy.tuck dzhe-cy dzhe-cy.ss11 Yat-cy Obarred-cy obarred-cy Izhitsa-cy izhitsa-cy Zedescender-cy
+    zedescender-cy Kabashkir-cy kabashkir-cy Esdescender-cy esdescender-cy esdescender-cy.ss01 Ustraight-cy
+    ustraight-cy Ustraightstroke-cy ustraightstroke-cy Chedescender-cy chedescender-cy chedescender-cy.ss11
+    Cheverticalstroke-cy cheverticalstroke-cy cheverticalstroke-cy.ss11 Chekhakassian-cy chekhakassian-cy
+    chekhakassian-cy.ss11 abreve-cy abreve-cy.ss01 adieresis-cy adieresis-cy.ss01 aie-cy iebreve-cy
+    iebreve-cy.ss01 Schwa-cy schwa-cy Schwadieresis-cy schwadieresis-cy Zedieresis-cy zedieresis-cy
+    imacron-cy imacron-cy.ss11 idieresis-cy idieresis-cy.ss11 Odieresis-cy odieresis-cy Obarreddieresis-cy
+    obarreddieresis-cy Edieresis-cy edieresis-cy Umacron-cy umacron-cy umacron-cy.tuck Udieresis-cy
+    udieresis-cy udieresis-cy.tuck Uhungarumlaut-cy uhungarumlaut-cy uhungarumlaut-cy.tuck Chedieresis-cy
+    chedieresis-cy chedieresis-cy.ss11
+];
+
+@roof = [
+    te-cy te-cy.short te-cy.tight te-cy.short.tight hardsign-cy yat-cy kabashkir-cy kabashkir-cy.flag
+    kabashkir-cy.short kabashkir-cy.short.flag
+];
+
+@upright_neighbours = [
+    Je-cy be-cy ve-cy ve-cy.ss11 ge-cy ge-cy.ss11 de-cy.ss07 zhe-cy ze-cy ii-cy ii-cy.ss11 iishort-cy
+    iishort-cy.ss11 ka-cy ka-cy.short ka-cy.flag ka-cy.ss11 ka-cy.short.flag ka-cy.short.ss11
+    ka-cy.flag.ss11 ka-cy.short.flag.ss11 em-cy en-cy en-cy.flat en-cy.ss11 pe-cy pe-cy.flag pe-cy.ss11
+    er-cy te-cy te-cy.ss08 u-cy ha-cy tse-cy tse-cy.tail_old tse-cy.ss11 che-cy che-cy.ss11 sha-cy
+    sha-cy.ss11 shcha-cy shcha-cy.tail_old shcha-cy.ss11 hardsign-cy hardsign-cy.ss11 yeru-cy yeru-cy.ss11
+    softsign-cy softsign-cy.ss11 yu-cy yu-cy.ss11 dje-cy gje-cy gje-cy.ss11 i-cy i-cy.dotless yi-cy je-cy
+    nje-cy nje-cy.ss11 tshe-cy kje-cy kje-cy.ss11 ushort-cy dzhe-cy dzhe-cy.ss11 yat-cy yat-cy.ss11
+    izhitsa-cy geupturn-cy geupturn-cy.ss11 gestroke-cy gestroke-cy.ss11 gemiddlehook-cy
+    gemiddlehook-cy.ss11 zhedescender-cy zedescender-cy kadescender-cy kadescender-cy.alternate
+    kadescender-cy.context kadescender-cy.tail_old kadescender-cy.ss11 kadescender-cy.alternate.tail_old
+    kadescender-cy.context.tail_old kadescender-cy.alternate.ss11 kadescender-cy.context.ss11
+    kadescender-cy.tail_old.ss11 kadescender-cy.alternate.tail_old.ss11 kadescender-cy.context.tail_old.ss11
+    kaverticalstroke-cy kaverticalstroke-cy.ss11 kabashkir-cy kabashkir-cy.ss11 endescender-cy
+    endescender-cy.tail_old endescender-cy.ss11 enge-cy enge-cy.ss11 ustraight-cy ustraightstroke-cy
+    hadescender-cy chedescender-cy chedescender-cy.ss11 cheverticalstroke-cy cheverticalstroke-cy.ss11
+    shha-cy zhebreve-cy kahook-cy kahook-cy.ss11 enhook-cy enhook-cy.ss11 chekhakassian-cy
+    chekhakassian-cy.ss11 schwa-cy schwadieresis-cy zhedieresis-cy zedieresis-cy imacron-cy imacron-cy.ss11
+    idieresis-cy idieresis-cy.ss11 umacron-cy udieresis-cy uhungarumlaut-cy chedieresis-cy
+    chedieresis-cy.ss11 gedescender-cy gedescender-cy.ss11 yerudieresis-cy yerudieresis-cy.ss11
+];
+
+@tail_right = [
+    De-cy Tse-cy Tse-cy.tail_old Shcha-cy Shcha-cy.tail_old de-cy.ss07 de-cy.ss11 tse-cy tse-cy.tail_old
+    shcha-cy shcha-cy.tail_old Zhedescender-cy Kadescender-cy Kadescender-cy.tail_old kadescender-cy.context
+    kadescender-cy.tail_old kadescender-cy.alternate.tail_old kadescender-cy.context.tail_old
+    kadescender-cy.tail_old.ss11 kadescender-cy.alternate.tail_old.ss11 kadescender-cy.context.tail_old.ss11
+    Endescender-cy Endescender-cy.tail_old endescender-cy endescender-cy.tail_old Hadescender-cy
+    Chedescender-cy chedescender-cy Eltail-cy eltail-cy
+];
+
+@arm_right = [
+    ge-cy zhe-cy zhe-cy.entry zhe-cy.flag zhe-cy.short zhe-cy.entry.flag zhe-cy.entry.short
+    zhe-cy.flag.short zhe-cy.entry.flag.short ka-cy ka-cy.short ka-cy.flag ka-cy.short.flag te-cy
+    te-cy.short te-cy.tight te-cy.short.tight u-cy u-cy.tuck u-cy.entry u-cy.short u-cy.tuck.entry
+    u-cy.entry.short u-cy.tuck.short u-cy.tuck.entry.short ha-cy ha-cy.entry ha-cy.flag ha-cy.short
+    ha-cy.entry.flag ha-cy.entry.short ha-cy.flag.short ha-cy.entry.flag.short gje-cy kje-cy kje-cy.flag
+    kje-cy.short kje-cy.short.flag ushort-cy ushort-cy.tuck ushort-cy.entry ushort-cy.short
+    ushort-cy.tuck.entry ushort-cy.entry.short ushort-cy.tuck.short ushort-cy.tuck.entry.short izhitsa-cy
+    geupturn-cy gestroke-cy zhedescender-cy zhedescender-cy.entry zhedescender-cy.short
+    zhedescender-cy.entry.short kadescender-cy kadescender-cy.alternate kadescender-cy.context
+    kadescender-cy.tail_old kadescender-cy.alternate.tail_old kadescender-cy.context.tail_old
+    kaverticalstroke-cy kaverticalstroke-cy.flag kaverticalstroke-cy.short kaverticalstroke-cy.short.flag
+    kabashkir-cy kabashkir-cy.flag kabashkir-cy.short kabashkir-cy.short.flag enge-cy ustraight-cy
+    ustraight-cy.entry ustraight-cy.short ustraight-cy.entry.short ustraightstroke-cy
+    ustraightstroke-cy.entry ustraightstroke-cy.short ustraightstroke-cy.entry.short hadescender-cy
+    hadescender-cy.entry hadescender-cy.short hadescender-cy.entry.short zhebreve-cy zhebreve-cy.entry
+    zhebreve-cy.flag zhebreve-cy.short zhebreve-cy.entry.flag zhebreve-cy.entry.short zhebreve-cy.flag.short
+    zhebreve-cy.entry.flag.short kahook-cy zhedieresis-cy zhedieresis-cy.entry zhedieresis-cy.flag
+    zhedieresis-cy.short zhedieresis-cy.entry.flag zhedieresis-cy.entry.short zhedieresis-cy.flag.short
+    zhedieresis-cy.entry.flag.short umacron-cy umacron-cy.tuck umacron-cy.entry umacron-cy.short
+    umacron-cy.tuck.entry umacron-cy.entry.short umacron-cy.tuck.short umacron-cy.tuck.entry.short
+    udieresis-cy udieresis-cy.tuck udieresis-cy.entry udieresis-cy.short udieresis-cy.tuck.entry
+    udieresis-cy.entry.short udieresis-cy.tuck.short udieresis-cy.tuck.entry.short uhungarumlaut-cy
+    uhungarumlaut-cy.tuck uhungarumlaut-cy.entry uhungarumlaut-cy.short uhungarumlaut-cy.tuck.entry
+    uhungarumlaut-cy.entry.short uhungarumlaut-cy.tuck.short uhungarumlaut-cy.tuck.entry.short
+    gedescender-cy
+];
+
+@before_el = [
+    Kje-cy Kje-cy.flag Ka-cy Ka-cy.flag ge-cy ka-cy ka-cy.short ka-cy.flag ka-cy.short.flag te-cy
+    te-cy.short te-cy.tight te-cy.short.tight gje-cy i-cy i-cy.dotless yi-cy kje-cy kje-cy.flag kje-cy.short
+    kje-cy.short.flag geupturn-cy gestroke-cy Kadescender-cy Kadescender-cy.tail_old kadescender-cy
+    kadescender-cy.alternate kadescender-cy.context kadescender-cy.tail_old
+    kadescender-cy.alternate.tail_old kadescender-cy.context.tail_old Kaverticalstroke-cy
+    Kaverticalstroke-cy.flag kaverticalstroke-cy kaverticalstroke-cy.flag kaverticalstroke-cy.short
+    kaverticalstroke-cy.short.flag Kabashkir-cy Kabashkir-cy.flag kabashkir-cy kabashkir-cy.flag
+    kabashkir-cy.short kabashkir-cy.short.flag Kahook-cy kahook-cy chekhakassian-cy chekhakassian-cy.entry
+    gedescender-cy
+];
+
+@foot_after_long = [
+    ve-cy ge-cy ka-cy ka-cy.flag ka-cy.short.flag em-cy em-cy.flag en-cy en-cy.flat pe-cy pe-cy.flag
+    te-cy.ss08 yeru-cy softsign-cy yu-cy dje-cy gje-cy i-cy i-cy.dotless yi-cy nje-cy tshe-cy kje-cy
+    kje-cy.flag kje-cy.short.flag geupturn-cy gestroke-cy gemiddlehook-cy kadescender-cy
+    kadescender-cy.context kadescender-cy.tail_old kadescender-cy.context.tail_old kaverticalstroke-cy
+    kaverticalstroke-cy.flag kaverticalstroke-cy.short.flag endescender-cy endescender-cy.tail_old enge-cy
+    shha-cy shha-cy.flag kahook-cy enhook-cy palochka-cy gedescender-cy yerudieresis-cy
+];
+
+@te = [te-cy te-cy.short te-cy.short.tight];
+
+feature aalt {
+    feature locl;
+    feature ss01;
+    feature ss07;
+    feature ss08;
+    feature ss09;
+    feature ordn;
+    feature case;
+    sub kadescender-cy from [kadescender-cy.alternate];
+} aalt;
+
+feature ccmp {
+    lookup dotless_before_accents {
+        @accents_above = [acutecomb brevecomb caroncomb circumflexcomb commaturnedabovecomb dieresiscomb dotaccentcomb gravecomb hungarumlautcomb macroncomb ringcomb tildecomb];
+        @accents_below = [cedillacomb ogonekcomb];
+        sub [i j]' @accents_above by [idotless jdotless];
+        sub [i j]' @accents_below @accents_above by [idotless jdotless];
+        sub iogonek' @accents_above by idotless ogonekcomb;
+    } dotless_before_accents;
+    lookup dotless_i_cyrillic {
+        sub i-cy' [@accents_above caroncomb.alt] by i-cy.dotless;
+    } dotless_i_cyrillic;
+} ccmp;
+
+feature locl {
+    lookup locl_dotted_i {
+        script latn;
+        language AZE;
+        sub i by idotaccent;
+        language CRT;
+        sub i by idotaccent;
+        language KAZ;
+        sub i by idotaccent;
+        language TAT;
+        sub i by idotaccent;
+        language TRK;
+        sub i by idotaccent;
+    } locl_dotted_i;
+    lookup locl_comma_accent {
+        script latn;
+        language ROM;
+        sub Scedilla by Scommaaccent;
+        sub scedilla by scommaaccent;
+        language MOL;
+        sub Scedilla by Scommaaccent;
+        sub scedilla by scommaaccent;
+    } locl_comma_accent;
+    lookup locl_catalan_l {
+        script latn;
+        language CAT;
+        sub l periodcentered' l by periodcentered.loclCAT;
+        sub L periodcentered' L by periodcentered.loclCAT.case;
+    } locl_catalan_l;
+} locl;
+
+feature ordn {
+    sub [zero one two three four five six seven eight nine] [A a]' by ordfeminine;
+    sub [zero one two three four five six seven eight nine] [O o]' by ordmasculine;
+} ordn;
+
+feature case {
+    sub parenleft by parenleft.case;
+    sub parenright by parenright.case;
+    sub hyphen by hyphen.case;
+    sub at by at.case;
+    sub bracketleft by bracketleft.case;
+    sub bracketright by bracketright.case;
+    sub braceleft by braceleft.case;
+    sub braceright by braceright.case;
+    sub exclamdown by exclamdown.case;
+    sub guillemetleft by guillemetleft.case;
+    sub periodcentered.loclCAT by periodcentered.loclCAT.case;
+    sub guillemetright by guillemetright.case;
+    sub questiondown by questiondown.case;
+    sub hyphentwo by hyphentwo.case;
+    sub nonbreakinghyphen by nonbreakinghyphen.case;
+    sub endash by endash.case;
+    sub emdash by emdash.case;
+    sub horizontalbar by horizontalbar.case;
+    sub guilsinglleft by guilsinglleft.case;
+    sub guilsinglright by guilsinglright.case;
+} case;
+
+feature dlig {
+    lookupflag IgnoreMarks;
+    sub f b by f_b;
+    sub f h by f_h;
+    sub q j by q_j;
+    sub A-cy A-cy by A-cy_A-cy;
+    sub A-cy Ka-cy by A-cy_Ka-cy;
+    sub A-cy El-cy by A-cy_El-cy;
+    sub A-cy Em-cy by A-cy_Em-cy;
+    sub A-cy En-cy by A-cy_En-cy;
+    sub A-cy Ha-cy by A-cy_Ha-cy;
+    sub Ii-cy Be-cy by Ii-cy_Be-cy;
+    sub Ii-cy Ve-cy by Ii-cy_Ve-cy;
+    sub Ii-cy Ie-cy by Ii-cy_Ie-cy;
+    sub Ii-cy Er-cy by Ii-cy_Er-cy;
+    sub Ka-cy A-cy by Ka-cy_A-cy;
+    sub El-cy A-cy by El-cy_A-cy;
+    sub Em-cy A-cy by Em-cy_A-cy;
+    sub Em-cy Ie-cy by Em-cy_Ie-cy;
+    sub Em-cy Er-cy by Em-cy_Er-cy;
+    sub En-cy A-cy by En-cy_A-cy;
+    sub En-cy Be-cy by En-cy_Be-cy;
+    sub En-cy Ve-cy by En-cy_Ve-cy;
+    sub En-cy Ie-cy by En-cy_Ie-cy;
+    sub En-cy Er-cy by En-cy_Er-cy;
+    sub O-cy O-cy by O-cy_O-cy;
+    sub Pe-cy Be-cy by Pe-cy_Be-cy;
+    sub Pe-cy Ve-cy by Pe-cy_Ve-cy;
+    sub Pe-cy Ie-cy by Pe-cy_Ie-cy;
+    sub Pe-cy Ka-cy by Pe-cy_Ka-cy;
+    sub Pe-cy Er-cy by Pe-cy_Er-cy;
+    sub Pe-cy Kadescender-cy by Pe-cy_Kadescender-cy;
+    sub Te-cy Ie-cy by Te-cy_Ie-cy;
+    sub Te-cy Ii-cy by Te-cy_Ii-cy;
+    sub Te-cy Ka-cy by Te-cy_Ka-cy;
+    sub Te-cy El-cy by Te-cy_El-cy;
+    sub Te-cy En-cy by Te-cy_En-cy;
+    sub Te-cy Er-cy by Te-cy_Er-cy;
+    sub Te-cy Te-cy by Te-cy_Te-cy;
+    sub Te-cy U-cy by Te-cy_U-cy;
+    sub Te-cy Kadescender-cy by Te-cy_Kadescender-cy;
+    sub Te-cy Endescender-cy by Te-cy_Endescender-cy;
+    sub Te-cy Ustraight-cy by Te-cy_Ustraight-cy;
+    sub Te-cy Ustraightstroke-cy by Te-cy_Ustraightstroke-cy;
+    sub Ha-cy A-cy by Ha-cy_A-cy;
+    sub Che-cy Ie-cy by Che-cy_Ie-cy;
+} dlig;
+
+feature liga {
+    lookupflag IgnoreMarks;
+    sub f f i by f_f_i;
+    sub f f l by f_f_l;
+    sub f i by f_i;
+    sub f l by f_l;
+} liga;
+
+feature ss01 {
+    featureNames {
+        name "Text Version";
+        name 3 1 0x0419 "Текстовый вариант";
+    };
+    sub a by a.ss01;
+    sub c by c.ss01;
+    sub d by d.ss01;
+    sub e by e.ss01;
+    sub g by g.ss01;
+    sub agrave by agrave.ss01;
+    sub aacute by aacute.ss01;
+    sub acircumflex by acircumflex.ss01;
+    sub atilde by atilde.ss01;
+    sub adieresis by adieresis.ss01;
+    sub aring by aring.ss01;
+    sub ccedilla by ccedilla.ss01;
+    sub egrave by egrave.ss01;
+    sub eacute by eacute.ss01;
+    sub ecircumflex by ecircumflex.ss01;
+    sub edieresis by edieresis.ss01;
+    sub amacron by amacron.ss01;
+    sub abreve by abreve.ss01;
+    sub aogonek by aogonek.ss01;
+    sub cacute by cacute.ss01;
+    sub cdotaccent by cdotaccent.ss01;
+    sub ccaron by ccaron.ss01;
+    sub dcaron by dcaron.ss01;
+    sub dcroat by dcroat.ss01;
+    sub emacron by emacron.ss01;
+    sub edotaccent by edotaccent.ss01;
+    sub eogonek by eogonek.ss01;
+    sub ecaron by ecaron.ss01;
+    sub gbreve by gbreve.ss01;
+    sub gdotaccent by gdotaccent.ss01;
+    sub gcommaaccent by gcommaaccent.ss01;
+    sub acaron by acaron.ss01;
+    sub adotaccent by adotaccent.ss01;
+    sub etilde by etilde.ss01;
+    sub a-cy by a-cy.ss01;
+    sub ie-cy by ie-cy.ss01;
+    sub es-cy by es-cy.ss01;
+    sub iegrave-cy by iegrave-cy.ss01;
+    sub io-cy by io-cy.ss01;
+    sub esdescender-cy by esdescender-cy.ss01;
+    sub abreve-cy by abreve-cy.ss01;
+    sub adieresis-cy by adieresis-cy.ss01;
+    sub iebreve-cy by iebreve-cy.ss01;
+} ss01;
+
+feature ss07 {
+    featureNames {
+        name "Printed Cyrillic de";
+        name 3 1 0x0419 "Печатная д";
+    };
+    sub de-cy by de-cy.ss07;
+} ss07;
+
+lookup yield_ka_pe {
+    lookupflag IgnoreMarks;
+    sub ka-cy by ka-cy.short;
+    sub ka-cy.ss11 by ka-cy.short.ss11;
+    sub pe-cy by pe-cy.flag;
+    sub kadescender-cy by kadescender-cy.context;
+    sub kadescender-cy.ss11 by kadescender-cy.context.ss11;
+} yield_ka_pe;
+
+feature calt {
+    script cyrl;
+    language MKD exclude_dflt;
+    lookup serbian_neighbours {
+        lookupflag IgnoreMarks;
+        sub pe-cy' lookup yield_ka_pe [@foot @foot_upright];
+        sub [ka-cy kadescender-cy ka-cy.ss11 kadescender-cy.ss11]' lookup yield_ka_pe @upright_neighbours;
+    } serbian_neighbours;
+    language SRB exclude_dflt;
+    lookup serbian_neighbours;
+} calt;
+
+lookup yield_foot {
+    lookupflag IgnoreMarks;
+    sub Ka-cy by Ka-cy.flag;
+    sub ka-cy by ka-cy.flag;
+    sub ka-cy.short by ka-cy.short.flag;
+    sub ka-cy.ss11 by ka-cy.flag.ss11;
+    sub ka-cy.short.ss11 by ka-cy.short.flag.ss11;
+    sub en-cy by en-cy.flat;
+} yield_foot;
+
+feature calt {
+    script cyrl;
+    language dflt;
+    lookup ka_before_foot {
+        lookupflag IgnoreMarks;
+        sub [Ka-cy ka-cy ka-cy.short ka-cy.ss11 ka-cy.short.ss11]' lookup yield_foot [@foot @foot_upright te-cy];
+        sub en-cy' lookup yield_foot @open_below;
+    } ka_before_foot;
+    language BGR;
+} calt;
+
+feature locl {
+    script cyrl;
+    language BGR;
+    lookup locl_bulgarian_te {
+        sub te-cy by te-cy.ss08;
+    } locl_bulgarian_te;
+} locl;
+
+feature ss09 {
+    featureNames {
+        name "Previous tail style";
+        name 3 1 0x0419 "Прежние хвосты";
+    };
+    sub Tse-cy by Tse-cy.tail_old;
+    sub Shcha-cy by Shcha-cy.tail_old;
+    sub tse-cy by tse-cy.tail_old;
+    sub shcha-cy by shcha-cy.tail_old;
+    sub Kadescender-cy by Kadescender-cy.tail_old;
+    sub kadescender-cy by kadescender-cy.tail_old;
+    sub kadescender-cy.alternate by kadescender-cy.alternate.tail_old;
+    sub kadescender-cy.context by kadescender-cy.context.tail_old;
+    sub Endescender-cy by Endescender-cy.tail_old;
+    sub endescender-cy by endescender-cy.tail_old;
+} ss09;
+
+feature ccmp {
+    lookup grave_ii_apart {
+        sub Iigrave-cy by Ii-cy gravecomb;
+        sub iigrave-cy by ii-cy gravecomb;
+    } grave_ii_apart;
+} ccmp;
+
+feature ss11 {
+    featureNames {
+        name "Upright Cyrillic forms";
+        name 3 1 0x0419 "Прямые формы";
+    };
+    lookup upright_letters {
+        sub ve-cy by ve-cy.ss11;
+        sub ge-cy by ge-cy.ss11;
+        sub de-cy by de-cy.ss11;
+        sub ii-cy by ii-cy.ss11;
+        sub iishort-cy by iishort-cy.ss11;
+        sub ka-cy by ka-cy.ss11;
+        sub ka-cy.short by ka-cy.short.ss11;
+        sub ka-cy.flag by ka-cy.flag.ss11;
+        sub ka-cy.short.flag by ka-cy.short.flag.ss11;
+        sub el-cy by el-cy.ss11;
+        sub en-cy by en-cy.ss11;
+        sub en-cy.flat by en-cy.ss11;
+        sub pe-cy by pe-cy.ss11;
+        sub pe-cy.flag by pe-cy.ss11;
+        sub te-cy.ss08 by te-cy;
+        sub tse-cy by tse-cy.ss11;
+        sub tse-cy.tail_old by tse-cy.ss11;
+        sub che-cy by che-cy.ss11;
+        sub sha-cy by sha-cy.ss11;
+        sub shcha-cy by shcha-cy.ss11;
+        sub shcha-cy.tail_old by shcha-cy.ss11;
+        sub hardsign-cy by hardsign-cy.ss11;
+        sub yeru-cy by yeru-cy.ss11;
+        sub softsign-cy by softsign-cy.ss11;
+        sub yu-cy by yu-cy.ss11;
+        sub ya-cy by ya-cy.ss11;
+        sub gje-cy by gje-cy.ss11;
+        sub lje-cy by lje-cy.ss11;
+        sub nje-cy by nje-cy.ss11;
+        sub kje-cy by kje-cy.ss11;
+        sub dzhe-cy by dzhe-cy.ss11;
+        sub yat-cy by yat-cy.ss11;
+        sub geupturn-cy by geupturn-cy.ss11;
+        sub gestroke-cy by gestroke-cy.ss11;
+        sub gemiddlehook-cy by gemiddlehook-cy.ss11;
+        sub kadescender-cy by kadescender-cy.ss11;
+        sub kadescender-cy.alternate by kadescender-cy.alternate.ss11;
+        sub kadescender-cy.context by kadescender-cy.context.ss11;
+        sub kadescender-cy.tail_old by kadescender-cy.tail_old.ss11;
+        sub kadescender-cy.alternate.tail_old by kadescender-cy.alternate.tail_old.ss11;
+        sub kadescender-cy.context.tail_old by kadescender-cy.context.tail_old.ss11;
+        sub kaverticalstroke-cy by kaverticalstroke-cy.ss11;
+        sub kabashkir-cy by kabashkir-cy.ss11;
+        sub endescender-cy by endescender-cy.ss11;
+        sub endescender-cy.tail_old by endescender-cy.ss11;
+        sub enge-cy by enge-cy.ss11;
+        sub chedescender-cy by chedescender-cy.ss11;
+        sub cheverticalstroke-cy by cheverticalstroke-cy.ss11;
+        sub kahook-cy by kahook-cy.ss11;
+        sub eltail-cy by eltail-cy.ss11;
+        sub enhook-cy by enhook-cy.ss11;
+        sub chekhakassian-cy by chekhakassian-cy.ss11;
+        sub imacron-cy by imacron-cy.ss11;
+        sub idieresis-cy by idieresis-cy.ss11;
+        sub chedieresis-cy by chedieresis-cy.ss11;
+        sub gedescender-cy by gedescender-cy.ss11;
+        sub yerudieresis-cy by yerudieresis-cy.ss11;
+        sub elhook-cy by elhook-cy.ss11;
+    } upright_letters;
+} ss11;
+
+feature locl {
+    script cyrl;
+    language MKD;
+    lookup upright_letters;
+    language SRB;
+    lookup upright_letters;
+    lookup locl_serbian_be {
+        sub be-cy by be-cy.srb;
+    } locl_serbian_be;
+} locl;
+
+@figures = [zero one two three four five six seven eight nine];
+@figures_tabular = [zero.tnum one.tnum two.tnum three.tnum four.tnum five.tnum six.tnum seven.tnum eight.tnum nine.tnum];
+@figures_all = [@figures @figures_tabular];
+@superiors = [zerosuperior onesuperior twosuperior threesuperior foursuperior fivesuperior sixsuperior sevensuperior eightsuperior ninesuperior];
+@numerators = @superiors;
+@denominators = [zero.dnom one.dnom two.dnom three.dnom four.dnom five.dnom six.dnom seven.dnom eight.dnom nine.dnom];
+@inferiors = [zeroinferior oneinferior twoinferior threeinferior fourinferior fiveinferior sixinferior seveninferior eightinferior nineinferior];
+
+feature tnum {
+    sub @figures by @figures_tabular;
+} tnum;
+
+feature numr {
+    lookup figures_to_superiors {
+        sub @figures by @superiors;
+        sub @figures_tabular by @superiors;
+    } figures_to_superiors;
+} numr;
+
+feature sups {
+    lookup figures_to_superiors;
+} sups;
+
+feature dnom {
+    lookup figures_to_denominators {
+        sub @figures by @denominators;
+        sub @figures_tabular by @denominators;
+    } figures_to_denominators;
+} dnom;
+
+feature sinf {
+    lookup figures_to_inferiors {
+        sub @figures by @inferiors;
+        sub @figures_tabular by @inferiors;
+    } figures_to_inferiors;
+} sinf;
+
+feature subs {
+    lookup figures_to_inferiors;
+} subs;
+
+lookup slash_to_fraction {
+    sub slash by fraction;
+} slash_to_fraction;
+
+feature frac {
+    lookup frac_numerators {
+        sub @figures_all' lookup figures_to_superiors [slash fraction];
+        sub @figures_all' lookup figures_to_superiors @figures_all [slash fraction];
+        sub @figures_all' lookup figures_to_superiors @figures_all @figures_all [slash fraction];
+        sub @figures_all' lookup figures_to_superiors @figures_all @figures_all @figures_all [slash fraction];
+        sub @figures_all' lookup figures_to_superiors @figures_all @figures_all @figures_all @figures_all [slash fraction];
+        sub @figures_all' lookup figures_to_superiors @figures_all @figures_all @figures_all @figures_all @figures_all [slash fraction];
+    } frac_numerators;
+    lookup frac_slash {
+        sub @superiors slash' lookup slash_to_fraction @figures_all;
+    } frac_slash;
+    lookup frac_denominators {
+        sub [fraction @denominators] @figures_all' lookup figures_to_denominators;
+    } frac_denominators;
+} frac;
+
+lookup tuck_u {
+    sub u-cy by u-cy.tuck;
+    sub ushort-cy by ushort-cy.tuck;
+    sub umacron-cy by umacron-cy.tuck;
+    sub udieresis-cy by udieresis-cy.tuck;
+    sub uhungarumlaut-cy by uhungarumlaut-cy.tuck;
+} tuck_u;
+
+feature calt {
+    script cyrl;
+    language dflt;
+    lookup u_after_tail {
+        lookupflag IgnoreMarks;
+        sub @tail_right [u-cy ushort-cy umacron-cy udieresis-cy uhungarumlaut-cy]' lookup tuck_u;
+    } u_after_tail;
+    language BGR;
+    language MKD exclude_dflt;
+    lookup ka_before_foot;
+    lookup u_after_tail;
+    language SRB exclude_dflt;
+    lookup ka_before_foot;
+    lookup u_after_tail;
+} calt;
+
+feature ss08 {
+    featureNames {
+        name "Three-legged Cyrillic te";
+        name 3 1 0x0419 "Трёхногая т";
+    };
+    sub te-cy by te-cy.ss08;
+} ss08;
+
+lookup yield_entry {
+    sub zhe-cy by zhe-cy.entry;
+    sub ii-cy by ii-cy.entry;
+    sub iishort-cy by iishort-cy.entry;
+    sub em-cy by em-cy.entry;
+    sub u-cy by u-cy.entry;
+    sub u-cy.tuck by u-cy.tuck.entry;
+    sub ha-cy by ha-cy.entry;
+    sub tse-cy by tse-cy.entry;
+    sub tse-cy.tail_old by tse-cy.tail_old.entry;
+    sub che-cy by che-cy.entry;
+    sub sha-cy by sha-cy.entry;
+    sub shcha-cy by shcha-cy.entry;
+    sub shcha-cy.tail_old by shcha-cy.tail_old.entry;
+    sub iigrave-cy by iigrave-cy.entry;
+    sub ushort-cy by ushort-cy.entry;
+    sub ushort-cy.tuck by ushort-cy.tuck.entry;
+    sub dzhe-cy by dzhe-cy.entry;
+    sub zhedescender-cy by zhedescender-cy.entry;
+    sub ustraight-cy by ustraight-cy.entry;
+    sub ustraightstroke-cy by ustraightstroke-cy.entry;
+    sub hadescender-cy by hadescender-cy.entry;
+    sub chedescender-cy by chedescender-cy.entry;
+    sub cheverticalstroke-cy by cheverticalstroke-cy.entry;
+    sub zhebreve-cy by zhebreve-cy.entry;
+    sub chekhakassian-cy by chekhakassian-cy.entry;
+    sub zhedieresis-cy by zhedieresis-cy.entry;
+    sub imacron-cy by imacron-cy.entry;
+    sub idieresis-cy by idieresis-cy.entry;
+    sub umacron-cy by umacron-cy.entry;
+    sub umacron-cy.tuck by umacron-cy.tuck.entry;
+    sub udieresis-cy by udieresis-cy.entry;
+    sub udieresis-cy.tuck by udieresis-cy.tuck.entry;
+    sub uhungarumlaut-cy by uhungarumlaut-cy.entry;
+    sub uhungarumlaut-cy.tuck by uhungarumlaut-cy.tuck.entry;
+    sub chedieresis-cy by chedieresis-cy.entry;
+} yield_entry;
+
+lookup yield_foot_wide {
+    sub Kje-cy by Kje-cy.flag;
+    sub Zhe-cy by Zhe-cy.flag;
+    sub Ha-cy by Ha-cy.flag;
+    sub zhe-cy by zhe-cy.flag;
+    sub zhe-cy.entry by zhe-cy.entry.flag;
+    sub el-cy by el-cy.flag;
+    sub em-cy by em-cy.flag;
+    sub em-cy.entry by em-cy.entry.flag;
+    sub ha-cy by ha-cy.flag;
+    sub ha-cy.entry by ha-cy.entry.flag;
+    sub kje-cy by kje-cy.flag;
+    sub Kaverticalstroke-cy by Kaverticalstroke-cy.flag;
+    sub kaverticalstroke-cy by kaverticalstroke-cy.flag;
+    sub Kabashkir-cy by Kabashkir-cy.flag;
+    sub kabashkir-cy by kabashkir-cy.flag;
+    sub shha-cy by shha-cy.flag;
+    sub Zhebreve-cy by Zhebreve-cy.flag;
+    sub zhebreve-cy by zhebreve-cy.flag;
+    sub zhebreve-cy.entry by zhebreve-cy.entry.flag;
+    sub Zhedieresis-cy by Zhedieresis-cy.flag;
+    sub zhedieresis-cy by zhedieresis-cy.flag;
+    sub zhedieresis-cy.entry by zhedieresis-cy.entry.flag;
+} yield_foot_wide;
+
+feature calt {
+    script cyrl;
+    language dflt;
+    lookup entry_after_arm {
+        lookupflag IgnoreMarks;
+        sub @arm_right [zhe-cy ii-cy iishort-cy em-cy u-cy u-cy.tuck ha-cy tse-cy tse-cy.tail_old che-cy sha-cy shcha-cy shcha-cy.tail_old iigrave-cy ushort-cy ushort-cy.tuck dzhe-cy zhedescender-cy ustraight-cy ustraightstroke-cy hadescender-cy chedescender-cy cheverticalstroke-cy zhebreve-cy chekhakassian-cy zhedieresis-cy imacron-cy idieresis-cy umacron-cy umacron-cy.tuck udieresis-cy udieresis-cy.tuck uhungarumlaut-cy uhungarumlaut-cy.tuck chedieresis-cy]' lookup yield_entry;
+    } entry_after_arm;
+    lookup foot_before_foot {
+        lookupflag IgnoreMarks;
+        sub [Kje-cy Zhe-cy Ha-cy zhe-cy zhe-cy.entry el-cy em-cy em-cy.entry ha-cy ha-cy.entry kje-cy Kaverticalstroke-cy kaverticalstroke-cy Kabashkir-cy kabashkir-cy shha-cy Zhebreve-cy zhebreve-cy zhebreve-cy.entry Zhedieresis-cy zhedieresis-cy zhedieresis-cy.entry]' lookup yield_foot_wide [@foot @foot_yielding];
+        sub [Kje-cy Zhe-cy Ha-cy kje-cy Kaverticalstroke-cy kaverticalstroke-cy Kabashkir-cy kabashkir-cy Zhebreve-cy Zhedieresis-cy]' lookup yield_foot_wide te-cy;
+    } foot_before_foot;
+    language BGR;
+} calt;
+
+feature ss11 {
+    lookup restore_entry {
+        sub Kje-cy.flag by Kje-cy;
+        sub Zhe-cy.flag by Zhe-cy;
+        sub Ha-cy.flag by Ha-cy;
+        sub zhe-cy.entry by zhe-cy;
+        sub zhe-cy.flag by zhe-cy;
+        sub zhe-cy.entry.flag by zhe-cy;
+        sub ii-cy.entry by ii-cy;
+        sub iishort-cy.entry by iishort-cy;
+        sub el-cy.flag by el-cy;
+        sub em-cy.entry by em-cy;
+        sub em-cy.flag by em-cy;
+        sub em-cy.entry.flag by em-cy;
+        sub u-cy.entry by u-cy;
+        sub u-cy.tuck.entry by u-cy.tuck;
+        sub ha-cy.entry by ha-cy;
+        sub ha-cy.flag by ha-cy;
+        sub ha-cy.entry.flag by ha-cy;
+        sub tse-cy.entry by tse-cy;
+        sub tse-cy.tail_old.entry by tse-cy.tail_old;
+        sub che-cy.entry by che-cy;
+        sub sha-cy.entry by sha-cy;
+        sub shcha-cy.entry by shcha-cy;
+        sub shcha-cy.tail_old.entry by shcha-cy.tail_old;
+        sub kje-cy.flag by kje-cy;
+        sub iigrave-cy.entry by iigrave-cy;
+        sub ushort-cy.entry by ushort-cy;
+        sub ushort-cy.tuck.entry by ushort-cy.tuck;
+        sub dzhe-cy.entry by dzhe-cy;
+        sub zhedescender-cy.entry by zhedescender-cy;
+        sub Kaverticalstroke-cy.flag by Kaverticalstroke-cy;
+        sub kaverticalstroke-cy.flag by kaverticalstroke-cy;
+        sub Kabashkir-cy.flag by Kabashkir-cy;
+        sub kabashkir-cy.flag by kabashkir-cy;
+        sub ustraight-cy.entry by ustraight-cy;
+        sub ustraightstroke-cy.entry by ustraightstroke-cy;
+        sub hadescender-cy.entry by hadescender-cy;
+        sub chedescender-cy.entry by chedescender-cy;
+        sub cheverticalstroke-cy.entry by cheverticalstroke-cy;
+        sub shha-cy.flag by shha-cy;
+        sub Zhebreve-cy.flag by Zhebreve-cy;
+        sub zhebreve-cy.entry by zhebreve-cy;
+        sub zhebreve-cy.flag by zhebreve-cy;
+        sub zhebreve-cy.entry.flag by zhebreve-cy;
+        sub chekhakassian-cy.entry by chekhakassian-cy;
+        sub Zhedieresis-cy.flag by Zhedieresis-cy;
+        sub zhedieresis-cy.entry by zhedieresis-cy;
+        sub zhedieresis-cy.flag by zhedieresis-cy;
+        sub zhedieresis-cy.entry.flag by zhedieresis-cy;
+        sub imacron-cy.entry by imacron-cy;
+        sub idieresis-cy.entry by idieresis-cy;
+        sub umacron-cy.entry by umacron-cy;
+        sub umacron-cy.tuck.entry by umacron-cy.tuck;
+        sub udieresis-cy.entry by udieresis-cy;
+        sub udieresis-cy.tuck.entry by udieresis-cy.tuck;
+        sub uhungarumlaut-cy.entry by uhungarumlaut-cy;
+        sub uhungarumlaut-cy.tuck.entry by uhungarumlaut-cy.tuck;
+        sub chedieresis-cy.entry by chedieresis-cy;
+    } restore_entry;
+} ss11;
+
+lookup shorten_arm_ka {
+    sub ka-cy by ka-cy.short;
+    sub ka-cy.flag by ka-cy.short.flag;
+    sub kje-cy by kje-cy.short;
+    sub kje-cy.flag by kje-cy.short.flag;
+    sub kadescender-cy by kadescender-cy.context;
+    sub kadescender-cy.tail_old by kadescender-cy.context.tail_old;
+    sub kaverticalstroke-cy by kaverticalstroke-cy.short;
+    sub kaverticalstroke-cy.flag by kaverticalstroke-cy.short.flag;
+    sub kabashkir-cy by kabashkir-cy.short;
+    sub kabashkir-cy.flag by kabashkir-cy.short.flag;
+} shorten_arm_ka;
+
+lookup shorten_arm {
+    sub zhe-cy by zhe-cy.short;
+    sub zhe-cy.entry by zhe-cy.entry.short;
+    sub zhe-cy.flag by zhe-cy.flag.short;
+    sub zhe-cy.entry.flag by zhe-cy.entry.flag.short;
+    sub u-cy by u-cy.short;
+    sub u-cy.tuck by u-cy.tuck.short;
+    sub u-cy.entry by u-cy.entry.short;
+    sub u-cy.tuck.entry by u-cy.tuck.entry.short;
+    sub ha-cy by ha-cy.short;
+    sub ha-cy.entry by ha-cy.entry.short;
+    sub ha-cy.flag by ha-cy.flag.short;
+    sub ha-cy.entry.flag by ha-cy.entry.flag.short;
+    sub ushort-cy by ushort-cy.short;
+    sub ushort-cy.tuck by ushort-cy.tuck.short;
+    sub ushort-cy.entry by ushort-cy.entry.short;
+    sub ushort-cy.tuck.entry by ushort-cy.tuck.entry.short;
+    sub zhedescender-cy by zhedescender-cy.short;
+    sub zhedescender-cy.entry by zhedescender-cy.entry.short;
+    sub ustraight-cy by ustraight-cy.short;
+    sub ustraight-cy.entry by ustraight-cy.entry.short;
+    sub ustraightstroke-cy by ustraightstroke-cy.short;
+    sub ustraightstroke-cy.entry by ustraightstroke-cy.entry.short;
+    sub hadescender-cy by hadescender-cy.short;
+    sub hadescender-cy.entry by hadescender-cy.entry.short;
+    sub zhebreve-cy by zhebreve-cy.short;
+    sub zhebreve-cy.entry by zhebreve-cy.entry.short;
+    sub zhebreve-cy.flag by zhebreve-cy.flag.short;
+    sub zhebreve-cy.entry.flag by zhebreve-cy.entry.flag.short;
+    sub zhedieresis-cy by zhedieresis-cy.short;
+    sub zhedieresis-cy.entry by zhedieresis-cy.entry.short;
+    sub zhedieresis-cy.flag by zhedieresis-cy.flag.short;
+    sub zhedieresis-cy.entry.flag by zhedieresis-cy.entry.flag.short;
+    sub umacron-cy by umacron-cy.short;
+    sub umacron-cy.tuck by umacron-cy.tuck.short;
+    sub umacron-cy.entry by umacron-cy.entry.short;
+    sub umacron-cy.tuck.entry by umacron-cy.tuck.entry.short;
+    sub udieresis-cy by udieresis-cy.short;
+    sub udieresis-cy.tuck by udieresis-cy.tuck.short;
+    sub udieresis-cy.entry by udieresis-cy.entry.short;
+    sub udieresis-cy.tuck.entry by udieresis-cy.tuck.entry.short;
+    sub uhungarumlaut-cy by uhungarumlaut-cy.short;
+    sub uhungarumlaut-cy.tuck by uhungarumlaut-cy.tuck.short;
+    sub uhungarumlaut-cy.entry by uhungarumlaut-cy.entry.short;
+    sub uhungarumlaut-cy.tuck.entry by uhungarumlaut-cy.tuck.entry.short;
+} shorten_arm;
+
+lookup te_short_tight {
+    sub te-cy by te-cy.short.tight;
+} te_short_tight;
+
+lookup te_short {
+    sub te-cy by te-cy.short;
+} te_short;
+
+lookup te_tight {
+    sub te-cy by te-cy.tight;
+} te_tight;
+
+feature calt {
+    script cyrl;
+    language dflt;
+    lookup pe_before_foot {
+        lookupflag IgnoreMarks;
+        sub pe-cy' lookup yield_ka_pe [@foot @foot_upright @foot_yielding];
+    } pe_before_foot;
+    lookup ka_before_roof {
+        lookupflag IgnoreMarks;
+        sub [ka-cy ka-cy.flag kje-cy kje-cy.flag kadescender-cy kadescender-cy.tail_old kaverticalstroke-cy kaverticalstroke-cy.flag kabashkir-cy kabashkir-cy.flag]' lookup shorten_arm_ka [be-cy @roof];
+    } ka_before_roof;
+    lookup arm_before_roof {
+        lookupflag IgnoreMarks;
+        sub [zhe-cy zhe-cy.entry zhe-cy.flag zhe-cy.entry.flag u-cy u-cy.tuck u-cy.entry u-cy.tuck.entry ha-cy ha-cy.entry ha-cy.flag ha-cy.entry.flag ushort-cy ushort-cy.tuck ushort-cy.entry ushort-cy.tuck.entry zhedescender-cy zhedescender-cy.entry ustraight-cy ustraight-cy.entry ustraightstroke-cy ustraightstroke-cy.entry hadescender-cy hadescender-cy.entry zhebreve-cy zhebreve-cy.entry zhebreve-cy.flag zhebreve-cy.entry.flag zhedieresis-cy zhedieresis-cy.entry zhedieresis-cy.flag zhedieresis-cy.entry.flag umacron-cy umacron-cy.tuck umacron-cy.entry umacron-cy.tuck.entry udieresis-cy udieresis-cy.tuck udieresis-cy.entry udieresis-cy.tuck.entry uhungarumlaut-cy uhungarumlaut-cy.tuck uhungarumlaut-cy.entry uhungarumlaut-cy.tuck.entry]' lookup shorten_arm @roof;
+    } arm_before_roof;
+    lookup double_te {
+        lookupflag IgnoreMarks;
+        sub @te te-cy' lookup te_short_tight @roof;
+        sub te-cy' lookup te_short @roof;
+        sub @te te-cy' lookup te_tight;
+    } double_te;
+    language BGR;
+} calt;
+
+lookup shorten_arm_ka_upright {
+    sub ka-cy.ss11 by ka-cy.short.ss11;
+    sub ka-cy.flag.ss11 by ka-cy.short.flag.ss11;
+    sub kadescender-cy.ss11 by kadescender-cy.context.ss11;
+    sub kadescender-cy.tail_old.ss11 by kadescender-cy.context.tail_old.ss11;
+} shorten_arm_ka_upright;
+
+feature ss11 {
+    lookup restore_arm {
+        sub zhe-cy.short by zhe-cy;
+        sub zhe-cy.entry.short by zhe-cy;
+        sub zhe-cy.flag.short by zhe-cy;
+        sub zhe-cy.entry.flag.short by zhe-cy;
+        sub el-cy.tight by el-cy;
+        sub el-cy.tight.flag by el-cy;
+        sub te-cy.short by te-cy;
+        sub te-cy.tight by te-cy;
+        sub te-cy.short.tight by te-cy;
+        sub u-cy.short by u-cy;
+        sub u-cy.entry.short by u-cy;
+        sub u-cy.tuck.short by u-cy.tuck;
+        sub u-cy.tuck.entry.short by u-cy.tuck;
+        sub ha-cy.short by ha-cy;
+        sub ha-cy.entry.short by ha-cy;
+        sub ha-cy.flag.short by ha-cy;
+        sub ha-cy.entry.flag.short by ha-cy;
+        sub kje-cy.short by kje-cy;
+        sub kje-cy.short.flag by kje-cy;
+        sub ushort-cy.short by ushort-cy;
+        sub ushort-cy.entry.short by ushort-cy;
+        sub ushort-cy.tuck.short by ushort-cy.tuck;
+        sub ushort-cy.tuck.entry.short by ushort-cy.tuck;
+        sub zhedescender-cy.short by zhedescender-cy;
+        sub zhedescender-cy.entry.short by zhedescender-cy;
+        sub kaverticalstroke-cy.short by kaverticalstroke-cy;
+        sub kaverticalstroke-cy.short.flag by kaverticalstroke-cy;
+        sub kabashkir-cy.short by kabashkir-cy;
+        sub kabashkir-cy.short.flag by kabashkir-cy;
+        sub ustraight-cy.short by ustraight-cy;
+        sub ustraight-cy.entry.short by ustraight-cy;
+        sub ustraightstroke-cy.short by ustraightstroke-cy;
+        sub ustraightstroke-cy.entry.short by ustraightstroke-cy;
+        sub hadescender-cy.short by hadescender-cy;
+        sub hadescender-cy.entry.short by hadescender-cy;
+        sub zhebreve-cy.short by zhebreve-cy;
+        sub zhebreve-cy.entry.short by zhebreve-cy;
+        sub zhebreve-cy.flag.short by zhebreve-cy;
+        sub zhebreve-cy.entry.flag.short by zhebreve-cy;
+        sub zhedieresis-cy.short by zhedieresis-cy;
+        sub zhedieresis-cy.entry.short by zhedieresis-cy;
+        sub zhedieresis-cy.flag.short by zhedieresis-cy;
+        sub zhedieresis-cy.entry.flag.short by zhedieresis-cy;
+        sub umacron-cy.short by umacron-cy;
+        sub umacron-cy.entry.short by umacron-cy;
+        sub umacron-cy.tuck.short by umacron-cy.tuck;
+        sub umacron-cy.tuck.entry.short by umacron-cy.tuck;
+        sub udieresis-cy.short by udieresis-cy;
+        sub udieresis-cy.entry.short by udieresis-cy;
+        sub udieresis-cy.tuck.short by udieresis-cy.tuck;
+        sub udieresis-cy.tuck.entry.short by udieresis-cy.tuck;
+        sub uhungarumlaut-cy.short by uhungarumlaut-cy;
+        sub uhungarumlaut-cy.entry.short by uhungarumlaut-cy;
+        sub uhungarumlaut-cy.tuck.short by uhungarumlaut-cy.tuck;
+        sub uhungarumlaut-cy.tuck.entry.short by uhungarumlaut-cy.tuck;
+    } restore_arm;
+    lookup ka_upright_neighbours {
+        lookupflag IgnoreMarks;
+        sub [ka-cy.ss11 ka-cy.flag.ss11 kadescender-cy.ss11 kadescender-cy.tail_old.ss11]' lookup shorten_arm_ka_upright @upright_neighbours;
+    } ka_upright_neighbours;
+} ss11;
+
+lookup tight_el {
+    sub el-cy by el-cy.tight;
+    sub el-cy.flag by el-cy.tight.flag;
+} tight_el;
+
+lookup long_foot {
+    sub ii-cy by ii-cy.long;
+    sub ii-cy.entry by ii-cy.entry.long;
+    sub iishort-cy by iishort-cy.long;
+    sub iishort-cy.entry by iishort-cy.entry.long;
+    sub el-cy.flag by el-cy.flag.long;
+    sub el-cy.tight.flag by el-cy.tight.flag.long;
+    sub em-cy.flag by em-cy.flag.long;
+    sub em-cy.entry.flag by em-cy.entry.flag.long;
+    sub en-cy by en-cy.long;
+    sub pe-cy.flag by pe-cy.flag.long;
+    sub tse-cy by tse-cy.long;
+    sub tse-cy.entry by tse-cy.entry.long;
+    sub che-cy by che-cy.long;
+    sub che-cy.entry by che-cy.entry.long;
+    sub sha-cy by sha-cy.long;
+    sub sha-cy.entry by sha-cy.entry.long;
+    sub shcha-cy by shcha-cy.long;
+    sub shcha-cy.entry by shcha-cy.entry.long;
+    sub yeru-cy by yeru-cy.long;
+    sub iigrave-cy by iigrave-cy.long;
+    sub iigrave-cy.entry by iigrave-cy.entry.long;
+    sub dzhe-cy by dzhe-cy.long;
+    sub dzhe-cy.entry by dzhe-cy.entry.long;
+    sub endescender-cy by endescender-cy.long;
+    sub chedescender-cy by chedescender-cy.long;
+    sub chedescender-cy.entry by chedescender-cy.entry.long;
+    sub cheverticalstroke-cy by cheverticalstroke-cy.long;
+    sub cheverticalstroke-cy.entry by cheverticalstroke-cy.entry.long;
+    sub shha-cy.flag by shha-cy.flag.long;
+    sub imacron-cy by imacron-cy.long;
+    sub imacron-cy.entry by imacron-cy.entry.long;
+    sub idieresis-cy by idieresis-cy.long;
+    sub idieresis-cy.entry by idieresis-cy.entry.long;
+    sub chedieresis-cy by chedieresis-cy.long;
+    sub chedieresis-cy.entry by chedieresis-cy.entry.long;
+    sub yerudieresis-cy by yerudieresis-cy.long;
+} long_foot;
+
+feature calt {
+    script cyrl;
+    language dflt;
+    lookup el_after_open {
+        lookupflag IgnoreMarks;
+        sub @before_el [el-cy el-cy.flag]' lookup tight_el;
+    } el_after_open;
+    lookup long_foot_before_foot {
+        lookupflag IgnoreMarks;
+        sub [ii-cy ii-cy.entry iishort-cy iishort-cy.entry el-cy.flag el-cy.tight.flag em-cy.flag em-cy.entry.flag en-cy pe-cy.flag tse-cy tse-cy.entry che-cy che-cy.entry sha-cy sha-cy.entry shcha-cy shcha-cy.entry yeru-cy iigrave-cy iigrave-cy.entry dzhe-cy dzhe-cy.entry endescender-cy chedescender-cy chedescender-cy.entry cheverticalstroke-cy cheverticalstroke-cy.entry shha-cy.flag chekhakassian-cy chekhakassian-cy.entry imacron-cy imacron-cy.entry idieresis-cy idieresis-cy.entry chedieresis-cy chedieresis-cy.entry yerudieresis-cy]' lookup long_foot @foot_after_long;
+    } long_foot_before_foot;
+    language BGR;
+} calt;
+
+feature ss11 {
+    lookup restore_foot {
+        sub ii-cy.long by ii-cy;
+        sub ii-cy.entry.long by ii-cy.entry;
+        sub iishort-cy.long by iishort-cy;
+        sub iishort-cy.entry.long by iishort-cy.entry;
+        sub el-cy.flag.long by el-cy.flag;
+        sub el-cy.tight.flag.long by el-cy.tight.flag;
+        sub em-cy.flag.long by em-cy.flag;
+        sub em-cy.entry.flag.long by em-cy.entry.flag;
+        sub en-cy.long by en-cy;
+        sub pe-cy.flag.long by pe-cy.flag;
+        sub tse-cy.long by tse-cy;
+        sub tse-cy.entry.long by tse-cy.entry;
+        sub che-cy.long by che-cy;
+        sub che-cy.entry.long by che-cy.entry;
+        sub sha-cy.long by sha-cy;
+        sub sha-cy.entry.long by sha-cy.entry;
+        sub shcha-cy.long by shcha-cy;
+        sub shcha-cy.entry.long by shcha-cy.entry;
+        sub yeru-cy.long by yeru-cy;
+        sub iigrave-cy.long by iigrave-cy;
+        sub iigrave-cy.entry.long by iigrave-cy.entry;
+        sub dzhe-cy.long by dzhe-cy;
+        sub dzhe-cy.entry.long by dzhe-cy.entry;
+        sub endescender-cy.long by endescender-cy;
+        sub chedescender-cy.long by chedescender-cy;
+        sub chedescender-cy.entry.long by chedescender-cy.entry;
+        sub cheverticalstroke-cy.long by cheverticalstroke-cy;
+        sub cheverticalstroke-cy.entry.long by cheverticalstroke-cy.entry;
+        sub shha-cy.flag.long by shha-cy.flag;
+        sub imacron-cy.long by imacron-cy;
+        sub imacron-cy.entry.long by imacron-cy.entry;
+        sub idieresis-cy.long by idieresis-cy;
+        sub idieresis-cy.entry.long by idieresis-cy.entry;
+        sub chedieresis-cy.long by chedieresis-cy;
+        sub chedieresis-cy.entry.long by chedieresis-cy.entry;
+        sub yerudieresis-cy.long by yerudieresis-cy;
+    } restore_foot;
+} ss11;
+
+feature kern {
+    # Automatic Code
+    script cyrl;
+    language dflt;
+    lookup kern_shared_letters {
+        lookupflag IgnoreMarks;
+        pos seven quotedblleft 30;
+        enum pos [quotedblleft quoteleft] [comma ellipsis period] -70;
+    } kern_shared_letters;
+    language BGR;
+    language MKD;
+    language SRB;
+} kern;

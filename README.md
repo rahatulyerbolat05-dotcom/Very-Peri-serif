@@ -106,6 +106,8 @@ For 1.128, `make family` reproduces both styles from the SHA-pinned masters in
 the download link at 1.117.
 Steps and checks: [font/README.md](font/README.md).
 
+Editable sources (UFO, designspace) and how to open and build them: [sources/README.md](sources/README.md).
+
 ## Changelog
 
 - 30.12.2026: family 1.128, м л ч of the Regular as dark in a word as the native m v u; the Italic unchanged.

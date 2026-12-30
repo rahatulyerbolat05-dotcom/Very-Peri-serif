@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="udieresis-cy.tuck.short" format="2">
+  <advance width="430"/>
+  <anchor x="218" y="706" name="top"/>
+  <anchor x="218" y="0" name="bottom"/>
+  <outline>
+    <component base="u-cy.tuck.short" xOffset="3"/>
+    <component base="dieresiscomb" xOffset="13"/>
+  </outline>
+</glyph>

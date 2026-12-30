@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Iigrave-cy" format="2">
+  <advance width="548"/>
+  <unicode hex="040D"/>
+  <anchor x="277" y="950" name="top"/>
+  <anchor x="277" y="0" name="bottom"/>
+  <anchor x="435" y="0" name="ogonek"/>
+  <outline>
+    <component base="Ii-cy"/>
+    <component base="gravecomb" xOffset="99" yOffset="210"/>
+  </outline>
+</glyph>

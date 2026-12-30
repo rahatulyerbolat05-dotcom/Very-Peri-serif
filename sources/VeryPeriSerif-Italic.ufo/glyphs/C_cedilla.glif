@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Ccedilla" format="2">
+  <advance width="475"/>
+  <unicode hex="00C7"/>
+  <unicode hex="04AA"/>
+  <anchor x="375" y="720" name="top"/>
+  <anchor x="179" y="-215" name="bottom"/>
+  <outline>
+    <component base="C"/>
+    <component base="cedillacomb" xOffset="136.0"/>
+  </outline>
+</glyph>

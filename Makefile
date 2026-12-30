@@ -9,7 +9,7 @@ PY  := python3 -I
 BROWSER ?= 0
 REF := reference/instrument-serif/fonts/ttf/InstrumentSerif-Regular.ttf
 
-.PHONY: all release family italic regular reference quality contour-audit clean
+.PHONY: all release family italic regular reference quality sources contour-audit clean
 
 all: release
 
@@ -52,6 +52,10 @@ quality:
 	$(PY) tools/check_files.py
 	$(PY) tools/check_family.py
 	$(PY) tools/quality_family.py
+
+sources:
+	$(PY) tools/build_sources.py
+	$(PY) tools/check_sources.py
 
 # Published files only: no outline changes, font rebuild or release packaging.
 # A successful scan means complete parsing, not that the candidates are accepted.

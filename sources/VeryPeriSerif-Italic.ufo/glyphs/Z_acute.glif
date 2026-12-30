@@ -1,0 +1,12 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Zacute" format="2">
+  <advance width="427"/>
+  <unicode hex="0179"/>
+  <anchor x="374" y="950" name="top"/>
+  <anchor x="155" y="0" name="bottom"/>
+  <anchor x="238" y="360" name="center"/>
+  <outline>
+    <component base="Z"/>
+    <component base="acutecomb" xOffset="102.0" yOffset="210.0"/>
+  </outline>
+</glyph>

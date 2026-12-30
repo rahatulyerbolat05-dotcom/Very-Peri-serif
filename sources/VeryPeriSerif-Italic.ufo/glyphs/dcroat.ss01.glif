@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="dcroat.ss01" format="2">
+  <advance width="474"/>
+  <anchor x="349" y="740" name="top"/>
+  <anchor x="501" y="740" name="topright"/>
+  <anchor x="178" y="0" name="bottom"/>
+  <anchor x="237" y="255" name="center"/>
+  <outline>
+    <contour>
+      <point x="219" y="578" type="curve" smooth="yes"/>
+      <point x="494" y="578" type="line" smooth="yes"/>
+      <point x="500" y="578"/>
+      <point x="505" y="582"/>
+      <point x="507" y="588" type="curve" smooth="yes"/>
+      <point x="509" y="596" type="line" smooth="yes"/>
+      <point x="510" y="602"/>
+      <point x="507" y="606"/>
+      <point x="501" y="606" type="curve" smooth="yes"/>
+      <point x="226" y="606" type="line" smooth="yes"/>
+      <point x="220" y="606"/>
+      <point x="215" y="602"/>
+      <point x="214" y="596" type="curve" smooth="yes"/>
+      <point x="212" y="588" type="line" smooth="yes"/>
+      <point x="210" y="582"/>
+      <point x="213" y="578"/>
+    </contour>
+    <component base="d"/>
+  </outline>
+</glyph>

@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="esdescender-cy.ss01" format="2">
+  <advance width="340"/>
+  <anchor x="209" y="510" name="top"/>
+  <anchor x="183" y="0" name="bottom"/>
+  <outline>
+    <component base="es-cy.ss01"/>
+    <component base="cedillacomb" xOffset="29"/>
+  </outline>
+</glyph>

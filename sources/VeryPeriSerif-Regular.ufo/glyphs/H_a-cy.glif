@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="Ha-cy" format="2">
+  <advance width="546"/>
+  <unicode hex="0425"/>
+  <anchor x="274" y="720" name="top"/>
+  <anchor x="274" y="0" name="bottom"/>
+  <anchor x="432" y="0" name="ogonek"/>
+  <outline>
+    <component base="X"/>
+  </outline>
+</glyph>

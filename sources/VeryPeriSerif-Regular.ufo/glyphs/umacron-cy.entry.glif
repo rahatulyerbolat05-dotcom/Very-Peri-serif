@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="umacron-cy.entry" format="2">
+  <advance width="450"/>
+  <anchor x="238" y="675" name="top"/>
+  <anchor x="238" y="0" name="bottom"/>
+  <outline>
+    <component base="u-cy.entry" xOffset="5"/>
+    <component base="macroncomb" xOffset="32"/>
+  </outline>
+</glyph>
