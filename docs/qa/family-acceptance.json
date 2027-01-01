@@ -1,10 +1,10 @@
 {
   "fonts": [
     {
-      "file": "build/release/VeryPeriSerif-Regular.ttf",
-      "sha256": "8e2ddee4503fe4a2f19aca86698978ca8c594ba25526c8ef8f3996c7b12e07f5",
+      "file": "build/release/AspapSerif-Regular.ttf",
+      "sha256": "078147ab026a193672977ffcfa4a4c4ff968fb16676d67c6e8b917af61a5c0c7",
       "style": "Regular",
-      "version": "Version 1.128",
+      "version": "Version 1.129",
       "passed": 2090,
       "failed": 0,
       "checks": [
@@ -2138,10 +2138,10 @@
       ]
     },
     {
-      "file": "build/release/VeryPeriSerif-Italic.ttf",
-      "sha256": "62267d55d0db02256465d65a5ad0d750bf0d96bc9e2753926674311890dc92e4",
+      "file": "build/release/AspapSerif-Italic.ttf",
+      "sha256": "91db74c011a9baa8a466d97fad49813de8e1418cfc3e7ccee62cbe90fbd07b2f",
       "style": "Italic",
-      "version": "Version 1.128",
+      "version": "Version 1.129",
       "passed": 3943,
       "failed": 0,
       "checks": [

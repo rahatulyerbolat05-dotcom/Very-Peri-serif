@@ -16,7 +16,7 @@
 [Хвостики и различие прописных У/Ү](../docs/revision-1.009.md).
 [Аудит 12 шрифтов и сравнение вариантов д](../docs/de-reference-audit.md).
 
-- [Устанавливаемый TTF](../fonts/ttf/VeryPeriSerif-Regular.ttf)
+- [Устанавливаемый TTF](../fonts/ttf/AspapSerif-Regular.ttf)
 - [Архив TTF + WOFF2 + лицензия и примеры](../dist/VeryPeriSerif-1.016.zip)
 - [Лист набора готовым шрифтом](../docs/img/regular_release_proof.svg)
 - [Установка, функции OpenType и повторная сборка](../font/README.md)

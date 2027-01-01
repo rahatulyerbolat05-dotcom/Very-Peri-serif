@@ -10,7 +10,7 @@ from author_rule import Rule, deviations
 from italic_rules_measure import polys, runs
 from neighbour_rules import Neighbours
 from outline_rules import arm, beak, breaks, dents, drawn, drop, entry, notch, repeats, shift, slits, survey, wide
-from refined_release import STYLES, baseline, build, changed, config, outline
+from refined_release import FAMILY, STEM, STYLES, baseline, build, changed, config, outline
 from text_rules import Setter, distances, heights, kerning, points, signed_area
 from weight_rules import dark, middle
 
@@ -86,7 +86,7 @@ def verify(style, root):
             failed.append(label)
 
     def locate(style, ext):
-        flat = root / f'VeryPeriSerif-{style}.{ext}'
+        flat = root / f'{STEM}-{style}.{ext}'
         return flat if flat.exists() else root / ('webfonts' if ext == 'woff2' else ext) / flat.name
 
     hashes = {}
@@ -105,7 +105,7 @@ def verify(style, root):
         ck(ots.sanitize(str(path), os.devnull, capture_output=True).returncode == 0, (style, ext, 'OTS'))
         f = opened[ext][0]
         ck(f['name'].getDebugName(5) == 'Version ' + config()['version'], (style, ext, 'version'))
-        ck(f['name'].getDebugName(1) == 'Very Peri Serif' and f['name'].getDebugName(6) == f'VeryPeriSerif-{style}', (style, ext, 'names'))
+        ck(f['name'].getDebugName(1) == FAMILY and f['name'].getDebugName(6) == f'{STEM}-{style}', (style, ext, 'names'))
         ck(f.getGlyphOrder() == font.getGlyphOrder(), (style, ext, 'glyph order'))
         reached = f.getBestCmap()
         ck({c: reached.get(c) for c in old.getBestCmap()} == old.getBestCmap(), (style, ext, 'cmap kept'))

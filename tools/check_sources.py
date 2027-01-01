@@ -10,6 +10,7 @@ import ufoLib2
 from fontTools.pens.basePen import BasePen
 from fontTools.ttLib import TTFont
 from build_sources import SOURCES, SPACES, master, space, version
+from refined_release import STEM as PLAIN
 from variable_release import STEM
 
 SHORT, BEND, ROUGH, TURN = 2.9, 1.8, 2.7, 25
@@ -370,7 +371,7 @@ def main():
             fail, note = jobs[style].result()
             failed += fail
             print(style, note)
-            new, old = args.built / 'ttf' / f'VeryPeriSerif-{style}.ttf', args.release / 'ttf' / f'VeryPeriSerif-{style}.ttf'
+            new, old = args.built / 'ttf' / f'{PLAIN}-{style}.ttf', args.release / 'ttf' / f'{PLAIN}-{style}.ttf'
             same[style] = version(master(args.sources, style)) == TTFont(old)['name'].getDebugName(5).split()[-1]
             if not same[style]:
                 print(style, 'the sources are newer than the release: differences are reported, not failed')

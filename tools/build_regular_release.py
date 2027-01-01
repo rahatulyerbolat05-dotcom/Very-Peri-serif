@@ -36,7 +36,7 @@ def specimen(ttf,path,config):
             if pen.vertices:ax.add_patch(PathPatch(pen.result(),facecolor='#272333',edgecolor='none',transform=Affine2D().scale(z,-z).translate(x+pos.x_offset*z,y-pos.y_offset*z)+ax.transData))
             x+=pos.x_advance*z
     fixed=datetime.datetime.fromisoformat(config['date']).replace(tzinfo=datetime.timezone.utc)
-    with PdfPages(path,metadata={'Title':config['family']+' Regular '+config['version'],'Author':'Very Peri Serif project','CreationDate':fixed,'ModDate':fixed}) as pdf:
+    with PdfPages(path,metadata={'Title':config['family']+' Regular '+config['version'],'Author':config['family']+' project','CreationDate':fixed,'ModDate':fixed}) as pdf:
         fig,ax=canvas(1200,1697);text(ax,50,40,config['family'],45);text(ax,50,110,'Regular · '+config['version'],24)
         for s,y,size in [('Съешь же ещё этих',340,112),('мягких французских',495,112),('булок, да выпей чаю.',650,112),('Қазақ тілі — әдемі тіл.',880,106),('Күн, гүл, үміт, ұлт, құс.',1030,100),('A thoughtful serif.',1270,120),('office affine final · 1 000 ₸',1450,100)]:line(ax,s,50,y,size)
         pdf.savefig(fig);plt.close(fig)
@@ -58,7 +58,7 @@ def main():
     stage=build/'source';source_ttf=stage/'VeryPeriSerifDraft-Regular.ttf'
     with (build/'source-build.log').open('w') as log,contextlib.redirect_stdout(log),contextlib.redirect_stderr(log):build_stage(output_dir=stage,ttf_path=source_ttf)
     font=TTFont(source_ttf);source=TTFont(source_ttf);manifest=json.loads((stage/'build-manifest.json').read_text())
-    values={0:config['copyright']+'; '+config['copyright_cormorant'],1:config['family'],2:config['style'],3:config['version']+';'+config['vendor_id']+';'+config['postscript_name']+';'+sha(source_ttf)[:12],4:config['family']+' '+config['style'],5:'Version '+config['version'],6:config['postscript_name'],8:config.get('manufacturer','Very Peri Serif project'),9:source['name'].getDebugName(9)+'; Cyrillic extension: '+config['cyrillic_author'],10:'Regular. Latin, Russian and Kazakh. Based on Instrument Serif; Cyrillic de modified from Cormorant Garamond. '+config['ai_note'],11:config['project_url'],12:config.get('designer_url',config['project_url']),13:'This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://openfontlicense.org',14:'https://openfontlicense.org'}
+    values={0:config['copyright']+'; '+config['copyright_cormorant'],1:config['family'],2:config['style'],3:config['version']+';'+config['vendor_id']+';'+config['postscript_name']+';'+sha(source_ttf)[:12],4:config['family']+' '+config['style'],5:'Version '+config['version'],6:config['postscript_name'],8:config['manufacturer'],9:source['name'].getDebugName(9)+'; Cyrillic extension: '+config['cyrillic_author'],10:'Regular. Latin, Russian and Kazakh. Based on Instrument Serif; Cyrillic de modified from Cormorant Garamond. '+config['ai_note'],11:config['project_url'],12:config.get('designer_url',config['project_url']),13:'This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://openfontlicense.org',14:'https://openfontlicense.org'}
     for nid in (16,17):font['name'].removeNames(nameID=nid)
     for nid,value in values.items():
         font['name'].removeNames(nameID=nid)
@@ -116,7 +116,7 @@ def main():
     archive=Path(config['archive'])
     with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED) as package:
         for name in sorted(members+['SHA256SUMS.txt']):
-            info=zipfile.ZipInfo('VeryPeriSerif/'+name,date_time=tuple(map(int,config['date'].split('-')))+(0,0,0));info.compress_type=zipfile.ZIP_DEFLATED;info.external_attr=0o100644<<16;package.writestr(info,(out/name).read_bytes())
+            info=zipfile.ZipInfo(config['family'].replace(' ','')+'/'+name,date_time=tuple(map(int,config['date'].split('-')))+(0,0,0));info.compress_type=zipfile.ZIP_DEFLATED;info.external_attr=0o100644<<16;package.writestr(info,(out/name).read_bytes())
     with zipfile.ZipFile(archive) as package:assert package.testzip() is None
     print(json.dumps(dict(archive=str(archive),ttf=str(ttf),woff2=str(woff),ttf_sha256=sha(ttf),archive_sha256=sha(archive),quality=quality),ensure_ascii=False),flush=True)
 if __name__=='__main__':main()

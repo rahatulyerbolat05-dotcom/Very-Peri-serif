@@ -11,14 +11,14 @@
     "Russian/Kazakh PDF text roundtrip"
   ],
   "fonts": {
-    "fonts/variable/VeryPeriSerifVF-Regular.woff2": "6ea67c80719966e96e02a53f2a3e0de27110da19569ca55520cc886948ba1333",
-    "fonts/variable/VeryPeriSerifVF-Italic.woff2": "caafdb28058594f94f54c13b0f5791b095401c1474867d30e962d56ee3777e63",
-    "fonts/ttf/VeryPeriSerif-Regular.ttf": "8e2ddee4503fe4a2f19aca86698978ca8c594ba25526c8ef8f3996c7b12e07f5",
-    "fonts/ttf/VeryPeriSerif-Italic.ttf": "62267d55d0db02256465d65a5ad0d750bf0d96bc9e2753926674311890dc92e4",
-    "fonts/otf/VeryPeriSerif-Regular.otf": "abba881519a7472e6c4d1d86445d59e60b19966921d532c3fffabfaa62ade7aa",
-    "fonts/otf/VeryPeriSerif-Italic.otf": "c0558c79c34c9d0594df78bcf3981e32da00fac55e7350b5e8a1e426ac98355d",
-    "fonts/webfonts/VeryPeriSerif-Regular.woff2": "0e2f39de49fe5fb96a32d1025fd7b38d39179a5d3592f68b5b258233c1a2f28a",
-    "fonts/webfonts/VeryPeriSerif-Italic.woff2": "9a0ecd08e5c8826ae418a6d5c0b9f6fbb48a794722bd58b29730740080b29520"
+    "fonts/variable/AspapSerifVF-Regular.woff2": "dbf8ca659b98d45f024dbbcd2d122c2034187f5e0f19c94074c176e94b4dd3de",
+    "fonts/variable/AspapSerifVF-Italic.woff2": "5fe795dd3959c39f0dffeaa11c25042428da46a69f9788765650b62749774acb",
+    "fonts/ttf/AspapSerif-Regular.ttf": "078147ab026a193672977ffcfa4a4c4ff968fb16676d67c6e8b917af61a5c0c7",
+    "fonts/ttf/AspapSerif-Italic.ttf": "91db74c011a9baa8a466d97fad49813de8e1418cfc3e7ccee62cbe90fbd07b2f",
+    "fonts/otf/AspapSerif-Regular.otf": "c5e9403d14875c8852dbe4c9016658bcd617ecbe8610f24280480a3b9ff91e98",
+    "fonts/otf/AspapSerif-Italic.otf": "ee9ce877e1babf19b90aa56b071b644b4528e1d36b83b844eee0143762da21c4",
+    "fonts/webfonts/AspapSerif-Regular.woff2": "4c31ab677507945c43f62683efef57d8327038a8ef7bede00db4436a96242b59",
+    "fonts/webfonts/AspapSerif-Italic.woff2": "1126d7d31d774783d3e55e3d635de2e2f388bf36f21fb2d4a26bb13c04faf495"
   },
   "results": {
     "results": [
@@ -197,7 +197,7 @@
       "Җиңү көне · Ҡурай, ҫәскә · Ҷаҳон, ӯро · Ӗмӗр": 2
     },
     "pdf_text_roundtrip": true,
-    "pdf_font_table": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nAAAAAA+Inter-Bold                    Type 3            Custom           yes yes yes      4  0\nAAAAAA+Inter-Bold                    Type 3            Custom           yes yes yes      5  0\nAAAAAA+Inter-Bold                    Type 3            Custom           yes yes yes      6  0\nAAAAAA+Inter-Bold                    Type 3            Custom           yes yes yes      7  0\nAAAAAA+Inter-Bold                    Type 3            Custom           yes yes yes      8  0\nBAAAAA+VeryPeriSerif-Regular         CID TrueType      Identity-H       yes yes yes      9  0\nAAAAAA+Inter-Bold                    Type 3            Custom           yes yes yes     12  0\nCAAAAA+VeryPeriSerifVF-Regular       Type 3            Custom           yes yes yes     15  0\nCAAAAA+VeryPeriSerifVF-Regular       Type 3            Custom           yes yes yes     16  0\nDAAAAA+VeryPeriSerifVF-Regular       Type 3            Custom           yes yes yes     17  0\nDAAAAA+VeryPeriSerifVF-Regular       Type 3            Custom           yes yes yes     18  0\nAAAAAA+Inter-Bold                    Type 3            Custom           yes yes yes     19  0\nEAAAAA+VeryPeriSerif-Italic          CID TrueType      Identity-H       yes yes yes     20  0\nAAAAAA+Inter-Bold                    Type 3            Custom           yes yes yes     23  0\nFAAAAA+VeryPeriSerifVF-Italic        Type 3            Custom           yes yes yes     26  0\nFAAAAA+VeryPeriSerifVF-Italic        Type 3            Custom           yes yes yes     27  0\nGAAAAA+VeryPeriSerifVF-Italic        Type 3            Custom           yes yes yes     28  0\nGAAAAA+VeryPeriSerifVF-Italic        Type 3            Custom           yes yes yes     29  0\n"
+    "pdf_font_table": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nAAAAAA+Inter-Bold                    Type 3            Custom           yes yes yes      4  0\nAAAAAA+Inter-Bold                    Type 3            Custom           yes yes yes      5  0\nAAAAAA+Inter-Bold                    Type 3            Custom           yes yes yes      6  0\nAAAAAA+Inter-Bold                    Type 3            Custom           yes yes yes      7  0\nAAAAAA+Inter-Bold                    Type 3            Custom           yes yes yes      8  0\nAAAAAA+Inter-Bold                    Type 3            Custom           yes yes yes      9  0\nBAAAAA+AspapSerif-Regular            CID TrueType      Identity-H       yes yes yes     10  0\nAAAAAA+Inter-Bold                    Type 3            Custom           yes yes yes     13  0\nCAAAAA+AspapSerifVF-Regular          Type 3            Custom           yes yes yes     16  0\nCAAAAA+AspapSerifVF-Regular          Type 3            Custom           yes yes yes     17  0\nDAAAAA+AspapSerifVF-Regular          Type 3            Custom           yes yes yes     18  0\nDAAAAA+AspapSerifVF-Regular          Type 3            Custom           yes yes yes     19  0\nEAAAAA+AspapSerif-Italic             CID TrueType      Identity-H       yes yes yes     20  0\nAAAAAA+Inter-Bold                    Type 3            Custom           yes yes yes     23  0\nFAAAAA+AspapSerifVF-Italic           Type 3            Custom           yes yes yes     26  0\nFAAAAA+AspapSerifVF-Italic           Type 3            Custom           yes yes yes     27  0\nGAAAAA+AspapSerifVF-Italic           Type 3            Custom           yes yes yes     28  0\nGAAAAA+AspapSerifVF-Italic           Type 3            Custom           yes yes yes     29  0\n"
   },
   "failed": 0,
   "not_tested": [

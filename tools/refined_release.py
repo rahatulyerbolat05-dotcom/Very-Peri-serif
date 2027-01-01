@@ -12,7 +12,7 @@ from fontTools.pens.transformPen import TransformPen
 from fontTools.misc.timeTools import timestampSinceEpoch
 from cff_outlines import put, share
 
-MANIFEST = Path('data/release-1.128/manifest.json')
+MANIFEST = Path('data/release-1.129/manifest.json')
 NATIVE = Path('reference/instrument-serif/fonts')
 STYLES = ('Regular', 'Italic')
 SHARED = ('GSUB', 'GPOS', 'GDEF', 'name', 'cmap', 'STAT', 'meta', 'OS/2')
@@ -20,6 +20,10 @@ SHARED = ('GSUB', 'GPOS', 'GDEF', 'name', 'cmap', 'STAT', 'meta', 'OS/2')
 
 def config():
     return json.loads(MANIFEST.read_text())
+
+
+FAMILY = config()['family']
+STEM = FAMILY.replace(' ', '')
 
 
 def is_current(font):
@@ -34,8 +38,9 @@ def baseline(style, fmt='ttf'):
     cfg = config()
     raw = Path(cfg['baseline_archive']).read_bytes()
     assert digest(raw) == cfg['baseline_sha256']
+    stem = cfg['baseline_family'].replace(' ', '')
     with zipfile.ZipFile(io.BytesIO(raw)) as archive:
-        return archive.read(f'VeryPeriSerif-{cfg["baseline_version"]}/fonts/{fmt}/VeryPeriSerif-{style}.{fmt}')
+        return archive.read(f'{stem}-{cfg["baseline_version"]}/fonts/{fmt}/{stem}-{style}.{fmt}')
 
 
 def master(style):
@@ -82,6 +87,8 @@ def convert(src, dst):
     known, source = origins(tt, style), first.getGlyphSet()
     top = otf['CFF '].cff.topDictIndex[0]
     top.version, top.Weight = config()['version'], 'Regular'
+    top.FamilyName, top.FullName = FAMILY, f'{FAMILY} {style}'
+    otf['CFF '].cff.fontNames = [f'{STEM}-{style}']
     for key in ('BlueScale', 'BlueFuzz', 'StdHW', 'StdVW', 'StemSnapH', 'StemSnapV'):
         setattr(top.Private, key, getattr(first['CFF '].cff.topDictIndex[0].Private, key))
 
@@ -120,13 +127,14 @@ def build(style):
     font.recalcTimestamp = False
     old = TTFont(io.BytesIO(baseline(style)))
     glyphs = hashlib.sha256(b''.join(font['glyf'][n].compile(font['glyf']) for n in font.getGlyphOrder())).hexdigest()[:12]
-    values = {1: 'Very Peri Serif', 3: f'{cfg["version"]};VPER;VeryPeriSerif-{style};{glyphs}', 4: f'Very Peri Serif {style}',
-              5: 'Version ' + cfg['version'], 6: f'VeryPeriSerif-{style}'}
+    values = {1: FAMILY, 3: f'{cfg["version"]};{cfg["vendor"]};{STEM}-{style};{glyphs}', 4: f'{FAMILY} {style}',
+              5: 'Version ' + cfg['version'], 6: f'{STEM}-{style}'}
     for record in font['name'].names:
         if record.nameID in values:
             record.string = values[record.nameID]
         elif record.nameID < 256:
             assert record.toUnicode() == old['name'].getDebugName(record.nameID), record.nameID
+    font['OS/2'].achVendID = cfg['vendor']
     modified = datetime.datetime.fromisoformat(cfg['date']).replace(tzinfo=datetime.timezone.utc)
     font['head'].fontRevision = float(cfg['version'])
     font['head'].created = old['head'].created
@@ -140,11 +148,11 @@ def main():
     out = Path('build/release')
     out.mkdir(parents=True, exist_ok=True)
     release = json.loads(Path('data/params.json').read_text())['regular_release']
-    assert (release['version'], release['date']) == (version, cfg['date'])
+    assert [release[k] for k in ('version', 'date', 'family', 'vendor_id', 'postscript_name')] == [version, cfg['date'], FAMILY, cfg['vendor'], STEM + '-Regular']
     drawings = {}
     for style in STYLES:
         font = build(style)
-        path = out / f'VeryPeriSerif-{style}.ttf'
+        path = out / f'{STEM}-{style}.ttf'
         font.save(path)
         web = TTFont(path)
         web.recalcTimestamp = False
@@ -154,19 +162,19 @@ def main():
         drawings[style] = changed(TTFont(path), TTFont(io.BytesIO(baseline(style))))
     from build_family import validate
     report = {'version': version, 'source': str(MANIFEST),
-              'checks': validate(out / 'VeryPeriSerif-Regular.ttf', out / 'VeryPeriSerif-Italic.ttf'),
+              'checks': validate(out / f'{STEM}-Regular.ttf', out / f'{STEM}-Italic.ttf'),
               'native_cyrillic_clones': cfg['native_cyrillic_clones']}
     for style in STYLES:
-        path = out / f'VeryPeriSerif-{style}.ttf'
+        path = out / f'{STEM}-{style}.ttf'
         report[style.lower()] = {'file': path.name, 'version': version, 'sha256': digest(path.read_bytes())}
     (out / 'family-validation.json').write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n')
-    files = sorted(p for p in out.glob('VeryPeriSerif-*') if p.suffix in ('.ttf', '.otf', '.woff2'))
+    files = sorted(p for p in out.glob(STEM + '-*') if p.suffix in ('.ttf', '.otf', '.woff2'))
     (out / 'build-manifest.json').write_text(json.dumps({
-        'family': 'Very Peri Serif', 'version': version, 'method': 'Pinned masters over the pinned previous release',
+        'family': FAMILY, 'version': version, 'method': 'Pinned masters over the pinned previous release',
         'baseline_archive': cfg['baseline_archive'], 'baseline_sha256': cfg['baseline_sha256'], 'masters': cfg['masters'],
         'changed_or_new_drawings': drawings, 'fonts': {p.name: digest(p.read_bytes()) for p in files}}, ensure_ascii=False, indent=2) + '\n')
     from build_regular_release import specimen
-    specimen(out / 'VeryPeriSerif-Regular.ttf', out / 'specimen.pdf', release)
+    specimen(out / f'{STEM}-Regular.ttf', out / 'specimen.pdf', release)
     print(f'Built {version}', {s: len(v) for s, v in drawings.items()})
 
 

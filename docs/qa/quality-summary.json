@@ -1,7 +1,7 @@
 {
   "fonts": {
-    "VeryPeriSerif-Regular.ttf": "8e2ddee4503fe4a2f19aca86698978ca8c594ba25526c8ef8f3996c7b12e07f5",
-    "VeryPeriSerif-Italic.ttf": "62267d55d0db02256465d65a5ad0d750bf0d96bc9e2753926674311890dc92e4"
+    "AspapSerif-Regular.ttf": "078147ab026a193672977ffcfa4a4c4ff968fb16676d67c6e8b917af61a5c0c7",
+    "AspapSerif-Italic.ttf": "91db74c011a9baa8a466d97fad49813de8e1418cfc3e7ccee62cbe90fbd07b2f"
   },
   "tools": {
     "fonttools": "4.67.0",
@@ -20,7 +20,7 @@
   },
   "warnings": [
     {
-      "font": "VeryPeriSerif-Regular.ttf",
+      "font": "AspapSerif-Regular.ttf",
       "check": "<FontBakeryCheck:contour_count>",
       "messages": [
         {
@@ -30,7 +30,7 @@
       ]
     },
     {
-      "font": "VeryPeriSerif-Italic.ttf",
+      "font": "AspapSerif-Italic.ttf",
       "check": "<FontBakeryCheck:contour_count>",
       "messages": [
         {
@@ -41,7 +41,7 @@
     }
   ],
   "hyperglot_primary_with_shaping": {
-    "VeryPeriSerif-Regular.ttf": {
+    "AspapSerif-Regular.ttf": {
       "abq": true,
       "ady": true,
       "agx": true,
@@ -135,7 +135,7 @@
       "yrk": true,
       "yux": true
     },
-    "VeryPeriSerif-Italic.ttf": {
+    "AspapSerif-Italic.ttf": {
       "abq": true,
       "ady": true,
       "agx": true,
@@ -231,11 +231,11 @@
     }
   },
   "hyperglot_languages": {
-    "VeryPeriSerif-Regular.ttf": {
+    "AspapSerif-Regular.ttf": {
       "previous_release": 387,
       "this_release": 387
     },
-    "VeryPeriSerif-Italic.ttf": {
+    "AspapSerif-Italic.ttf": {
       "previous_release": 387,
       "this_release": 387
     }

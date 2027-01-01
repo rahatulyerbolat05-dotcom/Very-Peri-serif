@@ -20,6 +20,7 @@ from fontTools.ttLib import TTFont
 from alphabet_sheet import MplPen
 import uharfbuzz as hb
 from PIL import Image,ImageDraw,ImageFont
+from refined_release import FAMILY,STEM
 
 UP='АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯӘҒҚҢӨҰҮҺІ'
 LOW=UP.lower()
@@ -59,7 +60,7 @@ def main():
         target=images/'before'/f'{style}.ttf'
         if not target.exists():
             target.write_bytes(subprocess.check_output(['git','show',f'a7bec14:fonts/ttf/VeryPeriSerif-{style}.ttf']))
-    proofs={s:Proof(out/f'VeryPeriSerif-{s}.ttf') for s in ('Regular','Italic')}
+    proofs={s:Proof(out/f'{STEM}-{s}.ttf') for s in ('Regular','Italic')}
     config=json.loads(Path('data/params.json').read_text())['regular_release']
     version=config['version']
     previous_ghe=images/'before/Italic-1.100.ttf'
@@ -85,11 +86,11 @@ def main():
         if not previous_regular_foot.exists():
             previous_regular_foot.write_bytes(subprocess.check_output(['git','show','aa705fd:fonts/ttf/VeryPeriSerif-Regular.ttf']))
     date=datetime.datetime.fromisoformat(config['date']).replace(tzinfo=datetime.timezone.utc)
-    meta={'Title':'Very Peri Serif '+version+' — Regular & Italic','Author':'Very Peri Serif project',
+    meta={'Title':FAMILY+' '+version+' — Regular & Italic','Author':FAMILY+' project',
           'CreationDate':date,'ModDate':date}
     with PdfPages(out/'family-specimen.pdf',metadata=meta) as pdf:
         for style,p in proofs.items():
-            fig,ax=page('Very Peri Serif '+version+' · '+style)
+            fig,ax=page(FAMILY+' '+version+' · '+style)
             rows=[('Красота начинается',100),('с внимания к деталям.',100),('С любовью к буквам.',110),
                   ('Жизнь, движение, тишина.',90),('Қазақ тілі — әдемі тіл.',100),
                   ('Күн, гүл, үміт, ұлт, құс.',95),('A thoughtful serif.',115),('office affine final · 12 500 ₸',90)]
@@ -260,14 +261,14 @@ def main():
     # Compact before/after proof. The baseline comes from the recorded published
     # a7bec14 binaries, never from a font rebuilt after editing the sources.
     fig,ax=page('Italic · a7bec14 / '+version+' · bowls reconstructed, native Latin unchanged',1600,1050)
-    for i,src in enumerate((images/'before/Italic.ttf',out/'VeryPeriSerif-Italic.ttf')):
+    for i,src in enumerate((images/'before/Italic.ttf',out/f'{STEM}-Italic.ttf')):
         p=Proof(src);y=220+i*470
         ax.text(35,y-120,'Before' if i==0 else 'After',fontsize=15,color='#777777')
         p.line(ax,'жизнь · мужчина · вежливость',35,y,115)
         p.line(ax,'ж жж нж жн · н о п и ш т м ж ф ю ы д з в',35,y+170,95)
     fig.savefig('docs/img/premium-comparison.svg',metadata={'Date':config['date']});fig.savefig(images/'comparison.png');plt.close(fig)
     fig,ax=page('Regular · rounded de retained, lower loop -280 / -250',1600,900)
-    for i,src in enumerate((images/'before/Regular.ttf',out/'VeryPeriSerif-Regular.ttf')):
+    for i,src in enumerate((images/'before/Regular.ttf',out/f'{STEM}-Regular.ttf')):
         p=Proof(src);y=230+i*410
         ax.text(35,y-120,'Before' if i==0 else 'After',fontsize=15,color='#777777')
         p.line(ax,'дело · вода · звезда · дождь · подход',35,y,115)
@@ -287,15 +288,15 @@ def main():
             ax.set_title(ch+' · '+('Before a7bec14' if col==0 else 'After '+version),fontsize=16,color='#69656a')
     fig.tight_layout();fig.savefig('docs/img/premium-joins.svg',metadata={'Date':config['date']});fig.savefig(images/'joins.png');plt.close(fig)
     # Minimal portable live-font specimen (PDF above uses outlines deliberately).
-    styles='''@font-face{font-family:VP;src:url('../../fonts/webfonts/VeryPeriSerif-Regular.woff2');font-style:normal}
-@font-face{font-family:VP;src:url('../../fonts/webfonts/VeryPeriSerif-Italic.woff2');font-style:italic}
-@font-face{font-family:VPV;src:url('../../fonts/variable/VeryPeriSerifVF-Regular.woff2');font-style:normal}
-@font-face{font-family:VPV;src:url('../../fonts/variable/VeryPeriSerifVF-Italic.woff2');font-style:italic}
-.big{font-family:VPV,serif;font-size:150px;line-height:1.15;margin:24px 0;white-space:nowrap}.thin{font-variation-settings:"opsz" 144}.base{font-variation-settings:"opsz" 36}
+    styles='''@font-face{font-family:AS;src:url('../../fonts/webfonts/STEM-Regular.woff2');font-style:normal}
+@font-face{font-family:AS;src:url('../../fonts/webfonts/STEM-Italic.woff2');font-style:italic}
+@font-face{font-family:ASV;src:url('../../fonts/variable/STEMVF-Regular.woff2');font-style:normal}
+@font-face{font-family:ASV;src:url('../../fonts/variable/STEMVF-Italic.woff2');font-style:italic}
+.big{font-family:ASV,serif;font-size:150px;line-height:1.15;margin:24px 0;white-space:nowrap}.thin{font-variation-settings:"opsz" 144}.base{font-variation-settings:"opsz" 36}
 body{margin:48px;background:#f5f2ec;color:#272333;font-family:system-ui}main{max-width:1200px;margin:auto}
-.sample{font-family:VP,serif;font-size:64px;line-height:1.35;margin:32px 0;overflow-wrap:anywhere}.italic{font-style:italic}.tabular{font-variant-numeric:tabular-nums}
-@media print{body{margin:20px}.sample{break-inside:avoid;font-size:40px}}'''
-    blocks=['<!doctype html><meta charset="utf-8"><title>Very Peri Serif '+version+'</title><style>'+styles+'</style><main><h1>Very Peri Serif '+version+'</h1>']
+.sample{font-family:AS,serif;font-size:64px;line-height:1.35;margin:32px 0;overflow-wrap:anywhere}.italic{font-style:italic}.tabular{font-variant-numeric:tabular-nums}
+@media print{body{margin:20px}.sample{break-inside:avoid;font-size:40px}}'''.replace('STEM',STEM)
+    blocks=['<!doctype html><meta charset="utf-8"><title>'+FAMILY+' '+version+'</title><style>'+styles+'</style><main><h1>'+FAMILY+' '+version+'</h1>']
     for style in proofs:
         klass='sample'+(' italic' if style=='Italic' else '')
         blocks += ['<h2>'+style+'</h2>']

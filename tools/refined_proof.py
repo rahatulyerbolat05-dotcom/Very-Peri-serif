@@ -9,10 +9,10 @@ from matplotlib.backends.backend_pdf import PdfPages
 from author_em_proof import MemoryProof
 from check_variable import cut
 from family_proof import LOW, UP, page
-from refined_release import baseline, config
+from refined_release import FAMILY, STEM, baseline, config
 
 CFG = config()
-matplotlib.rcParams['svg.hashsalt'] = 'VeryPeriSerifRefined' + CFG['version']
+matplotlib.rcParams['svg.hashsalt'] = STEM + 'Refined' + CFG['version']
 INK, OLD = '#272333', '#8b8580'
 WORDS = {'Regular': ('мелочь, число', 'молчал, лечим', 'мысль, поляна', 'мәлімет, әлем', 'ілмек, болмыс'),
          'Italic': ('город, ғылым', 'үміт, ұлт, күн', 'Қуаныш, Ңың', 'Щука, Цвет', 'Җиңү, Ҳуқуқ')}
@@ -65,7 +65,7 @@ def sizes(style):
     spots = CFG['variable']['axis']
     fig, ax = page(f'{style} · {CFG["version"]} · opsz {spots["minimum"]} / {spots["maximum"]}', 1700, 1180)
     for i, spot in enumerate((spots['minimum'], spots['maximum'])):
-        proof = MemoryProof(cut(f'build/release/VeryPeriSerifVF-{style}.ttf', spot, True)[1])
+        proof = MemoryProof(cut(f'build/release/{STEM}VF-{style}.ttf', spot, True)[1])
         ax.text(60, 110 + i * 560, str(spot), fontsize=15, color='#69656a')
         assert proof.line(ax, 'Қазақ Книга', 60, 370 + i * 560, 300, color=INK) < 1690
         assert proof.line(ax, 'Жүрегім менің', 60, 570 + i * 560, 170, color=INK) < 1690
@@ -74,12 +74,12 @@ def sizes(style):
 
 def main():
     images = Path('docs/img')
-    target = Path(f'docs/specimen/VeryPeriSerif-Refined-{CFG["version"]}.pdf')
+    target = Path(f'docs/specimen/{STEM}-Refined-{CFG["version"]}.pdf')
     date = datetime.datetime.fromisoformat(CFG['date']).replace(tzinfo=datetime.timezone.utc)
-    with PdfPages(target, metadata={'Title': f'Very Peri Serif {CFG["version"]}', 'CreationDate': date, 'ModDate': date}) as pdf:
+    with PdfPages(target, metadata={'Title': f'{FAMILY} {CFG["version"]}', 'CreationDate': date, 'ModDate': date}) as pdf:
         for style in ('Regular', 'Italic'):
             old = MemoryProof(baseline(style))
-            new = MemoryProof(Path(f'build/release/VeryPeriSerif-{style}.ttf').read_bytes())
+            new = MemoryProof(Path(f'build/release/{STEM}-{style}.ttf').read_bytes())
             changed = CFG['changed_glyphs'][style]
             sheets = [('comparison', comparison(style, old, new))] if changed else []
             sheets.append(('alphabet', alphabet(style, new)))

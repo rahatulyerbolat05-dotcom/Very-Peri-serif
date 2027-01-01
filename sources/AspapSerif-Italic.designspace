@@ -12,7 +12,7 @@
     </axis>
   </axes>
   <sources>
-    <source filename="VeryPeriSerif-Italic.ufo" name="Italic" familyname="Very Peri Serif" stylename="Italic">
+    <source filename="AspapSerif-Italic.ufo" name="Italic" familyname="Aspap Serif" stylename="Italic">
       <lib copy="1"/>
       <groups copy="1"/>
       <features copy="1"/>
@@ -21,19 +21,19 @@
         <dimension name="Optical Size" xvalue="0"/>
       </location>
     </source>
-    <source filename="VeryPeriSerif-Italic.ufo" name="Display Italic" familyname="Very Peri Serif" stylename="Display Italic" layer="Display">
+    <source filename="AspapSerif-Italic.ufo" name="Display Italic" familyname="Aspap Serif" stylename="Display Italic" layer="Display">
       <location>
         <dimension name="Optical Size" xvalue="1000"/>
       </location>
     </source>
   </sources>
   <instances>
-    <instance name="Very Peri Serif Italic" familyname="Very Peri Serif" stylename="Italic">
+    <instance name="Aspap Serif Italic" familyname="Aspap Serif" stylename="Italic">
       <location>
         <dimension name="Optical Size" xvalue="0"/>
       </location>
     </instance>
-    <instance name="Very Peri Serif Display Italic" familyname="Very Peri Serif" stylename="Display Italic">
+    <instance name="Aspap Serif Display Italic" familyname="Aspap Serif" stylename="Display Italic">
       <location>
         <dimension name="Optical Size" xvalue="1000"/>
       </location>

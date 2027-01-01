@@ -10,9 +10,9 @@ from fontTools.ttLib import TTFont, newTable
 from fontTools.ttLib.tables.DefaultTable import DefaultTable
 from fontTools.ttLib.tables._g_l_y_f import GlyphCoordinates
 from fontTools.ttLib.tables.ttProgram import Program
-from refined_release import STYLES, config, digest
+from refined_release import FAMILY as STATIC, STEM as BASE, STYLES, config, digest
 
-FAMILY = 'Very Peri Serif VF'
+FAMILY = STATIC + ' VF'
 STEM = FAMILY.replace(' ', '')
 LAYOUT = ['GSUB', 'GPOS', 'GDEF']
 HINTS = ('fpgm', 'prep', 'cvt ', 'gasp', 'STAT', 'DSIG')
@@ -73,7 +73,7 @@ def build(style, root):
     cfg = config()
     axis = cfg['variable']['axis']
     italic = style == 'Italic'
-    path = Path(root) / f'VeryPeriSerif-{style}.ttf'
+    path = Path(root) / f'{BASE}-{style}.ttf'
     space = DesignSpaceDocument()
     size = AxisDescriptor()
     size.tag, size.name, size.minimum, size.default, size.maximum = 'opsz', 'Optical Size', axis['minimum'], axis['minimum'], axis['maximum']
@@ -99,7 +99,7 @@ def build(style, root):
     names.names = [r for r in names.names if r.platformID == 3]
     glyphs = hashlib.sha256(b''.join(font['glyf'][n].compile(font['glyf']) for n in font.getGlyphOrder())).hexdigest()[:12]
     script = f'{STEM}-{style}'
-    values = {1: FAMILY, 2: style, 3: f'{cfg["version"]};VPER;{script};{glyphs}', 4: f'{FAMILY} {style}', 6: script, 25: STEM + ('Italic' if italic else '')}
+    values = {1: FAMILY, 2: style, 3: f'{cfg["version"]};{cfg["vendor"]};{script};{glyphs}', 4: f'{FAMILY} {style}', 6: script, 25: STEM + ('Italic' if italic else '')}
     for key, text in values.items():
         names.setName(text, key, 3, 1, 0x409)
     for key in (16, 17, 21, 22):

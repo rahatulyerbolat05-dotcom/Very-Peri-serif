@@ -4,10 +4,10 @@
 прямого начертания. Имя семейства — **Very Peri Serif**, начертание —
 **Regular**, PostScript — `VeryPeriSerif-Regular`, вес400.
 
-- [Устанавливаемый TTF](../fonts/ttf/VeryPeriSerif-Regular.ttf)
-- [WOFF2 для сайта](../fonts/webfonts/VeryPeriSerif-Regular.woff2)
+- [Устанавливаемый TTF](../fonts/ttf/AspapSerif-Regular.ttf)
+- [WOFF2 для сайта](../fonts/webfonts/AspapSerif-Regular.woff2)
 - [Архив с лицензиями и примерами](../dist/VeryPeriSerif-1.016.zip)
-- [Трёхстраничный PDF: набор, алфавит, альтернативы](../docs/specimen/VeryPeriSerif-Regular-Specimen.pdf)
+- [Трёхстраничный PDF: набор, алфавит, альтернативы](../docs/specimen/AspapSerif-Regular-Specimen.pdf)
 - [SVG-пример готового шрифта](img/regular_release_proof.svg)
 - [Установка и функции](../font/README-regular.md)
 - [Сборка из исходников](../font/README.md)

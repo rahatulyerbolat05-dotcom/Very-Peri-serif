@@ -21,6 +21,7 @@ from fontTools.ttLib import TTFont
 from fontTools.ttLib.tables._g_l_y_f import Glyph, GlyphCoordinates
 from contour_geometry import Segment, OutlinePen, digest, inspect_contour, inspect_outline, read_outline, normalized
 from polish_audit import segments
+from refined_release import STEM
 
 
 def line(a, b): return Segment([a, b])
@@ -200,7 +201,7 @@ class GeometryTests(unittest.TestCase):
 
     def test_historical_rejected_ya_foot(self):
         old = TTFont(io.BytesIO(subprocess.check_output(['git', 'show', 'aa705fd:fonts/ttf/VeryPeriSerif-Regular.ttf'])))
-        current = TTFont('fonts/ttf/VeryPeriSerif-Regular.ttf')
+        current = TTFont(f'fonts/ttf/{STEM}-Regular.ttf')
         found = []
         for f in (old, current):
             c, closed = read_outline(f, 'uni044F'); rows, _ = inspect_outline(c, closed)

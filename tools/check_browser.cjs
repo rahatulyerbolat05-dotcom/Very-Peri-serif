@@ -9,6 +9,7 @@ let chromium;
 try { ({chromium}=require('playwright')); }
 catch { ({chromium}=require(path.resolve(__dirname,'../build/browser-tools/node_modules/playwright'))); }
 const root = path.resolve(__dirname, '..');
+const stem = JSON.parse(fs.readFileSync(path.join(root, 'data/params.json'))).regular_release.family.replaceAll(' ', '');
 const dest = path.join(root, 'build/premium/browser');
 fs.mkdirSync(dest, {recursive:true});
 const server = http.createServer((req,res) => {
@@ -26,11 +27,11 @@ const server = http.createServer((req,res) => {
     const errors=[];page.on('pageerror',e=>errors.push(String(e)));
     page.on('requestfailed',r=>errors.push(r.url()+': '+r.failure().errorText));
     await page.goto('http://127.0.0.1:'+server.address().port+'/docs/specimen/family.html');
-    const report=await page.evaluate(async()=>{
+    const report=await page.evaluate(async stem=>{
       const formats=['ttf','otf','webfonts'];const results=[];
       for (const format of formats) for(const style of ['Regular','Italic']) {
         const family='Test-'+format+'-'+style;
-        const file='../../fonts/'+format+'/VeryPeriSerif-'+style+(format==='webfonts'?'.woff2':'.'+format);
+        const file='../../fonts/'+format+'/'+stem+'-'+style+(format==='webfonts'?'.woff2':'.'+format);
         const face=new FontFace(family,`url("${file}")`,{style:style==='Italic'?'italic':'normal',weight:'400'});
         await face.load();document.fonts.add(face);
         const canvas=document.createElement('canvas');const ctx=canvas.getContext('2d');ctx.font=(style==='Italic'?'italic ':'')+'64px "'+family+'"';
@@ -45,7 +46,7 @@ const server = http.createServer((req,res) => {
       }
       const axis=[];
       for(const style of ['Regular','Italic']) {
-        const face=new FontFace('Test-variable-'+style,`url("../../fonts/variable/VeryPeriSerifVF-${style}.woff2")`,{style:style==='Italic'?'italic':'normal',weight:'400'});
+        const face=new FontFace('Test-variable-'+style,`url("../../fonts/variable/${stem}VF-${style}.woff2")`,{style:style==='Italic'?'italic':'normal',weight:'400'});
         await face.load();document.fonts.add(face);
         const row={style,status:face.status,widths:[]};
         for(const size of [36,144]) {
@@ -59,19 +60,19 @@ const server = http.createServer((req,res) => {
         axis.push(row);
       }
       await document.fonts.ready;
-      const loaded=['normal','italic'].map(style=>document.fonts.check(style+' 64px VP','Қазақ өмір үміт'));
+      const loaded=['normal','italic'].map(style=>document.fonts.check(style+' 64px AS','Қазақ өмір үміт'));
       const cell=[];
       for(const style of ['normal','italic']) {
         const row=[];
         for(const c of '0123456789') {
           const span=document.createElement('span');span.textContent=c;
-          Object.assign(span.style,{fontFamily:'VP',fontSize:'64px',fontStyle:style,fontVariantNumeric:'tabular-nums',display:'inline-block'});
+          Object.assign(span.style,{fontFamily:'AS',fontSize:'64px',fontStyle:style,fontVariantNumeric:'tabular-nums',display:'inline-block'});
           document.body.append(span);row.push(span.getBoundingClientRect().width);span.remove();
         }
         cell.push(row);
       }
       return {results,loaded,axis,tabular_cells:cell};
-    });
+    },stem);
     if(errors.length)throw Error(errors.join('\n'));
     if(!report.loaded.every(Boolean))throw Error('CSS family/style not loaded');
     for(const style of ['Regular','Italic']) {
@@ -96,17 +97,17 @@ const server = http.createServer((req,res) => {
       report.pdf_text_occurrences[text]=count;
     }
     const embedded=execFileSync('pdffonts',[pdf],{encoding:'utf8'});
-    if(!embedded.includes('VeryPeriSerif-Regular')||!embedded.includes('VeryPeriSerif-Italic'))
+    if(!embedded.includes(stem+'-Regular')||!embedded.includes(stem+'-Italic'))
       throw Error('Both font styles must be embedded in the PDF');
     report.pdf_text_roundtrip=true;report.pdf_font_table=embedded;
     const fonts={};
     for(const style of ['Regular','Italic']) {
-      const rel='fonts/variable/VeryPeriSerifVF-'+style+'.woff2';
+      const rel='fonts/variable/'+stem+'VF-'+style+'.woff2';
       fonts[rel]=crypto.createHash('sha256').update(fs.readFileSync(path.join(root,rel))).digest('hex');
     }
     for(const r of report.results) {
       const ext=r.format==='webfonts'?'woff2':r.format;
-      const rel='fonts/'+r.format+'/VeryPeriSerif-'+r.style+'.'+ext;
+      const rel='fonts/'+r.format+'/'+stem+'-'+r.style+'.'+ext;
       fonts[rel]=crypto.createHash('sha256').update(fs.readFileSync(path.join(root,rel))).digest('hex');
     }
     fs.writeFileSync(path.join(root,'docs/qa/browser-check.json'),JSON.stringify({platform:'Linux',engine:'Chromium '+browser.version(),

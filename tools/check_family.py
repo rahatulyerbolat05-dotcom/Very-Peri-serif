@@ -23,7 +23,7 @@ from build_draft_font import native_kern
 from contour_contacts import Auditor
 from author_em import accepted as author_em_accepted, is_current as is_author_em_release
 from outline_rules import figure
-from refined_release import config as refined_config,is_current as is_refined_release
+from refined_release import STEM,config as refined_config,is_current as is_refined_release
 
 CHARS = 'АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯӘҒҚҢӨҰҮҺІ'
 CHARS += CHARS.lower()
@@ -326,7 +326,7 @@ def check(path, exhaustive=True):
 def main():
     root=Path('build/release')
     with concurrent.futures.ProcessPoolExecutor(2) as pool:
-        results=list(pool.map(check,[root/f'VeryPeriSerif-{s}.ttf' for s in ('Regular','Italic')]))
+        results=list(pool.map(check,[root/f'{STEM}-{s}.ttf' for s in ('Regular','Italic')]))
     report={'fonts':results,'passed':sum(r['passed'] for r in results),'failed':0}
     (root/'family-acceptance.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
     print(json.dumps({k:v for k,v in report.items() if k!='fonts'}))

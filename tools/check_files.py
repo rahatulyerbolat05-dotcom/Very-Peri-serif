@@ -13,7 +13,7 @@ from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
 from shapely.affinity import translate
 from shapely.geometry import Polygon
-from refined_release import STYLES, config, digest, native, origins
+from refined_release import STEM as BASE, STYLES, config, digest, native, origins
 from text_rules import Setter
 from variable_release import STEM
 
@@ -365,7 +365,7 @@ def main():
         return
     jobs, touches, hashes = [], [], {}
     for style in STYLES:
-        names = [n for n in (f'VeryPeriSerif-{style}', f'{STEM}-{style}') if locate(args.root, n, 'ttf').exists()]
+        names = [n for n in (f'{BASE}-{style}', f'{STEM}-{style}') if locate(args.root, n, 'ttf').exists()]
         for name in names:
             plain, web = locate(args.root, name, 'ttf'), locate(args.root, name, 'woff2')
             jobs += [(kind, style, plain, web) for kind in ('strict program', 'context', 'name', 'direction', 'dotted circle', 'space', 'table', 'web file', 'random text')]

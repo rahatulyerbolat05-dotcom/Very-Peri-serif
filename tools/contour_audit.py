@@ -20,13 +20,14 @@ import shapely
 from fontTools.ttLib import TTFont
 from contour_geometry import (RULES, Segment, cluster, digest, inspect_outline,
                               normalized, read_outline, serialize)
+from refined_release import STEM
 
 
 def sha(path): return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
 def published_version(root=Path('fonts')):
-    path = root/'ttf/VeryPeriSerif-Regular.ttf'
+    path = root/f'ttf/{STEM}-Regular.ttf'
     with TTFont(path) as font:
         match = re.match(r'Version (\d+\.\d+)\b', font['name'].getDebugName(5))
     if not match: raise ValueError('Cannot identify the published family version')
@@ -96,7 +97,7 @@ def run(root, cache_path=None):
     for style in ('Regular', 'Italic'):
         reference = None
         for fmt, folder in (('TTF', 'ttf'), ('OTF', 'otf'), ('WOFF2', 'webfonts')):
-            path = root/folder/f'VeryPeriSerif-{style}.{fmt.lower()}'
+            path = root/folder/f'{STEM}-{style}.{fmt.lower()}'
             if not path.exists(): raise FileNotFoundError(path)
             font = TTFont(path); key = style+'/'+fmt
             cm = font.getBestCmap(); reverse = {}

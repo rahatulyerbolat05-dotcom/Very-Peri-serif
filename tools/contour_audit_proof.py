@@ -18,6 +18,7 @@ from fontTools.ttLib import TTFont
 from alphabet_sheet import MplPen
 from contour_geometry import read_outline, sample_contour
 from contour_audit import detector_hash, published_version
+from refined_release import FAMILY, STEM
 
 BG, INK = '#f5f2ec', '#272333'
 
@@ -46,9 +47,9 @@ def main():
             used.add(name); items.append((case, key, name))
             if len(items) == 12: break
         selected[style] = items
-    target = Path(f'docs/specimen/VeryPeriSerif-Contour-Audit-{version}.pdf')
+    target = Path(f'docs/specimen/{STEM}-Contour-Audit-{version}.pdf')
     date = datetime.datetime.fromisoformat(json.loads(Path('data/params.json').read_text())['regular_release']['date']).replace(tzinfo=datetime.timezone.utc)
-    with PdfPages(target, metadata={'Title': 'Very Peri Serif — diagnostic candidates, not accepted defects',
+    with PdfPages(target, metadata={'Title': FAMILY + ' — diagnostic candidates, not accepted defects',
                                     'CreationDate': date, 'ModDate': date}) as pdf:
         for style, items in selected.items():
             for page in range(0, len(items), 4):

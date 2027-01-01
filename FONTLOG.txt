@@ -1,13 +1,14 @@
-FONTLOG for Very Peri Serif
-===========================
+FONTLOG for Aspap Serif
+=======================
 
 This file records the history of this modified version of Instrument Serif, as SIL recommends for OFL fonts.
 
 Basic font information
 ----------------------
-Very Peri Serif is a Cyrillic extension of Instrument Serif (Regular and Italic): Russian, Kazakh and other Cyrillic
+Aspap Serif is a Cyrillic extension of Instrument Serif (Regular and Italic): Russian, Kazakh and other Cyrillic
 letters, Cyrillic OpenType features (contextual forms, stylistic sets, Serbian and Macedonian forms) and the
 punctuation, currency and mathematical signs these languages need. The Latin of Instrument Serif is kept unchanged.
+Up to version 1.128 the family was called Very Peri Serif; the entries below use the name of their time.
 Licence: SIL Open Font License 1.1 (OFL.txt). No Reserved Font Name is declared.
 
 What was changed against the original
@@ -16,7 +17,7 @@ What was changed against the original
   typographic spaces and controls, Latin schwa, fractions, superscripts, subscripts, mathematical signs, arrows.
 - Added OpenType: calt, ss01-ss11, locl (Serbian, Macedonian), dlig capital ligatures, frac, numr, dnom, sups, subs,
   sinf, case punctuation, tnum, Cyrillic kerning, a STAT table.
-- Renamed: the family is Very Peri Serif; the original name Instrument Serif is not used as a font name.
+- Renamed: the family is Aspap Serif; the original name Instrument Serif is not used as a font name.
 - Not changed: the native Latin outlines, spacing and kerning of Instrument Serif. The screen programs of four
   signs and of the empty glyph, broken in the original, are repaired since 1.127.
 - Regular: the Cyrillic de is a modified outline of Cormorant Garamond (SIL OFL 1.1, the same licence; its
@@ -37,7 +38,7 @@ Files
 fonts/ttf       TrueType, for desktop apps (Windows, macOS, Linux, Figma, Adobe, Office)
 fonts/otf       OpenType CFF, the same design with cubic outlines
 fonts/webfonts  WOFF2 and an @font-face stylesheet for websites
-fonts/variable  the family Very Peri Serif VF with the optical size axis opsz 36-144, TrueType and WOFF2
+fonts/variable  the family Aspap Serif VF with the optical size axis opsz 36-144, TrueType and WOFF2
 OFL.txt, AUTHORS.txt, CONTRIBUTORS.txt, FONTLOG.txt  licence, authors and history
 ai-disclosure.json  machine-readable statement of the AI assistance (in the release archive)
 
@@ -409,3 +410,16 @@ twice: the trial font had that in ҹ, this release has none.
 Built from SHA-pinned masters in data/release-1.128 over the immutable 1.127 archive.
 The author saw pictures and a test page of trial 21, not this final build. Not proofed on paper, in Word,
 InDesign or Illustrator, or by a Kazakh-reading designer. See docs/release-1.128.md.
+
+2027-01-02 — Version 1.129 / Italic I050
+-------------------------------------
+New name: Aspap Serif instead of Very Peri Serif, Aspap Serif VF instead of Very Peri Serif VF. Aspap is the
+Kazakh word for an instrument, so the name continues that of Instrument Serif. It is the author's choice.
+Font files, stylesheets, archives, editable sources, specimens and the presentation take the new name, the
+vendor code in the files is ASPP instead of VPER. Releases up to 1.128 keep the former name.
+Nothing is redrawn or respaced: the masters are the files of 1.128, and every table of the ten font files
+except the names, the version, the date and the vendor code is the same byte for byte.
+Programs see a new family. In finished documents the font has to be replaced once; line breaks do not move.
+A new check looks for the former name in every name record, table, file name and stylesheet: nothing is left
+in 1.129, 32 places are found in the 1.128 fonts.
+The author saw the name set in the files of 1.128, not this final build. See docs/release-1.129.md.

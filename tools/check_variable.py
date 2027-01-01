@@ -10,7 +10,7 @@ from fontTools.varLib import instancer
 from shapely.geometry import LineString
 from outline_rules import crossings, ink, turn
 from polish_audit import contours
-from refined_release import STYLES, config, digest, outline
+from refined_release import STEM as BASE, STYLES, config, digest, outline
 from text_rules import Setter
 from variable_release import FAMILY, LAYOUT, STEM, lighten, thin
 
@@ -76,7 +76,7 @@ def verify(style, root):
         else:
             failed.append(str((style,) + label))
 
-    base = locate(root, f'VeryPeriSerif-{style}', 'ttf')
+    base = locate(root, f'{BASE}-{style}', 'ttf')
     paths = {ext: locate(root, f'{STEM}-{style}', ext) for ext in ('ttf', 'woff2')}
     plain, fonts = TTFont(base), {ext: TTFont(p) for ext, p in paths.items()}
     for ext, path in paths.items():

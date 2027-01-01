@@ -1,7 +1,7 @@
 sources:
-  - VeryPeriSerif.designspace
-  - VeryPeriSerif-Italic.designspace
-familyName: Very Peri Serif
+  - AspapSerif.designspace
+  - AspapSerif-Italic.designspace
+familyName: Aspap Serif
 outputDir: ../build/gftools
 axisOrder:
   - opsz

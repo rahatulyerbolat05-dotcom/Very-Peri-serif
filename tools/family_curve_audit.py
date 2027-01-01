@@ -11,6 +11,7 @@ from collections import Counter
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from fontTools.ttLib import TTFont
 from polish_audit import segments
+from refined_release import STEM
 from roughness_audit import glyph_samples, native_threshold
 import numpy as np
 
@@ -110,7 +111,7 @@ def main():
     ap.add_argument('--root',default='fonts/ttf'); ap.add_argument('--output',default='build/curve-audit/audit.json')
     args=ap.parse_args(); report={'fonts':{},'candidates_are_not_automatic_defects':True}
     for style in ('Regular','Italic'):
-        path=Path(args.root)/f'VeryPeriSerif-{style}.ttf';f=TTFont(path)
+        path=Path(args.root)/f'{STEM}-{style}.ttf';f=TTFont(path)
         native=TTFont(f'reference/instrument-serif/fonts/ttf/InstrumentSerif-{style}.ttf')
         threshold,_,_=native_threshold(f)
         cmap=f.getBestCmap(); reverse={}

@@ -11,10 +11,11 @@ from fontTools.misc.timeTools import timestampSinceEpoch
 from fontTools.otlLib.builder import buildStatTable
 from fontTools.ttLib import TTFont
 from fontTools.ttLib.tables import _g_l_y_f
+from refined_release import STEM as BASE
 from variable_release import FAMILY as VARIABLE, STEM, smooth
 
 SOURCES = Path('sources')
-SPACES = {'Regular': 'VeryPeriSerif.designspace', 'Italic': 'VeryPeriSerif-Italic.designspace'}
+SPACES = {'Regular': f'{BASE}.designspace', 'Italic': f'{BASE}-Italic.designspace'}
 SHAPES = dict(overlapsBackend='pathops', flattenComponents=True)
 FINE = 0.0005
 
@@ -64,16 +65,16 @@ def static(root, out, style, kind):
         font = ufo2ft.compileTTF(ufo, removeOverlaps=True, cubicConversionError=FINE, **SHAPES)
     else:
         font = ufo2ft.compileOTF(ufo, removeOverlaps=True, overlapsBackend='pathops')
-    label(font, ufo, f'VeryPeriSerif-{style}', style, dict(tag='wght', name='Weight', values=[dict(value=400, name='Regular', flags=2)]))
+    label(font, ufo, f'{BASE}-{style}', style, dict(tag='wght', name='Weight', values=[dict(value=400, name='Regular', flags=2)]))
     stamp(font)
     if kind == 'ttf':
         buffer = io.BytesIO()
         font.save(buffer)
         font = TTFont(io.BytesIO(ttfautohint.ttfautohint(in_buffer=buffer.getvalue(), no_info=True)))
         stamp(font)
-        save(font, out / 'ttf' / f'VeryPeriSerif-{style}.ttf', out / 'webfonts')
+        save(font, out / 'ttf' / f'{BASE}-{style}.ttf', out / 'webfonts')
     else:
-        path = out / 'otf' / f'VeryPeriSerif-{style}.otf'
+        path = out / 'otf' / f'{BASE}-{style}.otf'
         path.parent.mkdir(parents=True, exist_ok=True)
         font.save(path)
 

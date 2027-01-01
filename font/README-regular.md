@@ -1,17 +1,18 @@
-# Very Peri Serif — Regular 1.113
+# Aspap Serif — Regular
 
-Описание выпуска 1.113 с поправками. Текущее состояние: `font/README-family.md` и `docs/release-1.128.md`.
+Описание выпуска 1.113 с поправками. До 1.128 включительно шрифт назывался Very Peri Serif. Текущее состояние:
+`font/README-family.md` и `docs/release-1.129.md`.
 
 Устанавливаемое начертание Regular: русский, казахский и латиница.
-В меню редактора шрифт называется **Very Peri Serif**, начертание **Regular**.
+В меню редактора шрифт называется **Aspap Serif**, начертание **Regular**.
 
 ## Установка
 
-Откройте `VeryPeriSerif-Regular.ttf` и нажмите «Установить».
+Откройте `AspapSerif-Regular.ttf` и нажмите «Установить».
 При необходимости перезапустите редактор. Шрифт имеет собственное имя;
-ранее установленная версия Very Peri Serif Draft остаётся отдельным семейством.
+ранее установленные Very Peri Serif и Very Peri Serif Draft остаются отдельными семействами.
 
-`VeryPeriSerif-Regular.woff2` — версия для сайта.
+`AspapSerif-Regular.woff2` — версия для сайта.
 `specimen.pdf` и `proof.svg` показывают набор готовым шрифтом.
 
 ## Возможности
@@ -35,13 +36,13 @@
 
 ```css
 @font-face {
-  font-family: "Very Peri Serif";
-  src: url("VeryPeriSerif-Regular.woff2") format("woff2");
+  font-family: "Aspap Serif";
+  src: url("AspapSerif-Regular.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
-body { font-family: "Very Peri Serif", serif; }
+body { font-family: "Aspap Serif", serif; }
 .printed-de { font-feature-settings: "ss07" 1; }
 .old-tails { font-feature-settings: "ss09" 1; }
 ```
@@ -68,7 +69,7 @@ python -I tools/build_regular_release.py
 ```
 
 Команда заново строит шрифт по текущим исходникам, проверяет финальные
-файлы и пишет их в `build/release/`; публикацию в `fonts/` и архив `dist/VeryPeriSerif-<версия>.zip` делает `make release`. Для дополнительной
+файлы и пишет их в `build/release/`; публикацию в `fonts/` и архив `dist/AspapSerif-<версия>.zip` делает `make release`. Для дополнительной
 проверки FontBakery и Hyperglot:
 
 ```sh
@@ -83,7 +84,7 @@ SIL Open Font License1.1. Разрешены личное и коммерчес�
 
 Instrument Serif: Copyright2022 The Instrument Serif Project Authors;
 Rodrigo Fuenzalida и Jordan Egstad, см. `AUTHORS.txt`.
-Кириллическое расширение и изменения: участники Very Peri Serif,2026.
+Кириллическое расширение и изменения: Yerbolat Rakhatuly (DEW), 2026.
 Строчная д — изменённый Cormorant Garamond Regular ss10:
 Copyright2015 the Cormorant Project Authors. Её лицензия и атрибуция —
 `Cormorant-OFL.txt`, `Cormorant-NOTICE.txt`.

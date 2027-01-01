@@ -1,12 +1,13 @@
-# Very Peri Serif
+# Aspap Serif
 
-**[СКАЧАТЬ / DOWNLOAD — Very Peri Serif: Regular + Italic](dist/VeryPeriSerif-latest.zip)**
+**[СКАЧАТЬ / DOWNLOAD — Regular + Italic, release 1.117](dist/VeryPeriSerif-latest.zip)**
 
-This link serves **1.117**, the release the author keeps for download. Releases 1.118 to 1.128 are kept separately in `dist/`.
+This link serves **1.117**, the release the author keeps for download; it still has the former name, Very Peri Serif. Releases 1.118 to 1.129 are kept separately in `dist/`.
 The single working/default branch is `claude/upbeat-faraday-mzabid`.
 [Repository and archive guide](docs/repository.md).
 
-[What changed in release 1.128](docs/release-1.128.md) (in Russian).
+Up to 1.128 the family was called Very Peri Serif. *Aspap* (аспап) is the Kazakh word for an instrument: the name continues that of Instrument Serif.
+[What the new name changes, release 1.129](docs/release-1.129.md) (in Russian).
 
 [Where to switch on kerning and contextual alternates in Word, InDesign, Illustrator, Figma and CSS](docs/programs.md) (in Russian, with the English menu names).
 
@@ -14,9 +15,9 @@ The single working/default branch is `claude/upbeat-faraday-mzabid`.
 
 > A Cyrillic extension of [Instrument Serif](https://github.com/Instrument/instrument-serif): Russian, Kazakh and other Cyrillic alphabets, in the Regular and the Italic.
 
-![Very Peri Serif: Regular and Italic](docs/img/header.svg)
+![Aspap Serif: Regular and Italic](docs/img/header.svg)
 
-Very Peri Serif keeps the Latin of Instrument Serif exactly as it is and adds the Cyrillic it lacks. The new letters
+Aspap Serif keeps the Latin of Instrument Serif exactly as it is and adds the Cyrillic it lacks. The new letters
 are built from the parts of Instrument Serif's own glyphs (its stems, serifs, bowls, terminals and tails) by measured
 rules, so that the Cyrillic has the same condensed proportions, contrast and display character as the Latin. Like the
 original, it is made for large sizes.
@@ -27,16 +28,18 @@ original, it is made for large sizes.
 
 | | |
 |---|---|
-| [`dist/VeryPeriSerif-1.128.zip`](dist/VeryPeriSerif-1.128.zip) | everything below with the licence, in one archive |
+| [`dist/AspapSerif-1.129.zip`](dist/AspapSerif-1.129.zip) | everything below with the licence, in one archive |
 | [`fonts/ttf`](fonts/ttf) | TrueType, for desktop apps (Windows, macOS, Linux, Figma, Adobe, Office) |
 | [`fonts/otf`](fonts/otf) | OpenType CFF, the same design with cubic outlines (install TTF or OTF, not both) |
-| [`fonts/webfonts`](fonts/webfonts) | WOFF2 and [`very-peri-serif.css`](fonts/webfonts/very-peri-serif.css) for websites |
-| [`fonts/variable`](fonts/variable) | the family **Very Peri Serif VF** with an optical size axis, `opsz` 36–144, for large headlines, TTF and WOFF2 |
+| [`fonts/webfonts`](fonts/webfonts) | WOFF2 and [`aspap-serif.css`](fonts/webfonts/aspap-serif.css) for websites |
+| [`fonts/variable`](fonts/variable) | the family **Aspap Serif VF** with an optical size axis, `opsz` 36–144, for large headlines, TTF and WOFF2 |
 | [`docs/specimen`](docs/specimen) | specimen PDF |
 
-Regular and Italic share release **1.128**, dated 30 December 2026. In the Regular м, л and ч now stand in a word
-as dark as the m, v and u of Instrument Serif: м is wider, л and ч are narrower, their pairs are spaced anew.
-Nothing else is redrawn, and the Italic is the drawing of 1.127.
+Regular and Italic share release **1.129**, dated 2 January 2027. Only the name is new: the drawing, the spacing, the
+kerning and the features are those of 1.128. Programs see a new family, so in finished documents the font has to be
+replaced once; the lines do not move.
+
+Since 1.128 м, л and ч of the Regular stand in a word as dark as the m, v and u of Instrument Serif.
 
 Since 1.127 the letters of the Regular adjust their corners to their neighbours: one part stays full, the other
 yields, and almost everywhere one gap of 33 units is kept between them. In the Italic г ғ ү ұ are handwritten
@@ -45,7 +48,7 @@ yields, and almost everywhere one gap of 33 units is kept between them. In the I
 Kerning and contextual alternates (`calt`) have to be on. Word has both switched off by default:
 [where to switch them on](docs/programs.md).
 
-[Changes, checks and limits](docs/release-1.128.md).
+[Changes, checks and limits](docs/release-1.129.md).
 
 The author’s own Italic м from 1.118 is kept in [`data/italic-author-em`](data/italic-author-em).
 Since 1.126 the default т of the Regular is the printed one; **ss08** gives the three-legged т.
@@ -54,9 +57,9 @@ The rounded-arch Cyrillic **л with an exit stroke remains the default in Italic
 **ss10** and `aalt` retain its previous diagonal form.
 [The 1.115 change](docs/el-default-1.115.md).
 
-[Renamed installation copy of 1.128](dist/VeryPeriSerif-T1128.zip): two TTFs under
-**Very Peri Serif T1128**, for installation alongside the main family.
-Earlier releases, including 1.117 to 1.127, remain archived.
+[Test copy of 1.129](dist/AspapSerif-T1129.zip): two TTFs under
+**Aspap Serif T1129**, for installation alongside the main family.
+Earlier releases, including 1.117 to 1.128, remain archived under the former name.
 
 The outlines are checked in every build: dents, breaks, narrow slits at the joins, lines drawn twice. The places
 left on purpose are listed in the release manifest. [How the outlines were cleaned](docs/release-1.120.md) (in Russian).
@@ -98,9 +101,9 @@ python -m pip install -r requirements.txt -r requirements-quality.txt
 make
 ```
 
-For 1.128, `make family` reproduces both styles from the SHA-pinned masters in
-[`data/release-1.128`](data/release-1.128) and the 1.127 archive through
-`tools/refined_release.py`, then the files with the size axis through `tools/variable_release.py`.
+For 1.129, `make family` reproduces both styles from the masters in
+[`data/release-1.128`](data/release-1.128), pinned with the new name in
+[`data/release-1.129`](data/release-1.129), and the 1.128 archive through `tools/refined_release.py`, then the files with the size axis through `tools/variable_release.py`.
 `make` then checks the family, creates proofs and packages
 `fonts/`, [`docs/qa`](docs/qa) and `dist/`. `latest_pinned` in `data/params.json` keeps
 the download link at 1.117.
@@ -110,6 +113,7 @@ Editable sources (UFO, designspace) and how to open and build them: [sources/REA
 
 ## Changelog
 
+- 02.01.2027: family 1.129, renamed from Very Peri Serif to Aspap Serif; nothing redrawn or respaced.
 - 30.12.2026: family 1.128, м л ч of the Regular as dark in a word as the native m v u; the Italic unchanged.
 - 29.12.2026: family 1.127, letters of the Regular adjust their corners to the neighbours with one common gap, a full ear on к, rebuilt tails; handwritten Italic г ғ ү ұ; 51 new characters; files with an optical size axis; errors of the font files fixed.
 - 25.12.2026: family 1.126, printed т by default in the Regular with the three-legged т in ss08, narrower Д Ә Ъ in both styles.
@@ -156,7 +160,7 @@ Instrument Serif was designed by [Rodrigo Fuenzalida](https://rfuenzalida.com) w
 [Jordan Egstad](https://egstad.com), [JD Hooge](http://jdhooge.com/) and [Jack De Caluwé](https://jackdecaluwe.com/) on
 behalf of [Instrument](https://instrument.com). The Cyrillic extension is by [Yerbolat Rakhatuly (DEW)](https://github.com/rahatulyerbolat05-dotcom).
 The Cyrillic de of the Regular is a modified outline of [Cormorant Garamond](https://github.com/CatharsisFonts/Cormorant)
-by the Cormorant Project Authors. Very Peri Serif is not made or endorsed by Instrument.
+by the Cormorant Project Authors. Aspap Serif is not made or endorsed by Instrument.
 
 ## AI disclosure
 
@@ -176,4 +180,4 @@ The methods, successful techniques and failure controls are saved as the
 [Claude Code / Codex skill](skills/ofl-cyrillic-extension/README.md), with a
 [standalone instruction](docs/cyrillic-extension-playbook.md) and
 [portable installation ZIP](dist/skills/ofl-cyrillic-extension-1.0.0.zip).
-It derives a new font model from each input instead of copying Very Peri geometry.
+It derives a new font model from each input instead of copying the geometry of this font.

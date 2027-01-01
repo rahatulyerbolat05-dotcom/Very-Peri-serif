@@ -10,7 +10,7 @@ from pathlib import Path
 from hyperglot.checker import FontChecker
 from hyperglot.languages import Languages
 sys.path.insert(0,str(Path(__file__).resolve().parent))
-from refined_release import baseline,config
+from refined_release import STEM,baseline,config
 
 KNOWN_WARNINGS={'<FontBakeryCheck:contour_count>'}
 
@@ -29,7 +29,7 @@ def warned(report):
 
 def main():
     root=Path('build/release');root.mkdir(parents=True,exist_ok=True)
-    fonts=[root/f'VeryPeriSerif-{s}.ttf' for s in ('Regular','Italic')]
+    fonts=[root/f'{STEM}-{s}.ttf' for s in ('Regular','Italic')]
     report=root/'fontbakery-universal.json'
     report.unlink(missing_ok=True)
     with (root/'fontbakery-universal.log').open('w') as log:

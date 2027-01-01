@@ -12,7 +12,7 @@
     </axis>
   </axes>
   <sources>
-    <source filename="VeryPeriSerif-Regular.ufo" name="Regular" familyname="Very Peri Serif" stylename="Regular">
+    <source filename="AspapSerif-Regular.ufo" name="Regular" familyname="Aspap Serif" stylename="Regular">
       <lib copy="1"/>
       <groups copy="1"/>
       <features copy="1"/>
@@ -21,19 +21,19 @@
         <dimension name="Optical Size" xvalue="0"/>
       </location>
     </source>
-    <source filename="VeryPeriSerif-Regular.ufo" name="Display" familyname="Very Peri Serif" stylename="Display" layer="Display">
+    <source filename="AspapSerif-Regular.ufo" name="Display" familyname="Aspap Serif" stylename="Display" layer="Display">
       <location>
         <dimension name="Optical Size" xvalue="1000"/>
       </location>
     </source>
   </sources>
   <instances>
-    <instance name="Very Peri Serif Regular" familyname="Very Peri Serif" stylename="Regular">
+    <instance name="Aspap Serif Regular" familyname="Aspap Serif" stylename="Regular">
       <location>
         <dimension name="Optical Size" xvalue="0"/>
       </location>
     </instance>
-    <instance name="Very Peri Serif Display" familyname="Very Peri Serif" stylename="Display">
+    <instance name="Aspap Serif Display" familyname="Aspap Serif" stylename="Display">
       <location>
         <dimension name="Optical Size" xvalue="1000"/>
       </location>

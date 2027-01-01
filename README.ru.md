@@ -1,12 +1,13 @@
-# Very Peri Serif
+# Aspap Serif
 
-**[СКАЧАТЬ ШРИФТ — Regular + Italic](dist/VeryPeriSerif-latest.zip)**
+**[СКАЧАТЬ ШРИФТ — Regular + Italic, выпуск 1.117](dist/VeryPeriSerif-latest.zip)**
 
-По этой ссылке отдаётся **1.117**: автор оставил её для скачивания. Выпуски 1.118–1.128 лежат отдельно в `dist/`.
+По этой ссылке отдаётся **1.117**: автор оставил её для скачивания. В этом выпуске ещё прежнее имя, Very Peri Serif. Выпуски 1.118–1.129 лежат отдельно в `dist/`.
 Единственная рабочая ветка — `claude/upbeat-faraday-mzabid`, она же ветка по умолчанию.
 [Как устроены репозиторий и архив](docs/repository.md).
 
-[Что изменилось в выпуске 1.128](docs/release-1.128.md).
+До 1.128 включительно семейство называлось Very Peri Serif. Аспап по-казахски инструмент: имя продолжает имя Instrument Serif.
+[Что меняет новое имя, выпуск 1.129](docs/release-1.129.md).
 
 [Как включить кернинг и подстройку букв в Word, InDesign, Illustrator, Figma и на сайте](docs/programs.md).
 
@@ -14,9 +15,9 @@
 
 > Кириллическое расширение [Instrument Serif](https://github.com/Instrument/instrument-serif): русский, казахский и другие кириллические алфавиты, начертания Regular и Italic.
 
-![Very Peri Serif: Regular и Italic](docs/img/header.svg)
+![Aspap Serif: Regular и Italic](docs/img/header.svg)
 
-Very Peri Serif сохраняет латиницу Instrument Serif без изменений и добавляет кириллицу, которой в нём нет. Новые
+Aspap Serif сохраняет латиницу Instrument Serif без изменений и добавляет кириллицу, которой в нём нет. Новые
 буквы собраны из частей родных глифов Instrument Serif (стоек, засечек, чаш, капель и хвостов) по измеренным правилам,
 чтобы у кириллицы были те же узкие пропорции, контраст и дисплейный характер, что у латиницы. Как и оригинал, шрифт
 рассчитан на крупный кегль.
@@ -27,16 +28,18 @@ Very Peri Serif сохраняет латиницу Instrument Serif без из
 
 | | |
 |---|---|
-| [`dist/VeryPeriSerif-1.128.zip`](dist/VeryPeriSerif-1.128.zip) | всё перечисленное ниже вместе с лицензией, одним архивом |
+| [`dist/AspapSerif-1.129.zip`](dist/AspapSerif-1.129.zip) | всё перечисленное ниже вместе с лицензией, одним архивом |
 | [`fonts/ttf`](fonts/ttf) | TrueType для программ на компьютере (Windows, macOS, Linux, Figma, Adobe, Office) |
 | [`fonts/otf`](fonts/otf) | OpenType CFF, тот же рисунок кубическими кривыми (ставить TTF или OTF, не оба) |
-| [`fonts/webfonts`](fonts/webfonts) | WOFF2 и [`very-peri-serif.css`](fonts/webfonts/very-peri-serif.css) для сайтов |
-| [`fonts/variable`](fonts/variable) | семейство **Very Peri Serif VF** с осью размера `opsz` 36–144 для крупных заголовков, TTF и WOFF2 |
+| [`fonts/webfonts`](fonts/webfonts) | WOFF2 и [`aspap-serif.css`](fonts/webfonts/aspap-serif.css) для сайтов |
+| [`fonts/variable`](fonts/variable) | семейство **Aspap Serif VF** с осью размера `opsz` 36–144 для крупных заголовков, TTF и WOFF2 |
 | [`docs/specimen`](docs/specimen) | образец шрифта в PDF |
 
-Regular и Italic — выпуск **1.128**, 30 декабря 2026 года. В Regular буквы м, л и ч стали такими же тёмными в слове,
-как m, v и u у Instrument Serif: м шире, л и ч уже, их пары расставлены заново. Больше ничего не перерисовано,
-Italic прежний, как в 1.127.
+Regular и Italic — выпуск **1.129**, 2 января 2027 года. Новое только имя: рисунок, интервалы, кернинг и функции те же,
+что в 1.128. Для программ это новое семейство, поэтому в готовых документах шрифт нужно один раз заменить. Строки при
+этом не сдвинутся.
+
+С 1.128 буквы м, л и ч в Regular такие же тёмные в слове, как m, v и u у Instrument Serif.
 
 С 1.127 буквы Regular подстраивают углы под соседей: одна часть остаётся полной, другая уступает, и между ними почти
 везде один просвет, 33 единицы. В Italic буквы г ғ ү ұ рукописные, печатные г и ғ включает **ss04**, у прописных
@@ -45,7 +48,7 @@ Italic прежний, как в 1.127.
 Кернинг и контекстные варианты (`calt`) должны быть включены. В Word по умолчанию выключено и то и другое:
 [где включить](docs/programs.md).
 
-[Изменения, проверки и границы](docs/release-1.128.md).
+[Изменения, проверки и границы](docs/release-1.129.md).
 
 Авторская курсивная м из 1.118 хранится в [`data/italic-author-em`](data/italic-author-em).
 С 1.126 основная т в Regular печатная, трёхногую включает **ss08**.
@@ -54,9 +57,9 @@ Italic прежний, как в 1.127.
 включения наборов. Прежняя диагональная л сохранена в **ss10** и `aalt`.
 [Изменение выпуска 1.115](docs/el-default-1.115.md).
 
-[Переименованная копия 1.128](dist/VeryPeriSerif-T1128.zip) для параллельной установки:
-два TTF, семейство в меню — **Very Peri Serif T1128**.
-Прежние выпуски, включая 1.117–1.127, сохранены в архиве.
+[Пробная копия 1.129](dist/AspapSerif-T1129.zip) для параллельной установки:
+два TTF, семейство в меню — **Aspap Serif T1129**.
+Прежние выпуски, включая 1.117–1.128, сохранены в архиве под прежним именем.
 
 Контуры проверяются при каждой сборке: вмятины, изломы, узкие щели на стыках, линии, обведённые дважды.
 Места, оставленные намеренно, записаны в манифесте выпуска. [Как чистились контуры](docs/release-1.120.md).
@@ -100,8 +103,8 @@ python -m pip install -r requirements.txt -r requirements-quality.txt
 make
 ```
 
-В 1.128 `make family` собирает оба начертания из закреплённых мастеров
-[`data/release-1.128`](data/release-1.128) и архива 1.127 через `tools/refined_release.py`,
+В 1.129 `make family` собирает оба начертания из мастеров [`data/release-1.128`](data/release-1.128),
+закреплённых вместе с новым именем в [`data/release-1.129`](data/release-1.129), и архива 1.128 через `tools/refined_release.py`,
 затем файлы с осью размера через `tools/variable_release.py`.
 `make` затем выполняет проверки, создаёт образцы и пакует `fonts/`, [`docs/qa`](docs/qa)
 и `dist/`. `latest_pinned` в `data/params.json` держит ссылку на 1.117.
@@ -111,6 +114,7 @@ make
 
 ## Изменения
 
+- 02.01.2027: семейство 1.129, новое имя Aspap Serif вместо Very Peri Serif; рисунок и интервалы прежние.
 - 30.12.2026: семейство 1.128, в прямом м л ч такие же тёмные в слове, как родные m v u; курсив прежний.
 - 29.12.2026: семейство 1.127, в прямом буквы подстраивают углы под соседей с одним просветом, полное ушко к, новые хвосты; рукописные курсивные г ғ ү ұ; 51 новый знак; файлы с осью размера; исправлены ошибки файлов шрифта.
 - 25.12.2026: семейство 1.126, в прямом основная т печатная, трёхногая в ss08; Д, Ә, Ъ уже в обоих начертаниях.
@@ -156,7 +160,7 @@ Instrument Serif нарисовал [Rodrigo Fuenzalida](https://rfuenzalida.com
 [Jordan Egstad](https://egstad.com), [JD Hooge](http://jdhooge.com/) и [Jack De Caluwé](https://jackdecaluwe.com/) для
 [Instrument](https://instrument.com). Кириллическое расширение — [Yerbolat Rakhatuly (DEW)](https://github.com/rahatulyerbolat05-dotcom).
 Строчная д в Regular — изменённый контур [Cormorant Garamond](https://github.com/CatharsisFonts/Cormorant)
-(The Cormorant Project Authors). Very Peri Serif не создан и не одобрен компанией Instrument.
+(The Cormorant Project Authors). Aspap Serif не создан и не одобрен компанией Instrument.
 
 ## Участие ИИ
 
@@ -176,4 +180,4 @@ Instrument Serif нарисовал [Rodrigo Fuenzalida](https://rfuenzalida.com
 [отдельная инструкция нейронке](docs/cyrillic-extension-playbook.md) и
 [установочный ZIP](dist/skills/ofl-cyrillic-extension-1.0.0.zip) сохраняют методику,
 удачные приёмы и проверки ошибок. Скилл начинает с закономерностей нового
-исходника, не переносит рисунок и числовые параметры Very Peri.
+исходника, не переносит рисунок и числовые параметры этого шрифта.

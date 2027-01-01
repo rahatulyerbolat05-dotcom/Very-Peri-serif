@@ -1,8 +1,8 @@
 {
-  "date": "2026-12-30",
-  "baseline_commit": "ded3b66945a0a9e54cd0dbde3111cda80182a337",
-  "release": "1.128",
-  "scope": "Pinned masters. Regular: м wider, л and ч narrower with their relatives and contextual forms, so that they stand as dark as the native m, v and u, and the pairs of these letters respaced with the gap of 33 units kept, over 1.127. The Italic master is the 1.127 file byte for byte. Latin, ь ъ ы і and all other letters unchanged.",
+  "date": "2027-01-02",
+  "baseline_commit": "5bf44704e23bd023365e937ef8d65ab52583bd76",
+  "release": "1.129",
+  "scope": "New family name Aspap Serif instead of Very Peri Serif, vendor code ASPP instead of VPER. The masters of both styles are the files of 1.128: no drawing, spacing, kerning, feature or screen program changes.",
   "decisions": [
     {
       "status": "measured",
@@ -359,23 +359,41 @@
     {
       "status": "open",
       "item": "ч is the lightest letter of the Italic, 0.82, and 3 to 8 per cent wider than usual. The Italic was not asked for and not changed."
+    },
+    {
+      "status": "author_request",
+      "item": "The author looked at the suggested names and chose their own: Aspap Serif, from the Kazakh word for an instrument, then asked to rename the font. The name was shown set in the 1.128 files."
+    },
+    {
+      "status": "measured",
+      "item": "All tables of the ten font files except name, head, OS/2 and the names inside CFF are byte for byte those of 1.128. In head only the version, the date and the checksum differ, in OS/2 only the vendor code. Proof sheets of 1.128 and 1.129 differ only in the printed version number."
+    },
+    {
+      "status": "decided_in_build",
+      "item": "The family name is kept in one place, the release manifest. Archives, reports and scripts of earlier releases keep the former name. The download link stays at 1.117. The GitHub repository is not renamed."
+    },
+    {
+      "status": "design",
+      "item": "Cover and last slide of the client presentation laid out again: the descenders of p in the new name ran into the second line. The cover says what the word means. Not seen by the author."
+    },
+    {
+      "status": "open",
+      "item": "The trademark databases TMview, USPTO and WIPO were not searched for the new name. It differs by one letter from the font Asap."
     }
   ],
   "approved_fonts": {
-    "Regular": "8e2ddee4503fe4a2f19aca86698978ca8c594ba25526c8ef8f3996c7b12e07f5",
-    "Italic": "62267d55d0db02256465d65a5ad0d750bf0d96bc9e2753926674311890dc92e4"
+    "Regular": "078147ab026a193672977ffcfa4a4c4ff968fb16676d67c6e8b917af61a5c0c7",
+    "Italic": "91db74c011a9baa8a466d97fad49813de8e1418cfc3e7ccee62cbe90fbd07b2f"
   },
   "optical_acceptance": {
-    "date": "2026-12-30",
-    "reviewer": "Claude; the author saw pictures and a test page of trial 21 on screen and requested the release",
-    "scope": "Screen comparison only. The author saw the trial, not this final build; the evened contextual forms, the pairs in stylistic sets and languages, the thin end of the size axis and small sizes were seen by Claude only. No print, no Kazakh-reading designer.",
+    "date": "2027-01-02",
+    "reviewer": "Claude; the author saw the new name set in the 1.128 files and requested the release",
+    "scope": "Comparison with the accepted sheets of 1.128 point by point: nothing but the version number differs. The author saw neither this build nor the new cover of the presentation. No print, no Kazakh-reading designer.",
     "viewed": [
-      "docs/img/refined-1.128-regular-comparison.png",
-      "docs/img/refined-1.128-regular-alphabet.png",
-      "docs/img/refined-1.128-regular-letters.png",
-      "docs/img/refined-1.128-regular-sizes.png",
-      "docs/img/refined-1.128-italic-alphabet.png",
-      "docs/img/refined-1.128-italic-sizes.png"
+      "docs/img/refined-1.129-regular-alphabet.png",
+      "docs/img/refined-1.129-regular-sizes.png",
+      "docs/img/refined-1.129-italic-alphabet.png",
+      "docs/img/refined-1.129-italic-sizes.png"
     ]
   },
   "previous_approved_fonts": {
@@ -490,6 +508,10 @@
     "1.127": {
       "Regular": "55b2f868afc2d08d446eb059734dc0ab82f66f9f4369c4eb4e3340dac72342b5",
       "Italic": "928ddd69d428a3702526d56f0601e43b666028714aba2b335f48d52c6b17702a"
+    },
+    "1.128": {
+      "Regular": "8e2ddee4503fe4a2f19aca86698978ca8c594ba25526c8ef8f3996c7b12e07f5",
+      "Italic": "62267d55d0db02256465d65a5ad0d750bf0d96bc9e2753926674311890dc92e4"
     }
   },
   "previous_optical_acceptance": {
@@ -1020,6 +1042,19 @@
         "docs/img/refined-1.127-italic-letters.png",
         "docs/img/refined-1.127-italic-signs.png",
         "docs/img/refined-1.127-italic-sizes.png"
+      ]
+    },
+    "1.128": {
+      "date": "2026-12-30",
+      "reviewer": "Claude; the author saw pictures and a test page of trial 21 on screen and requested the release",
+      "scope": "Screen comparison only. The author saw the trial, not this final build; the evened contextual forms, the pairs in stylistic sets and languages, the thin end of the size axis and small sizes were seen by Claude only. No print, no Kazakh-reading designer.",
+      "viewed": [
+        "docs/img/refined-1.128-regular-comparison.png",
+        "docs/img/refined-1.128-regular-alphabet.png",
+        "docs/img/refined-1.128-regular-letters.png",
+        "docs/img/refined-1.128-regular-sizes.png",
+        "docs/img/refined-1.128-italic-alphabet.png",
+        "docs/img/refined-1.128-italic-sizes.png"
       ]
     }
   }

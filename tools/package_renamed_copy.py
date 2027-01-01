@@ -9,6 +9,8 @@ import sys
 import zipfile
 from fontTools.ttLib import TTFont
 import ots
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from refined_release import FAMILY,STEM
 
 
 def main():
@@ -16,8 +18,8 @@ def main():
     version=cfg['version'];tag='T'+version.replace('.','');family=cfg['family']+' '+tag
     dest=Path('dist/test');dest.mkdir(exist_ok=True);members={}
     for style in ('Regular','Italic'):
-        src=Path(cfg['directory'])/f'VeryPeriSerif-{style}.ttf';font=TTFont(src);font.recalcTimestamp=False
-        ps=f'VeryPeriSerif{tag}-{style}'
+        src=Path(cfg['directory'])/f'{STEM}-{style}.ttf';font=TTFont(src);font.recalcTimestamp=False
+        ps=f'{STEM}{tag}-{style}'
         values={1:family,3:f'{version};{cfg["vendor_id"]};{ps}',4:family+' '+style,6:ps}
         for record in font['name'].names:
             if record.nameID in values:record.string=values[record.nameID]
@@ -32,8 +34,8 @@ def main():
         members[target.name]=raw
     for name in ('OFL.txt','AUTHORS.txt','CONTRIBUTORS.txt','FONTLOG.txt'):members[name]=Path(name).read_bytes()
     members['ai-disclosure.json']=Path('font/ai-disclosure.json').read_bytes()
-    members['README.txt']=(f'{family}\n\nRenamed installation copy of Very Peri Serif {version}.\n'
-        f'Переименованная копия Very Peri Serif {version} для отдельной установки.\n\n'
+    members['README.txt']=(f'{family}\n\nRenamed installation copy of {FAMILY} {version}.\n'
+        f'Переименованная копия {FAMILY} {version} для отдельной установки.\n\n'
         f'Cyrillic author / Автор кириллицы: {cfg["cyrillic_author"]}.\n\n'
         f'Install both TTFs. Font-menu family / Имя в списке шрифтов: {family}.\n'
         'Regular and Italic. Outlines, kerning, ligatures and mark anchors match the release.\n'
@@ -45,18 +47,18 @@ def main():
     buffer=io.BytesIO();date=tuple(map(int,cfg['date'].split('-')))+(0,0,0)
     with zipfile.ZipFile(buffer,'w',zipfile.ZIP_DEFLATED) as z:
         for name,raw in sorted(members.items()):
-            info=zipfile.ZipInfo(f'VeryPeriSerif-{tag}/'+name,date_time=date)
+            info=zipfile.ZipInfo(f'{STEM}-{tag}/'+name,date_time=date)
             info.compress_type=zipfile.ZIP_DEFLATED;info.external_attr=0o100644<<16;z.writestr(info,raw)
-    archive=Path('dist')/f'VeryPeriSerif-{tag}.zip';raw=buffer.getvalue()
+    archive=Path('dist')/f'{STEM}-{tag}.zip';raw=buffer.getvalue()
     if archive.exists():assert archive.read_bytes()==raw,'Existing renamed archives are immutable'
     else:archive.write_bytes(raw)
     with zipfile.ZipFile(archive) as z:
         assert z.testzip() is None
-        assert all(z.read(f'VeryPeriSerif-{tag}/'+name)==data for name,data in members.items())
-    release_files=[Path('dist')/f'VeryPeriSerif-{version}.zip',archive]
+        assert all(z.read(f'{STEM}-{tag}/'+name)==data for name,data in members.items())
+    release_files=[Path('dist')/f'{STEM}-{version}.zip',archive]
     release_files+=sorted(p for p in Path(cfg['release_directory']).rglob('*') if p.suffix in ('.ttf','.otf','.woff2'))
     assert len(release_files)==12
-    Path(f'dist/VeryPeriSerif-{version}-SHA256SUMS.txt').write_text(
+    Path(f'dist/{STEM}-{version}-SHA256SUMS.txt').write_text(
         ''.join(hashlib.sha256(p.read_bytes()).hexdigest()+'  '+p.as_posix()+'\n' for p in release_files))
     print(json.dumps({'archive':str(archive),'family':family,'sha256':hashlib.sha256(raw).hexdigest()}))
 

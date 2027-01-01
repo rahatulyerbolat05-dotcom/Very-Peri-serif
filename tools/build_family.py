@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Very Peri Serif as one family: the Regular and the reviewed Italic linked as Regular and Italic (author: "merge them").
+"""The Regular and the Italic as one family: the Regular and the reviewed Italic linked as Regular and Italic (author: "merge them").
 1. Italic completed with the 27 characters only the Regular had: spaces and invisible controls (Regular advances), hyphen/bar/apostrophe
    mapped to the native Italic hyphen, em dash and right quote, the others (figure dash, daggers, primes, currency, numero, schwa) as
    the Regular outlines sheared by 13 degrees about y=255 (the method of the capitals, docs/italic-rules.md 6.0), tidied and faired;
    the mathematical and technical signs (approximately equal, dotted circle, replacement character) stay upright, as in the native Italic.
-2. One family: name IDs 1/2/4/6 (Very Peri Serif / Regular, Italic; VeryPeriSerif-Regular, VeryPeriSerif-Italic), the Regular's copyright,
-   manufacturer, designer, URLs and licence on both, vendor VPER, the same vertical metrics, style linking (fsSelection REGULAR/ITALIC,
+2. One family: name IDs 1/2/4/6 (family and PostScript name from data/params.json), the Regular's copyright,
+   manufacturer, designer, URLs and licence on both, one vendor code, the same vertical metrics, style linking (fsSelection REGULAR/ITALIC,
    macStyle, italicAngle -13), meta table, STAT (wght 400; ital 1 Italic, the Regular has ital 0 elidable linked to 1), Windows names only. Both styles share the release version; data/italic-version.json records the separate drawing revision.
-3. build/release/VeryPeriSerif-Italic.ttf/.woff2 (regular_release.directory), a test pair under the family of the test Regular (dist/test,
+3. build/release/<name>-Italic.ttf/.woff2 (regular_release.directory), a test pair under the family of the test Regular (dist/test,
    tools/make_test_copy.py), build/release/family-validation.json (OpenType Sanitizer, linking, coverage, shaping). The published fonts/,
    docs/qa/ and the release archive in dist/ are written from these by tools/package_release.py.
 Usage: python3 -I tools/build_family.py [italic.ttf]   (default: the latest build/italic-lower/VeryPeriSerifItalicI*.ttf)
@@ -26,7 +26,8 @@ from italic_fair import fair
 
 S=math.tan(math.radians(13));Y0=255
 CONFIG=json.loads(Path('data/params.json').read_text())['regular_release']
-OUT=Path(CONFIG['directory']);REG=OUT/'VeryPeriSerif-Regular.ttf';TEST=Path('dist/test')
+FAMILY=CONFIG['family'];STEM=FAMILY.replace(' ','')
+OUT=Path(CONFIG['directory']);REG=OUT/f'{STEM}-Regular.ttf';TEST=Path('dist/test')
 SPACES=(0x2002,0x2003,0x2007,0x2009,0x200A,0x200B,0x202F,0x2060,0xFEFF)
 NATIVE_MAP={0x2010:'hyphen',0x2011:'hyphen',0x2015:'emdash',0x02BC:'quoteright'}
 UPRIGHT=(0x2248,0x25CC,0xFFFD)
@@ -151,33 +152,33 @@ def main():
     # Windows renderers. Preserve the common typographic line spacing.
     ascent=max(mark_ascent(ita),reg['OS/2'].usWinAscent)
     assert ascent<=reg['OS/2'].usWinAscent, 'Regular build must reserve the family mark ascent'
-    set_names(ita,reg,'Very Peri Serif','Italic','VeryPeriSerif-Italic',version)
+    set_names(ita,reg,FAMILY,'Italic',f'{STEM}-Italic',version)
     ita.recalcTimestamp=False
     ita['head'].created=reg['head'].created;ita['head'].modified=reg['head'].modified
-    ttf=OUT/'VeryPeriSerif-Italic.ttf';ita.save(ttf)
-    woff=OUT/'VeryPeriSerif-Italic.woff2';w=TTFont(ttf);w.recalcTimestamp=False;w.flavor='woff2';w.save(woff)
+    ttf=OUT/f'{STEM}-Italic.ttf';ita.save(ttf)
+    woff=OUT/f'{STEM}-Italic.woff2';w=TTFont(ttf);w.recalcTimestamp=False;w.flavor='woff2';w.save(woff)
     # test pair: the Italic under the family of the test Regular (tools/make_test_copy.py)
-    tag='T'+CONFIG['version'].replace('.','');test=TEST/f'VeryPeriSerif{tag}-Italic.ttf'
-    t=TTFont(ttf);fam=f'Very Peri Serif {tag}'
+    tag='T'+CONFIG['version'].replace('.','');test=TEST/f'{STEM}{tag}-Italic.ttf'
+    t=TTFont(ttf);fam=f'{FAMILY} {tag}'
     for r in t['name'].names:
         if r.nameID==1:r.string=fam
-        elif r.nameID==3:r.string=f'{version};{CONFIG["vendor_id"]};VeryPeriSerif{tag}-Italic'
+        elif r.nameID==3:r.string=f'{version};{CONFIG["vendor_id"]};{STEM}{tag}-Italic'
         elif r.nameID==4:r.string=f'{fam} Italic'
-        elif r.nameID==6:r.string=f'VeryPeriSerif{tag}-Italic'
+        elif r.nameID==6:r.string=f'{STEM}{tag}-Italic'
     t.save(test)
-    checks=validate(REG,ttf);tchecks=validate(TEST/f'VeryPeriSerif{tag}-Regular.ttf',test)
+    checks=validate(REG,ttf);tchecks=validate(TEST/f'{STEM}{tag}-Regular.ttf',test)
     report=dict(regular=dict(file=REG.name,version=CONFIG['version'],sha256=sha(REG)),italic=dict(file=ttf.name,version=version,source=str(src),sha256=sha(ttf),woff2_sha256=sha(woff)),
                 added_to_italic=added,mark_anchors=anchors,native_cyrillic_clones=native_aliases,removed_experimental_glyphs=removed,tabular_figures=figures,kerning=kerning,curve_finish=curve_sources,ghe_width=ghe_width,
-                el_alternate=el_alternate,checks=checks,test_pair=dict(family=fam,files=[f'VeryPeriSerif{tag}-Regular.ttf',test.name],checks=tchecks))
+                el_alternate=el_alternate,checks=checks,test_pair=dict(family=fam,files=[f'{STEM}{tag}-Regular.ttf',test.name],checks=tchecks))
     (OUT/'family-validation.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
     shutil.copyfile('font/README-family.md',OUT/'README-family.md')
-    members=['VeryPeriSerif-Regular.ttf','VeryPeriSerif-Regular.woff2','VeryPeriSerif-Italic.ttf','VeryPeriSerif-Italic.woff2','README-family.md','OFL.txt','AUTHORS.txt','FONTLOG.txt','Cormorant-OFL.txt','Cormorant-NOTICE.txt','family-validation.json']
+    members=[f'{STEM}-Regular.ttf',f'{STEM}-Regular.woff2',f'{STEM}-Italic.ttf',f'{STEM}-Italic.woff2','README-family.md','OFL.txt','AUTHORS.txt','FONTLOG.txt','Cormorant-OFL.txt','Cormorant-NOTICE.txt','family-validation.json']
     sums=''.join(sha(OUT/m)+'  '+m+'\n' for m in sorted(members))
-    archive=OUT/'VeryPeriSerif-Family.zip';date=tuple(map(int,CONFIG['date'].split('-')))+(0,0,0)
+    archive=OUT/f'{STEM}-Family.zip';date=tuple(map(int,CONFIG['date'].split('-')))+(0,0,0)
     with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED) as z:
         for m in sorted(members):
-            info=zipfile.ZipInfo('VeryPeriSerif/'+m,date_time=date);info.compress_type=zipfile.ZIP_DEFLATED;info.external_attr=0o100644<<16;z.writestr(info,(OUT/m).read_bytes())
-        info=zipfile.ZipInfo('VeryPeriSerif/SHA256SUMS-family.txt',date_time=date);info.external_attr=0o100644<<16;z.writestr(info,sums)
+            info=zipfile.ZipInfo(f'{STEM}/'+m,date_time=date);info.compress_type=zipfile.ZIP_DEFLATED;info.external_attr=0o100644<<16;z.writestr(info,(OUT/m).read_bytes())
+        info=zipfile.ZipInfo(f'{STEM}/SHA256SUMS-family.txt',date_time=date);info.external_attr=0o100644<<16;z.writestr(info,sums)
     with zipfile.ZipFile(archive) as z:assert z.testzip() is None
     print(json.dumps(dict(italic=str(ttf),test=str(test),archive=str(archive),added=len(added),checks=sum(checks.values())),ensure_ascii=False))
 

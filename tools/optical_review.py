@@ -14,6 +14,7 @@ from fontTools.ttLib import TTFont
 import pathops
 import polish_audit
 from family_proof import UP,LOW
+from refined_release import STEM
 
 
 def glyph(font,ch):
@@ -28,11 +29,11 @@ def glyph(font,ch):
 def main():
     out=Path('build/release');report={'method':__doc__,'styles':{},'automated_diagnostics_are_not_visual_approval':True}
     for style in ('Regular','Italic'):
-        f=TTFont(out/f'VeryPeriSerif-{style}.ttf');before=TTFont(f'build/premium/before/{style}.ttf')
+        f=TTFont(out/f'{STEM}-{style}.ttf');before=TTFont(f'build/premium/before/{style}.ttf')
         rows={ch:{'before':glyph(before,ch),'after':glyph(f,ch)} for ch in UP+LOW}
         native={ch:glyph(f,ch) for ch in 'HNOAonumcpxyz'}
         report['styles'][style]={'letters':rows,'native_controls':native,
-                                'sha256':hashlib.sha256((out/f'VeryPeriSerif-{style}.ttf').read_bytes()).hexdigest(),
+                                'sha256':hashlib.sha256((out/f'{STEM}-{style}.ttf').read_bytes()).hexdigest(),
                                 'baseline_sha256':hashlib.sha256(Path(f'build/premium/before/{style}.ttf').read_bytes()).hexdigest(),
                                 'zhe_to_en':round(rows['ж']['after']['advance']/rows['н']['after']['advance'],3),
                                 'de_depth':rows['д']['after']['bounds'][1]}

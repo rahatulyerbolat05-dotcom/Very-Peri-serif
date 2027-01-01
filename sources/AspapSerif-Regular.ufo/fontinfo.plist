@@ -11,7 +11,7 @@
     <key>descender</key>
     <integer>-205</integer>
     <key>familyName</key>
-    <string>Very Peri Serif</string>
+    <string>Aspap Serif</string>
     <key>italicAngle</key>
     <integer>0</integer>
     <key>openTypeHeadCreated</key>
@@ -113,7 +113,7 @@
       <integer>69</integer>
     </array>
     <key>openTypeOS2VendorID</key>
-    <string>VPER</string>
+    <string>ASPP</string>
     <key>openTypeOS2WeightClass</key>
     <integer>400</integer>
     <key>openTypeOS2WidthClass</key>
@@ -134,9 +134,9 @@
       <integer>755</integer>
     </array>
     <key>postscriptFontName</key>
-    <string>VeryPeriSerif-Regular</string>
+    <string>AspapSerif-Regular</string>
     <key>postscriptFullName</key>
-    <string>Very Peri Serif Regular</string>
+    <string>Aspap Serif Regular</string>
     <key>postscriptIsFixedPitch</key>
     <false/>
     <key>postscriptOtherBlues</key>
@@ -161,7 +161,7 @@
     <key>postscriptWeightName</key>
     <string>Regular</string>
     <key>styleMapFamilyName</key>
-    <string>Very Peri Serif</string>
+    <string>Aspap Serif</string>
     <key>styleMapStyleName</key>
     <string>regular</string>
     <key>styleName</key>
@@ -171,7 +171,7 @@
     <key>versionMajor</key>
     <integer>1</integer>
     <key>versionMinor</key>
-    <integer>128</integer>
+    <integer>129</integer>
     <key>xHeight</key>
     <integer>510</integer>
   </dict>

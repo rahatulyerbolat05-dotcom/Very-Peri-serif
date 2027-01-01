@@ -16,7 +16,7 @@
 
 Названия даны по английскому интерфейсу. В русском они могут звучать чуть иначе.
 
-| Программа | Кернинг | Контекстные варианты | Проверено на 1.128 |
+| Программа | Кернинг | Контекстные варианты | Проверено на 1.129 |
 |---|---|---|---|
 | Word | `Ctrl+D`, вкладка Advanced, галочка Kerning for fonts, порог 8 пунктов | там же, раздел OpenType Features, галочка Use Contextual Alternates | нет |
 | InDesign | панель Character, кернинг Metrics | меню панели Character, OpenType, Contextual Alternates | нет |
@@ -34,10 +34,10 @@
 
 ```css
 .title {
-  font-family: "Very Peri Serif", serif;
+  font-family: "Aspap Serif", serif;
 }
 .title-wide {
-  font-family: "Very Peri Serif", serif;
+  font-family: "Aspap Serif", serif;
   letter-spacing: 0.02em;
   font-feature-settings: "calt" 1;
 }
@@ -49,7 +49,7 @@
 
 ## Крупные заголовки
 
-Семейство **Very Peri Serif VF** из `fonts/variable` ставится рядом с обычным. Ось Optical Size (`opsz`) идёт от 36 до 144:
+Семейство **Aspap Serif VF** из `fonts/variable` ставится рядом с обычным. Ось Optical Size (`opsz`) идёт от 36 до 144:
 36 это обычный рисунок, 144 с более тонкими линиями. В браузере она работает сама, когда кегль больше 36 px.
 Закрепить обычный рисунок: `font-variation-settings: "opsz" 36`.
 
@@ -77,4 +77,4 @@
 - Illustrator: [справка Adobe](https://helpx.adobe.com/illustrator/desktop/design-with-text/special-characters-glyphs/opentype-panel-overview.html).
 - InDesign: [справка Adobe](https://helpx.adobe.com/indesign/desktop/fonts/opentype-font-attributes.html).
 - Figma: [гид type.today](https://type.today/ru/journal/uiuxtypography).
-- LibreOffice и Chromium: проверено на файлах 1.128. Остальные программы не проверялись ни на одном выпуске.
+- LibreOffice и Chromium: проверено на файлах 1.129. Остальные программы не проверялись ни на одном выпуске.

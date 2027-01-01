@@ -1,9 +1,9 @@
 {
-  "family": "Very Peri Serif",
-  "version": "1.128",
+  "family": "Aspap Serif",
+  "version": "1.129",
   "method": "Pinned masters over the pinned previous release",
-  "baseline_archive": "dist/VeryPeriSerif-1.127.zip",
-  "baseline_sha256": "a191ba7c51002d27c5878649bd4790088fcab26cd612f186d18cc710e7d3e9e3",
+  "baseline_archive": "dist/VeryPeriSerif-1.128.zip",
+  "baseline_sha256": "fd3d4c85604560d61e9d9b8d317e19497991f01dd57289222b40d028234f1ade",
   "masters": {
     "Regular": {
       "path": "data/release-1.128/masters/Regular.ttf",
@@ -15,49 +15,15 @@
     }
   },
   "changed_or_new_drawings": {
-    "Regular": [
-      "uni043B",
-      "uni043C",
-      "uni0447",
-      "uni0459",
-      "uni04B7",
-      "uni04B9",
-      "uni04F5",
-      "uni0447.entry",
-      "uni04B7.entry",
-      "uni04B9.entry",
-      "uni043C.entry",
-      "uni04F5.entry",
-      "uni043C.flag",
-      "uni043C.entry.flag",
-      "uni043B.flag",
-      "uni043B.tight",
-      "uni043B.tight.flag",
-      "uni0447.long",
-      "uni0447.entry.long",
-      "uni04B9.long",
-      "uni04B9.entry.long",
-      "uni04B7.long",
-      "uni04B7.entry.long",
-      "uni043B.flag.long",
-      "uni043B.tight.flag.long",
-      "uni043C.flag.long",
-      "uni043C.entry.flag.long",
-      "uni04F5.long",
-      "uni04F5.entry.long",
-      "uni0513",
-      "uni04CC",
-      "uni04CC.entry",
-      "uni04C6"
-    ],
+    "Regular": [],
     "Italic": []
   },
   "fonts": {
-    "VeryPeriSerif-Italic.otf": "c0558c79c34c9d0594df78bcf3981e32da00fac55e7350b5e8a1e426ac98355d",
-    "VeryPeriSerif-Italic.ttf": "62267d55d0db02256465d65a5ad0d750bf0d96bc9e2753926674311890dc92e4",
-    "VeryPeriSerif-Italic.woff2": "9a0ecd08e5c8826ae418a6d5c0b9f6fbb48a794722bd58b29730740080b29520",
-    "VeryPeriSerif-Regular.otf": "abba881519a7472e6c4d1d86445d59e60b19966921d532c3fffabfaa62ade7aa",
-    "VeryPeriSerif-Regular.ttf": "8e2ddee4503fe4a2f19aca86698978ca8c594ba25526c8ef8f3996c7b12e07f5",
-    "VeryPeriSerif-Regular.woff2": "0e2f39de49fe5fb96a32d1025fd7b38d39179a5d3592f68b5b258233c1a2f28a"
+    "AspapSerif-Italic.otf": "ee9ce877e1babf19b90aa56b071b644b4528e1d36b83b844eee0143762da21c4",
+    "AspapSerif-Italic.ttf": "91db74c011a9baa8a466d97fad49813de8e1418cfc3e7ccee62cbe90fbd07b2f",
+    "AspapSerif-Italic.woff2": "1126d7d31d774783d3e55e3d635de2e2f388bf36f21fb2d4a26bb13c04faf495",
+    "AspapSerif-Regular.otf": "c5e9403d14875c8852dbe4c9016658bcd617ecbe8610f24280480a3b9ff91e98",
+    "AspapSerif-Regular.ttf": "078147ab026a193672977ffcfa4a4c4ff968fb16676d67c6e8b917af61a5c0c7",
+    "AspapSerif-Regular.woff2": "4c31ab677507945c43f62683efef57d8327038a8ef7bede00db4436a96242b59"
   }
 }

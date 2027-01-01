@@ -20,7 +20,7 @@
 - `docs/qa/browser-check.json`: фактически проверенная версия Chromium и SHA256 шести файлов.
 - `docs/qa/reproducibility-1.100.json`: две чистые сборки шести шрифтов, повторный PDF/ZIP и сохранность прежних архивов.
 - `docs/img/premium-regular-alphabet.svg`, `premium-italic-alphabet.svg`, `premium-comparison.svg`, `premium-de-comparison.svg`, `premium-joins.svg`: полный алфавит, сравнения и увеличения ж/з.
-- `docs/specimen/VeryPeriSerif-Family-Specimen.pdf`: слова, алфавиты, функции, ударения, светлый/тёмный набор, 12/24/100 pt.
+- `docs/specimen/AspapSerif-Family-Specimen.pdf`: слова, алфавиты, функции, ударения, светлый/тёмный набор, 12/24/100 pt.
 
 Проверки воспроизводятся через `make` и `make BROWSER=1`; подробности — `font/README.md`.
 

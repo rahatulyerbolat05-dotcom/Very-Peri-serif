@@ -1,0 +1,15 @@
+/* Aspap Serif VF 1.129. SIL Open Font License 1.1, see OFL.txt. */
+@font-face {
+  font-family: "Aspap Serif VF";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("AspapSerifVF-Regular.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Aspap Serif VF";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("AspapSerifVF-Italic.woff2") format("woff2");
+}
