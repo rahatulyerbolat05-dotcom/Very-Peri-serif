@@ -38,21 +38,23 @@ from pptx.oxml.xmlchemy import OxmlElement
 CONFIG = json.loads(Path('data/params.json').read_text(encoding='utf8'))['regular_release']
 VERSION, DATE = CONFIG['version'], CONFIG['date']
 PROJECT = CONFIG['project_url']
+FAMILY = CONFIG['family']
+STEM, NAME = FAMILY.replace(' ', ''), FAMILY.split()[0]
 OUT = Path('docs/presentation') if '--package' in sys.argv else Path('build/presentation/draft')
 BUILD = Path('build/presentation')
-ARCHIVE = Path(f'dist/VeryPeriSerif-Presentation-{VERSION}.zip')
+ARCHIVE = Path(f'dist/{STEM}-Presentation-{VERSION}.zip')
 TOTAL = 16
 W, H = 1600, 900
-INK, PAPER, PERI = '#191A2C', '#F5F1E9', '#6868AC'
+INK, PAPER, LILAC = '#191A2C', '#F5F1E9', '#6868AC'
 PALE, MUTED, CORAL = '#DFDCEE', '#626275', '#EFAC8B'
 MARK = '#E0764B'
 LARGE = 144
 GAP = 33
 CORNERS = ((370, 560), (-25, 150))
-FONT_PATHS = {'R': Path('fonts/ttf/VeryPeriSerif-Regular.ttf'),
-              'I': Path('fonts/ttf/VeryPeriSerif-Italic.ttf'),
-              'RL': Path('fonts/variable/VeryPeriSerifVF-Regular.ttf'),
-              'IL': Path('fonts/variable/VeryPeriSerifVF-Italic.ttf'),
+FONT_PATHS = {'R': Path(f'fonts/ttf/{STEM}-Regular.ttf'),
+              'I': Path(f'fonts/ttf/{STEM}-Italic.ttf'),
+              'RL': Path(f'fonts/variable/{STEM}VF-Regular.ttf'),
+              'IL': Path(f'fonts/variable/{STEM}VF-Italic.ttf'),
               'S': next(p for p in (Path('/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf'), Path('reference/noto/NotoSans-Regular.ttf')) if p.exists())}
 
 
@@ -199,7 +201,7 @@ class Canvas:
     def furniture(self,section,light=False,right_light=False):
         color=PAPER if light else INK
         right_color=PAPER if right_light else color
-        self.text('VERY PERI SERIF',84,63,16,'S',color,tracking=1.6)
+        self.text(FAMILY.upper(),84,63,16,'S',color,tracking=1.6)
         self.text(section,1516,63,16,'S',right_color,align='right',tracking=1.0)
         self.text('YERBOLAT RAKHATULY / DEW',84,852,13,'S',color,tracking=.8)
         if self.number is not None:self.text(f'{self.number:02d} / {TOTAL}',1516,852,13,'S',right_color,align='right',tracking=.8)
@@ -213,21 +215,21 @@ class Canvas:
 
 def slides():
     pages=[]
-    c=Canvas('Very Peri Serif — презентация гарнитуры',PERI,number=1)
+    c=Canvas(FAMILY+' — презентация гарнитуры',LILAC,number=1)
     c.furniture('ПРЕЗЕНТАЦИЯ ГАРНИТУРЫ',True)
-    c.text('Very Peri',80,397,410,'R',PAPER,maxw=1420)
-    c.text('Serif',1460,732,430,'I',PAPER,align='right',maxw=760)
+    c.text(NAME,80,400,412,'R',PAPER,maxw=1420)
+    c.text('Serif',1463,790,400,'I',PAPER,align='right',maxw=760)
     c.line(88,563,481,563,PAPER,1,opacity=.45)
-    c.para(['Акцидентная антиква.','Русский, қазақша, Latin.'],88,620,24,PAPER,38)
+    c.para(['Аспап по-казахски инструмент.','Акцидентная антиква.','Русский, қазақша, Latin.'],88,612,24,PAPER,38)
     c.text('REGULAR / ITALIC',88,755,17,'S',PAPER,tracking=1.2)
     pages.append(c)
 
     c=Canvas('Характер в каждой букве',PAPER,number=2);c.furniture('ХАРАКТЕР')
-    c.hero_stack([('Характер','R',INK),('в каждой','I',PERI),('букве.','R',INK)],84,110,790,248,960,20)
+    c.hero_stack([('Характер','R',INK),('в каждой','I',LILAC),('букве.','R',INK)],84,110,790,248,960,20)
     c.line(1080,154,1080,764,INK,1,.2)
     c.para(['Узкие пропорции.','Выразительный контраст.','Тонкие связи и живые','окончания штрихов.'],1130,235,23,leading=36,maxw=365)
     c.para(['Для айдентики, обложек,','афиш и крупных','редакционных заголовков.'],1130,510,23,leading=36,maxw=365)
-    c.text('01',1130,727,90,'R',PERI)
+    c.text('01',1130,727,90,'R',LILAC)
     c.text('гарнитура / два начертания',1240,722,17,'S',MUTED,maxw=270)
     pages.append(c)
 
@@ -241,7 +243,7 @@ def slides():
     c.para(['Рукописное движение.','Акцент внутри той же системы.'],880,730,22,PAPER,32,maxw=620)
     pages.append(c)
 
-    c=Canvas('Әсемдік әріптен басталады',PERI,number=4);c.furniture('ҚАЗАҚША',True)
+    c=Canvas('Әсемдік әріптен басталады',LILAC,number=4);c.furniture('ҚАЗАҚША',True)
     c.hero_stack([('Әсемдік','R',PAPER),('әріптен','I',PAPER),('басталады.','R',PAPER)],84,110,790,270,1060,20,lang='kk')
     c.line(1190,150,1190,755,PAPER,1,.3)
     for i,text in enumerate(('Әә  Ғғ  Ққ','Ңң  Өө  Ұұ','Үү  Һһ  Іі')):
@@ -283,8 +285,8 @@ def slides():
             x,y=84+362*k,255+272*r
             c.rect(x,y,346,256,PALE if (r+k)%2 else '#FFFFFF')
             c.text(ch,x+104,y+156,190,face,INK,align='center',lang='kk',maxw=150)
-            c.text(ch,x+246,y+156,190,face,PERI,align='center',lang='kk',features={tag:1},maxw=150)
-            c.text(tag,x+22,y+234,15,'S',PERI,tracking=.8)
+            c.text(ch,x+246,y+156,190,face,LILAC,align='center',lang='kk',features={tag:1},maxw=150)
+            c.text(tag,x+22,y+234,15,'S',LILAC,tracking=.8)
             c.text(label,x+324,y+234,15,'S',INK,align='right')
     c.text('Слева основная форма, справа вариант. Верхний ряд Italic, нижний Regular.',84,818,15,'S',MUTED,maxw=1420)
     pages.append(c)
@@ -320,10 +322,10 @@ def slides():
 
     c=Canvas('Обложка — пример применения',PAPER,number=11);c.furniture('ПРИМЕНЕНИЕ / ОБЛОЖКА')
     c.text('Первое',84,320,205,maxw=700)
-    c.text('впечатление.',84,510,205,'I',PERI,maxw=700)
+    c.text('впечатление.',84,510,205,'I',LILAC,maxw=700)
     c.para(['Обложка эссе.','Название становится','главным изображением.'],84,665,23,INK,35,maxw=630)
     c.rect(931,145,505,660,'#D4CEC6')
-    c.rect(908,124,505,660,PERI)
+    c.rect(908,124,505,660,LILAC)
     c.rect(908,124,13,660,'#4E4E87')
     c.text('ЛИТЕРАТУРНАЯ СЕРИЯ / 01',953,182,13,'S',PAPER,tracking=.7,maxw=410)
     c.text('Культура',950,375,153,'R',PAPER,maxw=425)
@@ -333,7 +335,7 @@ def slides():
     c.text('КОНЦЕПТ ОБЛОЖКИ',953,744,12,'S',PAPER,tracking=1,maxw=410)
     pages.append(c)
 
-    c=Canvas('Афиша — пример применения',PERI,number=12);c.furniture('ПРИМЕНЕНИЕ / АФИША',True)
+    c=Canvas('Афиша — пример применения',LILAC,number=12);c.furniture('ПРИМЕНЕНИЕ / АФИША',True)
     c.text('Голос',78,382,365,'RL',PAPER,maxw=1320)
     c.text('формы',1500,713,385,'IL',PAPER,align='right',maxw=1330)
     c.line(86,482,603,482,PAPER,1,.45)
@@ -345,20 +347,20 @@ def slides():
     c.rect(84,123,1432,640,PAPER)
     c.rect(84,123,1432,44,'#D0CDDF')
     for x in (107,128,149):c.circle(x,145,5,'#A09CAF')
-    c.text('VERY PERI JOURNAL',122,217,15,'S',INK,tracking=1)
+    c.text(NAME.upper()+' JOURNAL',122,217,15,'S',INK,tracking=1)
     c.text('КУЛЬТУРА      ДИЗАЙН      СЛОВА',1475,217,13,'S',INK,align='right',tracking=.5)
     c.line(122,245,1475,245,INK,1,.2)
     c.text('Слово',124,410,188,'R',INK,maxw=780)
-    c.text('обретает форму',124,566,184,'I',PERI,maxw=800)
+    c.text('обретает форму',124,566,184,'I',LILAC,maxw=800)
     c.para(['Внимание к букве меняет ощущение от всей страницы.','Заголовок задаёт тон, а паузы помогают его услышать.'],127,646,20,INK,32,maxw=825)
     c.text('ЧИТАТЬ МАТЕРИАЛ',127,724,13,'S',INK,tracking=.8)
     c.parts.append(f'<path d="M302,719 H325 M319,713 L325,719 L319,725" fill="none" stroke="{INK}" stroke-width="1.2"/>')
-    c.rect(1035,284,397,438,PERI)
+    c.rect(1035,284,397,438,LILAC)
     c.text('а',1226,648,685,'I',PAPER,align='center',maxw=350)
     c.text('НАЗВАНИЯ И МАКЕТЫ — КОНЦЕПТЫ ПРИМЕНЕНИЯ',84,803,14,'S',MUTED,tracking=.8)
     pages.append(c)
 
-    c=Canvas('Слова, которые остаются',INK,number=14);c.furniture('VERY PERI SERIF',True)
+    c=Canvas('Слова, которые остаются',INK,number=14);c.furniture(FAMILY.upper(),True)
     c.text('Слова,',84,304,280,'R',PAPER,maxw=1415)
     c.text('которые',84,532,280,'I',PALE,maxw=1415)
     c.text('остаются.',84,760,280,'R',PAPER,maxw=1415)
@@ -370,15 +372,15 @@ def slides():
     assert len(chars)==42
     for i,ch in enumerate(chars):
         col,row=i%7,i//7
-        color=PERI if i>=33 else INK
+        color=LILAC if i>=33 else INK
         c.text(ch+' '+ch.lower(),183+205*col,280+94*row,90,'R',color,align='center',maxw=170,lang='kk')
     c.line(84,791,1516,791,INK,1,.18)
     c.text('92 языка на кириллице по базе Hyperglot, исходная латиница Instrument Serif, цифры и знаки.',84,825,18,'S',MUTED,maxw=1415)
     pages.append(c)
 
     c=Canvas('Авторство, лицензия и файлы',PAPER,number=16);c.furniture('ПРИЛОЖЕНИЕ / О ПРОЕКТЕ')
-    c.text('Very Peri',84,294,235,'R',INK,maxw=730)
-    c.text('Serif',84,507,265,'I',PERI,maxw=730)
+    c.text(NAME,84,291,228,'R',INK,maxw=730)
+    c.text('Serif',84,531,240,'I',LILAC,maxw=730)
     c.text('REGULAR / ITALIC',88,602,18,'S',INK,tracking=1.3)
     c.text('Версия '+VERSION,88,645,21,'S',MUTED)
     c.rect(84,705,545,71,INK)
@@ -395,25 +397,25 @@ def slides():
 
 def posters():
     result=[]
-    c=Canvas('Very Peri Serif / Голос формы',PERI,1080,1350)
-    c.text('VERY PERI SERIF',70,90,19,'S',PAPER,tracking=2)
+    c=Canvas(FAMILY+' / Голос формы',LILAC,1080,1350)
+    c.text(FAMILY.upper(),70,90,19,'S',PAPER,tracking=2)
     c.text('Голос',64,482,355,'RL',PAPER,maxw=945)
     c.text('формы',1010,823,355,'IL',PAPER,align='right',maxw=945)
     c.line(74,1031,1006,1031,PAPER,1,.4)
     c.para(['Русский / Қазақша / Latin','Regular / Italic'],74,1110,26,PAPER,43)
     c.text('YERBOLAT RAKHATULY / DEW',74,1273,16,'S',PAPER,tracking=1)
     result.append(('01-golos-formy',c))
-    c=Canvas('Very Peri Serif / Қазақша',PAPER,1080,1350)
-    c.text('VERY PERI SERIF',70,90,19,'S',INK,tracking=2)
-    c.text('Әсемдік',65,430,287,'R',PERI,maxw=950,lang='kk')
+    c=Canvas(FAMILY+' / Қазақша',PAPER,1080,1350)
+    c.text(FAMILY.upper(),70,90,19,'S',INK,tracking=2)
+    c.text('Әсемдік',65,430,287,'R',LILAC,maxw=950,lang='kk')
     c.text('әріптен',65,682,287,'I',INK,maxw=950,lang='kk')
-    c.text('басталады.',65,942,273,'R',PERI,maxw=950,lang='kk')
+    c.text('басталады.',65,942,273,'R',LILAC,maxw=950,lang='kk')
     c.line(74,1075,1006,1075,INK,1,.2)
     c.text('Ә Ғ Қ Ң Ө Ұ Ү Һ І',74,1174,85,'R',INK,maxw=935,lang='kk')
     c.text('YERBOLAT RAKHATULY / DEW',74,1273,16,'S',INK,tracking=1)
     result.append(('02-asemdik',c))
-    c=Canvas('Very Peri Serif / Хвост қ',INK,1080,1350)
-    c.text('VERY PERI SERIF',70,90,19,'S',PAPER,tracking=2)
+    c=Canvas(FAMILY+' / Хвост қ',INK,1080,1350)
+    c.text(FAMILY.upper(),70,90,19,'S',PAPER,tracking=2)
     c.text('қ',540,955,1330,'R',PALE,align='center',maxw=900,lang='kk')
     c.text('ДЕТАЛЬ С ХАРАКТЕРОМ',74,1215,24,'S',PAPER,tracking=1.1,maxw=935)
     c.text('REGULAR / ҚАЗАҚША',74,1273,16,'S',PAPER,tracking=1)
@@ -429,16 +431,16 @@ def make_pdf(pages):
         (BUILD/f'{i:02d}.pdf').write_bytes(pdf)
         writer.add_page(PdfReader(io.BytesIO(pdf)).pages[0])
     writer.add_annotation(len(pages)-1,Link(rect=(84*.75,(900-776)*.75,629*.75,(900-705)*.75),url=PROJECT))
-    writer.add_metadata({'/Title':'Very Peri Serif — презентация гарнитуры',
+    writer.add_metadata({'/Title':FAMILY+' — презентация гарнитуры',
         '/Author':'Yerbolat Rakhatuly (DEW)',
         '/Subject':'Regular / Italic · Русский / Қазақша / Latin · '+VERSION,
         '/CreationDate':"D:"+DATE.replace('-','')+"000000+05'00'"})
-    with (OUT/'VeryPeriSerif-Presentation.pdf').open('wb') as f:writer.write(f)
+    with (OUT/f'{STEM}-Presentation.pdf').open('wb') as f:writer.write(f)
 
 
 def make_pptx(pages):
     prs=Presentation(); prs.slide_width=Inches(40/3);prs.slide_height=Inches(7.5)
-    prs.core_properties.title='Very Peri Serif — презентация гарнитуры'
+    prs.core_properties.title=FAMILY+' — презентация гарнитуры'
     prs.core_properties.author='Yerbolat Rakhatuly (DEW)'
     prs.core_properties.subject='Regular / Italic · Русский / Қазақша / Latin'
     moment=datetime.datetime(*map(int,DATE.split('-')),tzinfo=datetime.timezone.utc)
@@ -455,10 +457,10 @@ def make_pptx(pages):
                             nsmap={'asvg':'http://schemas.microsoft.com/office/drawing/2016/SVG/main'})
         child.set('{http://schemas.openxmlformats.org/officeDocument/2006/relationships}embed',rid)
         ext.append(child);extlst.append(ext);blip.append(extlst)
-        slide.notes_slide.notes_text_frame.text=(c.title+f'\n\nVery Peri Serif {VERSION}. Кириллица: Yerbolat Rakhatuly (DEW).\n'
+        slide.notes_slide.notes_text_frame.text=(c.title+f'\n\n{FAMILY} {VERSION}. Кириллица: Yerbolat Rakhatuly (DEW).\n'
             'Слайд содержит векторный SVG и PNG для совместимости. Редактируемый вектор — в папке slides.\n'
             'Латинская основа: Instrument Serif. Макеты применения — концепты.')
-    prs.save(OUT/'VeryPeriSerif-Presentation.pptx')
+    prs.save(OUT/f'{STEM}-Presentation.pptx')
 
 
 def contact_sheet(pages):
@@ -473,7 +475,7 @@ def contact_sheet(pages):
 
 
 def viewer(pages):
-    title='Very Peri Serif — презентация'
+    title=FAMILY+' — презентация'
     frames=''.join(f'<section aria-label="{html.escape(c.title,quote=True)}"'+(' class="active"' if i==0 else '')+'>'+c.svg()+'</section>' for i,c in enumerate(pages))
     code='''const pages=[...document.querySelectorAll('section')];let pos=0;function go(step){pages[pos].classList.remove('active');pos=(pos+step+pages.length)%pages.length;pages[pos].classList.add('active');document.getElementById('counter').textContent=(pos+1)+' / '+pages.length;}document.getElementById('prev').onclick=()=>go(-1);document.getElementById('next').onclick=()=>go(1);document.addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(1);}if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(-1);}});document.getElementById('full').onclick=()=>document.documentElement.requestFullscreen?.();'''
     css='''*{box-sizing:border-box}body{margin:0;background:#11121c;color:#f5f1e9;font:14px system-ui}main{height:calc(100dvh - 64px);display:grid;place-items:center;padding:12px}section{display:none;max-width:1600px;width:min(100%,calc((100dvh - 88px)*16/9));box-shadow:0 20px 60px #0005}section.active{display:block}svg{display:block;width:100%;height:auto}nav{height:64px;display:flex;align-items:center;justify-content:center;gap:24px}button{background:transparent;border:1px solid #8b87ac;color:inherit;padding:9px 18px;border-radius:0;cursor:pointer}button:hover{background:#343149}#counter{min-width:50px;text-align:center}@media print{body{background:white}main{display:block;height:auto;padding:0}section{display:block;width:100%;break-after:page;box-shadow:none}nav{display:none}}'''
@@ -481,12 +483,12 @@ def viewer(pages):
 
 
 def package(pages,posters_):
-    readme=f'''Very Peri Serif — презентация для заказчика
+    readme=f'''{FAMILY} — презентация для заказчика
 ==========================================
 Версия шрифта: {VERSION}. Автор кириллицы: Yerbolat Rakhatuly (DEW).
 
-VeryPeriSerif-Presentation.pdf — {len(pages)} векторных слайдов, формат 16:9.
-VeryPeriSerif-Presentation.pptx — те же слайды для показа в PowerPoint.
+{STEM}-Presentation.pdf — {len(pages)} векторных слайдов, формат 16:9.
+{STEM}-Presentation.pptx — те же слайды для показа в PowerPoint.
   SVG даёт векторное изображение в совместимых версиях Office; PNG служит
   резервным отображением. Текст слайдов переведён в контуры.
 presentation.html — автономный просмотр в браузере. Стрелки переключают слайды.
@@ -495,10 +497,10 @@ previews/ — изображения слайдов 2400×1350 px.
 social/ — три постера 4:5, PNG 2160×2700 px и исходные SVG.
 overview.png — обзор всех слайдов.
 
-Надписи набраны настоящими файлами Very Peri Serif {VERSION} и переведены в контуры
+Надписи набраны настоящими файлами {FAMILY} {VERSION} и переведены в контуры
 вместе с кернингом, подстройкой соседних букв и вариантами. Слайд 12, постер
-«Голос формы» и правая половина слайда 10 набраны тонким рисунком (Very Peri
-Serif VF, ось opsz 144). Устанавливать шрифты для просмотра не нужно.
+«Голос формы» и правая половина слайда 10 набраны тонким рисунком ({FAMILY}
+VF, ось opsz 144). Устанавливать шрифты для просмотра не нужно.
 Служебные подписи — Noto Sans. Макеты обложки, афиши и журнала — концепты.
 
 Кириллица: Yerbolat Rakhatuly (DEW). Латинская основа — Instrument Serif,
@@ -528,7 +530,7 @@ PowerPoint, Figma и Illustrator не проверялись; основная �
     buffer=io.BytesIO();day=tuple(map(int,DATE.split('-')))+(0,0,0)
     with zipfile.ZipFile(buffer,'w',zipfile.ZIP_DEFLATED) as z:
         for name,raw in sorted(members.items()):
-            info=zipfile.ZipInfo('VeryPeriSerif-Presentation/'+name,day)
+            info=zipfile.ZipInfo(f'{STEM}-Presentation/'+name,day)
             info.compress_type=zipfile.ZIP_DEFLATED;info.external_attr=0o100644<<16;z.writestr(info,raw)
     if ARCHIVE.exists():assert ARCHIVE.read_bytes()==buffer.getvalue(),'Existing presentation archives are immutable'
     else:ARCHIVE.write_bytes(buffer.getvalue())
@@ -554,7 +556,7 @@ def main():
         cairosvg.svg2png(bytestring=raw,write_to=str(OUT/'social'/(name+'.png')),output_width=2160,output_height=2700)
     make_pdf(pages);make_pptx(pages);contact_sheet(pages);viewer(pages)
     if '--package' in sys.argv:package(pages,posters_)
-    print(json.dumps({'slides':len(pages),'posters':len(posters_),'pdf_pages':len(PdfReader(OUT/'VeryPeriSerif-Presentation.pdf').pages),'source_fonts_unchanged':True}))
+    print(json.dumps({'slides':len(pages),'posters':len(posters_),'pdf_pages':len(PdfReader(OUT/f'{STEM}-Presentation.pdf').pages),'source_fonts_unchanged':True}))
 
 
 if __name__=='__main__':main()

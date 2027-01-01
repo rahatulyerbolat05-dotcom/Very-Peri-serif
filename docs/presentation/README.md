@@ -1,8 +1,8 @@
-# Very Peri Serif — презентация заказчику
+# Aspap Serif — презентация заказчику
 
-**[Скачать PDF, 16 слайдов](VeryPeriSerif-Presentation.pdf)** ·
-[PowerPoint](VeryPeriSerif-Presentation.pptx) ·
-[Полный комплект](../../dist/VeryPeriSerif-Presentation-1.128.zip)
+**[Скачать PDF, 16 слайдов](AspapSerif-Presentation.pdf)** ·
+[PowerPoint](AspapSerif-Presentation.pptx) ·
+[Полный комплект](../../dist/AspapSerif-Presentation-1.129.zip)
 
 ![Обзор презентации](overview.png)
 
@@ -12,7 +12,7 @@
 журнальной веб-страницы. Состав букв, авторство и условия использования вынесены
 в приложение.
 
-Материал набран файлами **Very Peri Serif 1.128**. Кириллица:
+Материал набран файлами **Aspap Serif 1.129**. Кириллица:
 **Yerbolat Rakhatuly (DEW)**. Латинская основа: Instrument Serif; полное
 происхождение и сведения Cormorant приведены на последнем слайде.
 
@@ -36,9 +36,11 @@
 на страницу проекта, разрешение изображений и отсутствие пересечений между
 надписями. PowerPoint-файл открыт в LibreOffice, HTML в Chromium. Приложения
 Office, Figma и Illustrator не запускались.
-[Отчёт проверки](../qa/presentation-1.128.json).
+[Отчёт проверки](../qa/presentation-1.129.json).
 
-Прежние презентации. На 1.127, те же 16 слайдов:
+Прежние презентации, под именем Very Peri Serif. На 1.128, те же 16 слайдов:
+[архив](../../dist/VeryPeriSerif-Presentation-1.128.zip),
+[отчёт](../qa/presentation-1.128.json). На 1.127, те же 16 слайдов:
 [архив](../../dist/VeryPeriSerif-Presentation-1.127.zip),
 [отчёт](../qa/presentation-1.127.json). На 1.114, 14 слайдов:
 [архив](../../dist/VeryPeriSerif-Presentation-1.114.zip),

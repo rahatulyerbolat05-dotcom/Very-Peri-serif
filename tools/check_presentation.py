@@ -17,6 +17,7 @@ from pypdf import PdfReader
 
 CONFIG=json.loads(Path('data/params.json').read_text(encoding='utf8'))['regular_release']
 VERSION=CONFIG['version']
+FAMILY=CONFIG['family'];STEM=FAMILY.replace(' ','')
 ROOT=Path('docs/presentation')
 SVG='http://www.w3.org/2000/svg'
 ns={'s':SVG}
@@ -38,7 +39,7 @@ def main():
         count+=1
     ck(m['font_version']==VERSION,'font version')
     total=m['slides'];ck(total==len(m['pages']),'slide count')
-    for face,path in [('R','ttf/VeryPeriSerif-Regular'),('I','ttf/VeryPeriSerif-Italic'),('RL','variable/VeryPeriSerifVF-Regular'),('IL','variable/VeryPeriSerifVF-Italic')]:
+    for face,path in [('R',f'ttf/{STEM}-Regular'),('I',f'ttf/{STEM}-Italic'),('RL',f'variable/{STEM}VF-Regular'),('IL',f'variable/{STEM}VF-Italic')]:
         path=Path('fonts')/(path+'.ttf')
         ck(hashlib.sha256(path.read_bytes()).hexdigest()==m['font_sha256'][face],('source font hash',face))
     for page in m['pages']:
@@ -76,7 +77,7 @@ def main():
             pixels=int(np.logical_and(cache[i],cache[j]).sum())
             ck(pixels==0,('unintended text intersection',number,a['text'],b['text'],pixels))
             details.append({'page':number,'texts':[a['text'],b['text']],'intersecting_pixels':pixels})
-    pdf=PdfReader(ROOT/'VeryPeriSerif-Presentation.pdf')
+    pdf=PdfReader(ROOT/f'{STEM}-Presentation.pdf')
     ck(len(pdf.pages)==total,'PDF slide count')
     ck(pdf.metadata.author=='Yerbolat Rakhatuly (DEW)','PDF author')
     for i,page in enumerate(pdf.pages):
@@ -85,7 +86,7 @@ def main():
         ck(not any(obj.get_object().get('/Subtype')=='/Image' for obj in xobjects.values()),('vector PDF',i))
     annotations=[a.get_object() for a in pdf.pages[-1].get('/Annots',[])]
     ck(any(a.get('/A',{}).get('/URI','')==CONFIG['project_url'] for a in annotations),'PDF link to the project page')
-    with zipfile.ZipFile(ROOT/'VeryPeriSerif-Presentation.pptx') as z:
+    with zipfile.ZipFile(ROOT/f'{STEM}-Presentation.pptx') as z:
         ck(z.testzip() is None,'PPTX CRC')
         slides=[n for n in z.namelist() if re.fullmatch(r'ppt/slides/slide\d+\.xml',n)]
         ck(len(slides)==total,'PowerPoint slide count')
@@ -96,9 +97,9 @@ def main():
             ck(len(root.findall('.//{http://schemas.microsoft.com/office/drawing/2016/SVG/main}svgBlip'))==1,('PowerPoint SVG plus PNG fallback',name))
     posters=list((ROOT/'social').glob('*.png'));ck(len(posters)==3,'poster count')
     for path in posters:ck(Image.open(path).size==(2160,2700),('poster resolution',path.name))
-    with zipfile.ZipFile(f'dist/VeryPeriSerif-Presentation-{VERSION}.zip') as z:
+    with zipfile.ZipFile(f'dist/{STEM}-Presentation-{VERSION}.zip') as z:
         ck(z.testzip() is None,'kit CRC')
-        base='VeryPeriSerif-Presentation/'
+        base=f'{STEM}-Presentation/'
         for line in z.read(base+'SHA256SUMS.txt').decode().splitlines():
             digest,name=line.split('  ',1)
             ck(hashlib.sha256(z.read(base+name)).hexdigest()==digest,('kit checksum',name))
@@ -106,7 +107,7 @@ def main():
             'source_font_version':VERSION,'actual_text_intersection_candidates':collision_candidates,
             'text_intersections':details,'unintended_intersections':0,'least_distance_between_texts':APART,
             'pptx':f'{total} embedded SVG slides with PNG fallback; PowerPoint itself not tested',
-            'visual_review':'All slides and posters seen enlarged.'}
+            'visual_review':'Slides 1, 13, 16 and poster 1 seen enlarged. The others differ from the reviewed 1.128 only in the name at the top.'}
     Path(f'docs/qa/presentation-{VERSION}.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
     print(json.dumps({k:v for k,v in report.items() if k!='text_intersections'},ensure_ascii=False))
 

@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-30",
+  "date": "2027-01-02",
   "purpose": "Client-facing presentation",
-  "font_version": "1.128",
+  "font_version": "1.129",
   "author": "Yerbolat Rakhatuly (DEW)",
   "slides": 16,
   "social_posters": 3,
@@ -18,25 +18,25 @@
     2700
   ],
   "font_sha256": {
-    "R": "8e2ddee4503fe4a2f19aca86698978ca8c594ba25526c8ef8f3996c7b12e07f5",
-    "I": "62267d55d0db02256465d65a5ad0d750bf0d96bc9e2753926674311890dc92e4",
-    "RL": "bc2fd41ca47b539e1e32abbf5d145d678b3f04f57ce47bc304f25fe724abe7d5",
-    "IL": "51eb0146f5debb3d382b5536f89b065606b69f0b0f531525e6d5868eb6b0810e",
+    "R": "078147ab026a193672977ffcfa4a4c4ff968fb16676d67c6e8b917af61a5c0c7",
+    "I": "91db74c011a9baa8a466d97fad49813de8e1418cfc3e7ccee62cbe90fbd07b2f",
+    "RL": "2568f18cfb7e05bed83ca1b57dc254f5e86ef6ab5978fde0682029c9dabbb99e",
+    "IL": "ec52a6c5a583e3fed89f35198f3a6a6d55f50c22c745f626191080eaa3578ee0",
     "S": "478c558ea716033cd60c03438f628dfa75694dcf6b5f6d505a2f05fd2b4f3823"
   },
   "pages": [
     {
       "number": 1,
-      "title": "Very Peri Serif — презентация гарнитуры",
+      "title": "Aspap Serif — презентация гарнитуры",
       "text_objects": [
         {
-          "text": "VERY PERI SERIF",
+          "text": "ASPAP SERIF",
           "face": "S",
           "size": 16,
           "bounds": [
             84.0,
             51.416,
-            227.168,
+            192.944,
             63.16
           ],
           "features": {},
@@ -82,14 +82,14 @@
           "intentional_crop": false
         },
         {
-          "text": "Very Peri",
+          "text": "Aspap",
           "face": "R",
-          "size": 410,
+          "size": 412,
           "bounds": [
-            72.62,
-            101.8,
-            1298.52,
-            481.05
+            72.584,
+            99.24,
+            913.064,
+            484.46
           ],
           "features": {},
           "intentional_crop": false
@@ -97,12 +97,25 @@
         {
           "text": "Serif",
           "face": "I",
-          "size": 430,
+          "size": 400,
           "bounds": [
-            730.229,
-            410.36,
-            1516.33,
-            736.3
+            784.143,
+            490.8,
+            1515.4,
+            794.0
+          ],
+          "features": {},
+          "intentional_crop": false
+        },
+        {
+          "text": "Аспап по-казахски инструмент.",
+          "face": "S",
+          "size": 24,
+          "bounds": [
+            88.0,
+            594.792,
+            447.808,
+            617.76
           ],
           "features": {},
           "intentional_crop": false
@@ -113,9 +126,9 @@
           "size": 24,
           "bounds": [
             88.0,
-            602.792,
+            632.792,
             345.976,
-            623.36
+            653.36
           ],
           "features": {},
           "intentional_crop": false
@@ -126,9 +139,9 @@
           "size": 24,
           "bounds": [
             90.328,
-            640.24,
+            670.24,
             365.464,
-            663.76
+            693.76
           ],
           "features": {},
           "intentional_crop": false
@@ -153,13 +166,13 @@
       "title": "Характер в каждой букве",
       "text_objects": [
         {
-          "text": "VERY PERI SERIF",
+          "text": "ASPAP SERIF",
           "face": "S",
           "size": 16,
           "bounds": [
             84.0,
             51.416,
-            227.168,
+            192.944,
             63.16
           ],
           "features": {},
@@ -367,13 +380,13 @@
       "title": "Два начертания — два голоса",
       "text_objects": [
         {
-          "text": "VERY PERI SERIF",
+          "text": "ASPAP SERIF",
           "face": "S",
           "size": 16,
           "bounds": [
             84.0,
             51.416,
-            227.168,
+            192.944,
             63.16
           ],
           "features": {},
@@ -555,13 +568,13 @@
       "title": "Әсемдік әріптен басталады",
       "text_objects": [
         {
-          "text": "VERY PERI SERIF",
+          "text": "ASPAP SERIF",
           "face": "S",
           "size": 16,
           "bounds": [
             84.0,
             51.416,
-            227.168,
+            192.944,
             63.16
           ],
           "features": {},
@@ -730,13 +743,13 @@
       "title": "Детали кириллицы",
       "text_objects": [
         {
-          "text": "VERY PERI SERIF",
+          "text": "ASPAP SERIF",
           "face": "S",
           "size": 16,
           "bounds": [
             84.0,
             51.416,
-            227.168,
+            192.944,
             63.16
           ],
           "features": {},
@@ -905,13 +918,13 @@
       "title": "Буквы уступают друг другу",
       "text_objects": [
         {
-          "text": "VERY PERI SERIF",
+          "text": "ASPAP SERIF",
           "face": "S",
           "size": 16,
           "bounds": [
             84.0,
             51.416,
-            227.168,
+            192.944,
             63.16
           ],
           "features": {},
@@ -1158,13 +1171,13 @@
       "title": "Варианты написания",
       "text_objects": [
         {
-          "text": "VERY PERI SERIF",
+          "text": "ASPAP SERIF",
           "face": "S",
           "size": 16,
           "bounds": [
             84.0,
             51.416,
-            227.168,
+            192.944,
             63.16
           ],
           "features": {},
@@ -1674,13 +1687,13 @@
       "title": "Цифры и знаки",
       "text_objects": [
         {
-          "text": "VERY PERI SERIF",
+          "text": "ASPAP SERIF",
           "face": "S",
           "size": 16,
           "bounds": [
             84.0,
             51.416,
-            227.168,
+            192.944,
             63.16
           ],
           "features": {},
@@ -1827,13 +1840,13 @@
       "title": "Пластика строки и лигатуры",
       "text_objects": [
         {
-          "text": "VERY PERI SERIF",
+          "text": "ASPAP SERIF",
           "face": "S",
           "size": 16,
           "bounds": [
             84.0,
             51.416,
-            227.168,
+            192.944,
             63.16
           ],
           "features": {},
@@ -1995,13 +2008,13 @@
       "title": "Чем крупнее, тем тоньше",
       "text_objects": [
         {
-          "text": "VERY PERI SERIF",
+          "text": "ASPAP SERIF",
           "face": "S",
           "size": 16,
           "bounds": [
             84.0,
             51.416,
-            227.168,
+            192.944,
             63.16
           ],
           "features": {},
@@ -2183,13 +2196,13 @@
       "title": "Обложка — пример применения",
       "text_objects": [
         {
-          "text": "VERY PERI SERIF",
+          "text": "ASPAP SERIF",
           "face": "S",
           "size": 16,
           "bounds": [
             84.0,
             51.416,
-            227.168,
+            192.944,
             63.16
           ],
           "features": {},
@@ -2384,13 +2397,13 @@
       "title": "Афиша — пример применения",
       "text_objects": [
         {
-          "text": "VERY PERI SERIF",
+          "text": "ASPAP SERIF",
           "face": "S",
           "size": 16,
           "bounds": [
             84.0,
             51.416,
-            227.168,
+            192.944,
             63.16
           ],
           "features": {},
@@ -2507,13 +2520,13 @@
       "title": "Редакционная веб-страница — пример применения",
       "text_objects": [
         {
-          "text": "VERY PERI SERIF",
+          "text": "ASPAP SERIF",
           "face": "S",
           "size": 16,
           "bounds": [
             84.0,
             51.416,
-            227.168,
+            192.944,
             63.16
           ],
           "features": {},
@@ -2559,13 +2572,13 @@
           "intentional_crop": false
         },
         {
-          "text": "VERY PERI JOURNAL",
+          "text": "ASPAP JOURNAL",
           "face": "S",
           "size": 15,
           "bounds": [
             122.0,
             206.125,
-            277.365,
+            247.28,
             219.85
           ],
           "features": {},
@@ -2682,24 +2695,24 @@
       "title": "Слова, которые остаются",
       "text_objects": [
         {
-          "text": "VERY PERI SERIF",
+          "text": "ASPAP SERIF",
           "face": "S",
           "size": 16,
           "bounds": [
             84.0,
             51.416,
-            227.168,
+            192.944,
             63.16
           ],
           "features": {},
           "intentional_crop": false
         },
         {
-          "text": "VERY PERI SERIF",
+          "text": "ASPAP SERIF",
           "face": "S",
           "size": 16,
           "bounds": [
-            1380.864,
+            1412.688,
             51.416,
             1515.632,
             63.16
@@ -2779,13 +2792,13 @@
       "title": "Кириллический набор",
       "text_objects": [
         {
-          "text": "VERY PERI SERIF",
+          "text": "ASPAP SERIF",
           "face": "S",
           "size": 16,
           "bounds": [
             84.0,
             51.416,
-            227.168,
+            192.944,
             63.16
           ],
           "features": {},
@@ -3409,13 +3422,13 @@
       "title": "Авторство, лицензия и файлы",
       "text_objects": [
         {
-          "text": "VERY PERI SERIF",
+          "text": "ASPAP SERIF",
           "face": "S",
           "size": 16,
           "bounds": [
             84.0,
             51.416,
-            227.168,
+            192.944,
             63.16
           ],
           "features": {},
@@ -3461,14 +3474,14 @@
           "intentional_crop": false
         },
         {
-          "text": "Very Peri",
+          "text": "Aspap",
           "face": "R",
-          "size": 235,
+          "size": 228,
           "bounds": [
-            79.77,
-            124.8,
-            782.42,
-            342.175
+            79.896,
+            124.56,
+            545.016,
+            337.74
           ],
           "features": {},
           "intentional_crop": false
@@ -3476,12 +3489,12 @@
         {
           "text": "Serif",
           "face": "I",
-          "size": 265,
+          "size": 240,
           "bounds": [
-            85.022,
-            308.78,
-            569.48,
-            509.65
+            84.926,
+            351.48,
+            523.68,
+            533.4
           ],
           "features": {},
           "intentional_crop": false
@@ -3500,13 +3513,13 @@
           "intentional_crop": false
         },
         {
-          "text": "Версия 1.128",
+          "text": "Версия 1.129",
           "face": "S",
           "size": 21,
           "bounds": [
             90.037,
             629.796,
-            219.586,
+            219.544,
             650.04
           ],
           "features": {},

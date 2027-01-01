@@ -1,0 +1,23 @@
+{
+  "passed": 6035,
+  "failed": 0,
+  "slides": 16,
+  "social_posters": 3,
+  "pdf_vector": true,
+  "source_font_version": "1.129",
+  "actual_text_intersection_candidates": 1,
+  "text_intersections": [
+    {
+      "page": 9,
+      "texts": [
+        "в деталях.",
+        "office"
+      ],
+      "intersecting_pixels": 0
+    }
+  ],
+  "unintended_intersections": 0,
+  "least_distance_between_texts": 8,
+  "pptx": "16 embedded SVG slides with PNG fallback; PowerPoint itself not tested",
+  "visual_review": "Slides 1, 13, 16 and poster 1 seen enlarged. The others differ from the reviewed 1.128 only in the name at the top."
+}
