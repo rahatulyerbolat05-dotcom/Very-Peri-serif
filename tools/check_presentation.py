@@ -107,7 +107,7 @@ def main():
             'source_font_version':VERSION,'actual_text_intersection_candidates':collision_candidates,
             'text_intersections':details,'unintended_intersections':0,'least_distance_between_texts':APART,
             'pptx':f'{total} embedded SVG slides with PNG fallback; PowerPoint itself not tested',
-            'visual_review':'Slides 1, 13, 16 and poster 1 seen enlarged. The others differ from the reviewed 1.128 only in the name at the top.'}
+            'visual_review':'All slides seen on the contact sheet, slides 1, 6 and 15 enlarged. The layout is that of 1.129, set in the letters of 1.130.'}
     Path(f'docs/qa/presentation-{VERSION}.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
     print(json.dumps({k:v for k,v in report.items() if k!='text_intersections'},ensure_ascii=False))
 
