@@ -12,7 +12,7 @@ from fontTools.pens.transformPen import TransformPen
 from fontTools.misc.timeTools import timestampSinceEpoch
 from cff_outlines import put, share
 
-MANIFEST = Path('data/release-1.129/manifest.json')
+MANIFEST = Path('data/release-1.130/manifest.json')
 NATIVE = Path('reference/instrument-serif/fonts')
 STYLES = ('Regular', 'Italic')
 SHARED = ('GSUB', 'GPOS', 'GDEF', 'name', 'cmap', 'STAT', 'meta', 'OS/2')
@@ -76,15 +76,56 @@ def origins(font, style):
             if n in own or not font['glyf'][n].isComposite()}
 
 
+def curves(style):
+    record = config()['curves']
+    raw = Path(record['path']).read_bytes()
+    assert digest(raw) == record['sha256']
+    return json.loads(raw)[style]
+
+
+def trace(lines, pen):
+    for line in lines:
+        spots = [(*map(int, p.rstrip('~').split(',')), p[-1] != '~') for p in line.split(' ')]
+        pen.moveTo(spots[0][:2])
+        handles = []
+        for x, y, on in spots[1:] + spots[:1]:
+            if not on:
+                handles.append((x, y))
+            elif handles:
+                pen.curveTo(*handles, (x, y))
+                handles = []
+            elif (x, y) != spots[0][:2]:
+                pen.lineTo((x, y))
+        pen.closePath()
+
+
+def placer(font, style):
+    known, source, drawn = origins(font, style), native(style, 'otf').getGlyphSet(), curves(style)
+    glyphs = font.getGlyphSet()
+
+    def place(name, pen, x=0, y=0):
+        moved = TransformPen(pen, (1, 0, 0, 1, x, y))
+        if name not in known:
+            for part in font['glyf'][name].components:
+                place(part.glyphName, pen, x + part.x, y + part.y)
+        elif known[name]:
+            source[known[name]].draw(moved)
+        elif name in drawn:
+            trace(drawn[name]['base'], moved)
+        else:
+            glyphs[name].draw(ReverseContourPen(moved))
+
+    return place
+
+
 def convert(src, dst):
     tt = TTFont(src)
     style = 'Italic' if tt['post'].italicAngle else 'Regular'
     otf = TTFont(io.BytesIO(baseline(style, 'otf')))
     otf.recalcTimestamp = False
-    order, glyphs = tt.getGlyphOrder(), tt.getGlyphSet()
+    order = tt.getGlyphOrder()
     assert order[:len(otf.getGlyphOrder())] == otf.getGlyphOrder()
     first = native(style, 'otf')
-    known, source = origins(tt, style), first.getGlyphSet()
     top = otf['CFF '].cff.topDictIndex[0]
     top.version, top.Weight = config()['version'], 'Regular'
     top.FamilyName, top.FullName = FAMILY, f'{FAMILY} {style}'
@@ -92,15 +133,7 @@ def convert(src, dst):
     for key in ('BlueScale', 'BlueFuzz', 'StdHW', 'StdVW', 'StemSnapH', 'StemSnapV'):
         setattr(top.Private, key, getattr(first['CFF '].cff.topDictIndex[0].Private, key))
 
-    def place(name, pen, x=0, y=0):
-        if name not in known:
-            for part in tt['glyf'][name].components:
-                place(part.glyphName, pen, x + part.x, y + part.y)
-        elif known[name]:
-            source[known[name]].draw(TransformPen(pen, (1, 0, 0, 1, x, y)))
-        else:
-            glyphs[name].draw(ReverseContourPen(TransformPen(pen, (1, 0, 0, 1, x, y))))
-
+    place = placer(tt, style)
     for name in order:
         put(otf, name, tt['hmtx'][name][0], lambda pen: place(name, pen))
     share(otf)

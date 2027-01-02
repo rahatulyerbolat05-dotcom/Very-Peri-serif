@@ -65,17 +65,22 @@
       <string>Oslash</string>
       <string>Otilde</string>
       <string>Q</string>
-      <string>Ya-cy</string>
       <string>Qa-cy</string>
     </array>
     <key>public.kern1.De-cy</key>
     <array>
       <string>De-cy</string>
       <string>Tse-cy</string>
+      <string>Ya-cy</string>
       <string>Cheverticalstroke-cy</string>
-      <string>Imacron-cy</string>
-      <string>Idieresis-cy</string>
       <string>Chedieresis-cy</string>
+    </array>
+    <key>public.kern1.Delta</key>
+    <array>
+      <string>twoinferior</string>
+      <string>threeinferior</string>
+      <string>eightinferior</string>
+      <string>Delta</string>
     </array>
     <key>public.kern1.Dje-cy</key>
     <array>
@@ -83,13 +88,6 @@
       <string>Gemiddlehook-cy</string>
       <string>Enhook-cy</string>
       <string>Elhook-cy</string>
-    </array>
-    <key>public.kern1.Dzhe-cy</key>
-    <array>
-      <string>T_Ii-cy</string>
-      <string>T_El-cy</string>
-      <string>A_El-cy</string>
-      <string>Dzhe-cy</string>
     </array>
     <key>public.kern1.E</key>
     <array>
@@ -106,13 +104,6 @@
       <string>OE</string>
       <string>Iebreve-cy</string>
       <string>Etilde</string>
-    </array>
-    <key>public.kern1.Ef-cy</key>
-    <array>
-      <string>Ef-cy</string>
-      <string>T_En-cy</string>
-      <string>T_Endescender-cy</string>
-      <string>A_En-cy</string>
     </array>
     <key>public.kern1.El-cy_A</key>
     <array>
@@ -185,10 +176,10 @@
       <string>Che-cy</string>
       <string>Sha-cy</string>
       <string>Shcha-cy</string>
-      <string>Yeru-cy</string>
       <string>Chedescender-cy</string>
+      <string>Imacron-cy</string>
+      <string>Idieresis-cy</string>
       <string>Chekhakassian-cy</string>
-      <string>Yerudieresis-cy</string>
     </array>
     <key>public.kern1.J</key>
     <array>
@@ -206,11 +197,10 @@
     </array>
     <key>public.kern1.Kabashkir-cy</key>
     <array>
-      <string>Pe-cy_K</string>
-      <string>Pe-cy_Kadescender-cy</string>
       <string>T_K</string>
       <string>T_Kadescender-cy</string>
       <string>A_K</string>
+      <string>A_Ha-cy</string>
       <string>Kabashkir-cy</string>
     </array>
     <key>public.kern1.L</key>
@@ -241,6 +231,12 @@
       <string>Obarred-cy</string>
       <string>Obarreddieresis-cy</string>
     </array>
+    <key>public.kern1.Omega</key>
+    <array>
+      <string>sevensuperior</string>
+      <string>nineinferior</string>
+      <string>Omega</string>
+    </array>
     <key>public.kern1.P</key>
     <array>
       <string>P</string>
@@ -250,6 +246,11 @@
       <string>Em-cy_Er-cy</string>
       <string>Pe-cy_Er-cy</string>
       <string>T_Er-cy</string>
+    </array>
+    <key>public.kern1.Pe-cy_K</key>
+    <array>
+      <string>Pe-cy_K</string>
+      <string>Pe-cy_Kadescender-cy</string>
     </array>
     <key>public.kern1.R</key>
     <array>
@@ -285,13 +286,20 @@
       <string>Tcommaaccent</string>
       <string>tenge</string>
     </array>
+    <key>public.kern1.T_El-cy</key>
+    <array>
+      <string>T_El-cy</string>
+      <string>A_El-cy</string>
+    </array>
+    <key>public.kern1.T_En-cy</key>
+    <array>
+      <string>T_En-cy</string>
+      <string>T_Endescender-cy</string>
+      <string>A_En-cy</string>
+    </array>
     <key>public.kern1.T_U-cy</key>
     <array>
       <string>T_U-cy</string>
-      <string>T_T</string>
-    </array>
-    <key>public.kern1.T_Ustraightstroke-cy</key>
-    <array>
       <string>T_Ustraightstroke-cy</string>
       <string>T_Ustraight-cy</string>
     </array>
@@ -341,7 +349,6 @@
     <array>
       <string>X</string>
       <string>Ha-cy</string>
-      <string>A_Ha-cy</string>
       <string>Hadescender-cy</string>
     </array>
     <key>public.kern1.Y</key>
@@ -353,12 +360,18 @@
       <string>Ygrave</string>
       <string>yen</string>
     </array>
+    <key>public.kern1.Yeru-cy</key>
+    <array>
+      <string>Yeru-cy</string>
+      <string>Yerudieresis-cy</string>
+    </array>
     <key>public.kern1.Z</key>
     <array>
       <string>Z</string>
       <string>Zacute</string>
       <string>Zcaron</string>
       <string>Zdotaccent</string>
+      <string>question</string>
     </array>
     <key>public.kern1.Ze-cy</key>
     <array>
@@ -376,14 +389,6 @@
     <key>public.kern1.a</key>
     <array>
       <string>a</string>
-      <string>aogonek</string>
-      <string>a.ss01</string>
-      <string>aogonek.ss01</string>
-      <string>a-cy</string>
-      <string>adieresis-cy</string>
-    </array>
-    <key>public.kern1.agrave</key>
-    <array>
       <string>aacute</string>
       <string>abreve</string>
       <string>acaron</string>
@@ -391,8 +396,10 @@
       <string>adieresis</string>
       <string>agrave</string>
       <string>amacron</string>
+      <string>aogonek</string>
       <string>aring</string>
       <string>atilde</string>
+      <string>a.ss01</string>
       <string>aacute.ss01</string>
       <string>abreve.ss01</string>
       <string>acaron.ss01</string>
@@ -400,12 +407,20 @@
       <string>adieresis.ss01</string>
       <string>agrave.ss01</string>
       <string>amacron.ss01</string>
+      <string>aogonek.ss01</string>
       <string>aring.ss01</string>
       <string>atilde.ss01</string>
       <string>a-cy.ss01</string>
-      <string>el-cy.ss10</string>
+      <string>a-cy</string>
+      <string>adieresis-cy</string>
       <string>adotaccent</string>
       <string>adotaccent.ss01</string>
+    </array>
+    <key>public.kern1.acute</key>
+    <array>
+      <string>acute</string>
+      <string>hungarumlaut</string>
+      <string>tilde</string>
     </array>
     <key>public.kern1.ampersand</key>
     <array>
@@ -418,7 +433,6 @@
       <string>asterisk</string>
       <string>degree</string>
       <string>asciicircum</string>
-      <string>schwa</string>
     </array>
     <key>public.kern1.b</key>
     <array>
@@ -429,18 +443,20 @@
     </array>
     <key>public.kern1.backslash</key>
     <array>
+      <string>tcaron</string>
       <string>f_f_i</string>
+      <string>f_f_l</string>
       <string>backslash</string>
     </array>
     <key>public.kern1.be-cy</key>
     <array>
-      <string>ve-cy</string>
       <string>be-cy</string>
       <string>be-cy.srb</string>
     </array>
     <key>public.kern1.braceleft</key>
     <array>
       <string>braceleft</string>
+      <string>Dzhe-cy</string>
       <string>braceleft.case</string>
     </array>
     <key>public.kern1.braceright</key>
@@ -450,14 +466,12 @@
     </array>
     <key>public.kern1.c</key>
     <array>
-      <string>Thorn</string>
       <string>c</string>
       <string>ccedilla</string>
       <string>cdotaccent</string>
       <string>c.ss01</string>
       <string>ccedilla.ss01</string>
       <string>cdotaccent.ss01</string>
-      <string>zhe-cy.ss05</string>
       <string>e-cy</string>
     </array>
     <key>public.kern1.cedilla</key>
@@ -467,23 +481,14 @@
     </array>
     <key>public.kern1.cent</key>
     <array>
-      <string>cacute</string>
-      <string>ccaron</string>
-      <string>cacute.ss01</string>
-      <string>ccaron.ss01</string>
+      <string>Thorn</string>
       <string>cent</string>
     </array>
     <key>public.kern1.chedescender-cy</key>
     <array>
-      <string>te-cy.srb</string>
       <string>chedescender-cy</string>
       <string>cheverticalstroke-cy</string>
       <string>chedieresis-cy</string>
-    </array>
-    <key>public.kern1.colon</key>
-    <array>
-      <string>colon</string>
-      <string>semicolon</string>
     </array>
     <key>public.kern1.comma</key>
     <array>
@@ -505,6 +510,12 @@
       <string>dagger</string>
       <string>daggerdbl</string>
     </array>
+    <key>public.kern1.dje-cy</key>
+    <array>
+      <string>dje-cy</string>
+      <string>enhook-cy</string>
+      <string>elhook-cy</string>
+    </array>
     <key>public.kern1.e</key>
     <array>
       <string>ae</string>
@@ -522,20 +533,22 @@
       <string>ecircumflex.ss01</string>
       <string>edotaccent.ss01</string>
       <string>egrave.ss01</string>
+      <string>emacron.ss01</string>
       <string>eogonek.ss01</string>
-      <string>de-cy</string>
-      <string>iebreve-cy</string>
-      <string>iebreve-cy.ss01</string>
+      <string>ie-cy</string>
     </array>
-    <key>public.kern1.endescender-cy</key>
+    <key>public.kern1.edieresis</key>
     <array>
-      <string>endescender-cy</string>
-      <string>eltail-cy</string>
+      <string>edieresis</string>
+      <string>emacron</string>
+      <string>edieresis.ss01</string>
+      <string>ie-cy.ss01</string>
     </array>
-    <key>public.kern1.enhook-cy</key>
+    <key>public.kern1.en-cy</key>
     <array>
-      <string>enhook-cy</string>
-      <string>elhook-cy</string>
+      <string>en-cy</string>
+      <string>che-cy</string>
+      <string>chekhakassian-cy</string>
     </array>
     <key>public.kern1.ereversed-cy</key>
     <array>
@@ -555,9 +568,9 @@
     </array>
     <key>public.kern1.exclam</key>
     <array>
-      <string>tcaron</string>
-      <string>f_f_l</string>
       <string>exclam</string>
+      <string>numbersign</string>
+      <string>section</string>
     </array>
     <key>public.kern1.exclamdown</key>
     <array>
@@ -574,13 +587,23 @@
     <key>public.kern1.fhook</key>
     <array>
       <string>fhook</string>
-      <string>tripleprime</string>
+      <string>zeroinferior</string>
     </array>
     <key>public.kern1.fiveinferior</key>
     <array>
       <string>fiveinferior</string>
-      <string>onethird</string>
-      <string>twothirds</string>
+      <string>sixinferior</string>
+    </array>
+    <key>public.kern1.fivesuperior</key>
+    <array>
+      <string>T_T</string>
+      <string>fivesuperior</string>
+      <string>sixsuperior</string>
+    </array>
+    <key>public.kern1.foursuperior</key>
+    <array>
+      <string>foursuperior</string>
+      <string>nine.dnom</string>
     </array>
     <key>public.kern1.g</key>
     <array>
@@ -598,6 +621,7 @@
     </array>
     <key>public.kern1.ge-cy</key>
     <array>
+      <string>gestroke-cy</string>
       <string>ge-cy</string>
       <string>gje-cy</string>
       <string>gedescender-cy</string>
@@ -609,6 +633,7 @@
     </array>
     <key>public.kern1.geupturn-cy</key>
     <array>
+      <string>Gestroke-cy</string>
       <string>geupturn-cy</string>
       <string>enge-cy</string>
     </array>
@@ -617,21 +642,9 @@
       <string>dieresis</string>
       <string>dotaccent</string>
       <string>grave</string>
-      <string>acute</string>
-      <string>hungarumlaut</string>
       <string>breve</string>
       <string>ring</string>
-      <string>tilde</string>
       <string>macron</string>
-    </array>
-    <key>public.kern1.greater</key>
-    <array>
-      <string>periodcentered</string>
-      <string>bullet</string>
-      <string>periodcentered.loclCAT</string>
-      <string>periodcentered.loclCAT.case</string>
-      <string>greater</string>
-      <string>asciitilde</string>
     </array>
     <key>public.kern1.guillemetright</key>
     <array>
@@ -651,16 +664,12 @@
       <string>ntilde</string>
       <string>f_h</string>
       <string>shha-cy</string>
-      <string>dje-cy</string>
       <string>gemiddlehook-cy</string>
     </array>
     <key>public.kern1.hardsign-cy</key>
     <array>
       <string>softsign-cy</string>
       <string>hardsign-cy</string>
-      <string>lje-cy</string>
-      <string>nje-cy</string>
-      <string>yat-cy</string>
     </array>
     <key>public.kern1.hyphen</key>
     <array>
@@ -677,11 +686,11 @@
       <string>idotless</string>
       <string>iacute</string>
       <string>icircumflex</string>
+      <string>idotaccent</string>
       <string>igrave</string>
+      <string>iogonek</string>
       <string>f_i</string>
-      <string>gestroke-cy</string>
-      <string>ef-cy</string>
-      <string>gestroke-cy.ss04</string>
+      <string>yi-cy</string>
     </array>
     <key>public.kern1.idieresis</key>
     <array>
@@ -689,31 +698,20 @@
       <string>imacron</string>
       <string>gje-cy.locl</string>
     </array>
-    <key>public.kern1.ie-cy</key>
+    <key>public.kern1.iebreve-cy</key>
     <array>
-      <string>edieresis</string>
-      <string>emacron</string>
-      <string>edieresis.ss01</string>
-      <string>emacron.ss01</string>
-      <string>ie-cy.ss01</string>
-      <string>ie-cy</string>
+      <string>iebreve-cy</string>
+      <string>iebreve-cy.ss01</string>
     </array>
     <key>public.kern1.iishort-cy</key>
     <array>
       <string>sha-cy</string>
-      <string>en-cy</string>
       <string>iishort-cy</string>
       <string>yeru-cy</string>
-      <string>che-cy</string>
       <string>ya-cy</string>
-      <string>chekhakassian-cy</string>
+      <string>endescender-cy</string>
+      <string>te-cy.srb</string>
       <string>yerudieresis-cy</string>
-    </array>
-    <key>public.kern1.iogonek</key>
-    <array>
-      <string>idotaccent</string>
-      <string>iogonek</string>
-      <string>yi-cy</string>
     </array>
     <key>public.kern1.j</key>
     <array>
@@ -726,14 +724,7 @@
     <array>
       <string>k</string>
       <string>kcommaaccent</string>
-    </array>
-    <key>public.kern1.ka-cy</key>
-    <array>
-      <string>ka-cy</string>
-      <string>kabashkir-cy</string>
-      <string>kaverticalstroke-cy</string>
-      <string>kje-cy</string>
-      <string>kahook-cy</string>
+      <string>zhe-cy.ss05</string>
     </array>
     <key>public.kern1.l</key>
     <array>
@@ -747,7 +738,12 @@
     <array>
       <string>multiply</string>
       <string>less</string>
-      <string>replacementCharacter</string>
+    </array>
+    <key>public.kern1.lje-cy</key>
+    <array>
+      <string>lje-cy</string>
+      <string>nje-cy</string>
+      <string>yat-cy</string>
     </array>
     <key>public.kern1.minute</key>
     <array>
@@ -758,10 +754,15 @@
     <array>
       <string>n</string>
       <string>u</string>
+      <string>uacute</string>
+      <string>ubreve</string>
+      <string>ucircumflex</string>
+      <string>ugrave</string>
       <string>uogonek</string>
       <string>el-cy</string>
       <string>em-cy</string>
       <string>te-cy</string>
+      <string>el-cy.ss10</string>
     </array>
     <key>public.kern1.nbspace</key>
     <array>
@@ -786,24 +787,18 @@
       <string>southEastArrow</string>
       <string>southWestArrow</string>
       <string>northWestArrow</string>
-      <string>zero.dnom</string>
-      <string>zeroinferior</string>
-      <string>one.dnom</string>
-      <string>two.dnom</string>
-      <string>three.dnom</string>
-      <string>four.dnom</string>
-      <string>five.dnom</string>
-      <string>six.dnom</string>
-      <string>eight.dnom</string>
-      <string>nine.dnom</string>
-      <string>nineinferior</string>
-      <string>Delta</string>
       <string>integral</string>
     </array>
-    <key>public.kern1.numbersign</key>
+    <key>public.kern1.nine</key>
     <array>
-      <string>numbersign</string>
-      <string>section</string>
+      <string>nine</string>
+      <string>periodcentered</string>
+      <string>bullet</string>
+      <string>periodcentered.loclCAT</string>
+      <string>periodcentered.loclCAT.case</string>
+      <string>greater</string>
+      <string>asciitilde</string>
+      <string>replacementCharacter</string>
     </array>
     <key>public.kern1.o</key>
     <array>
@@ -821,6 +816,12 @@
       <string>bracketleft.case</string>
       <string>bracketright.case</string>
     </array>
+    <key>public.kern1.onehalf</key>
+    <array>
+      <string>two.dnom</string>
+      <string>eight.dnom</string>
+      <string>onehalf</string>
+    </array>
     <key>public.kern1.oneinferior</key>
     <array>
       <string>oneinferior</string>
@@ -828,8 +829,30 @@
     </array>
     <key>public.kern1.onequarter</key>
     <array>
+      <string>four.dnom</string>
       <string>onequarter</string>
       <string>threequarters</string>
+    </array>
+    <key>public.kern1.onesuperior</key>
+    <array>
+      <string>nine.tnum</string>
+      <string>onesuperior</string>
+    </array>
+    <key>public.kern1.onethird</key>
+    <array>
+      <string>three.dnom</string>
+      <string>six.dnom</string>
+      <string>onethird</string>
+      <string>twothirds</string>
+    </array>
+    <key>public.kern1.ordmasculine</key>
+    <array>
+      <string>cacute</string>
+      <string>ccaron</string>
+      <string>cacute.ss01</string>
+      <string>ccaron.ss01</string>
+      <string>ordmasculine</string>
+      <string>schwa</string>
     </array>
     <key>public.kern1.p</key>
     <array>
@@ -872,12 +895,6 @@
       <string>q</string>
       <string>q_j</string>
       <string>qa-cy</string>
-    </array>
-    <key>public.kern1.question</key>
-    <array>
-      <string>question</string>
-      <string>fivesuperior</string>
-      <string>sixsuperior</string>
     </array>
     <key>public.kern1.questiondown</key>
     <array>
@@ -925,14 +942,13 @@
     <key>public.kern1.seven</key>
     <array>
       <string>seven</string>
-      <string>nine</string>
+      <string>colon</string>
+      <string>semicolon</string>
     </array>
     <key>public.kern1.slash</key>
     <array>
-      <string>two</string>
-      <string>six</string>
-      <string>eight</string>
       <string>slash</string>
+      <string>equal</string>
     </array>
     <key>public.kern1.sterling</key>
     <array>
@@ -943,36 +959,46 @@
     <array>
       <string>t</string>
       <string>tcommaaccent</string>
+      <string>hryvnia</string>
     </array>
     <key>public.kern1.three</key>
     <array>
       <string>three</string>
-      <string>four</string>
       <string>five</string>
+      <string>six</string>
     </array>
-    <key>public.kern1.threeinferior</key>
+    <key>public.kern1.threesuperior</key>
     <array>
-      <string>threeinferior</string>
-      <string>sixinferior</string>
+      <string>zero.tnum</string>
+      <string>threesuperior</string>
+      <string>one.dnom</string>
+      <string>five.dnom</string>
+    </array>
+    <key>public.kern1.tripleprime</key>
+    <array>
+      <string>six.tnum</string>
+      <string>T_Ii-cy</string>
+      <string>tripleprime</string>
     </array>
     <key>public.kern1.tse-cy</key>
     <array>
-      <string>Gestroke-cy</string>
       <string>tse-cy</string>
       <string>shcha-cy</string>
+    </array>
+    <key>public.kern1.two</key>
+    <array>
+      <string>two</string>
+      <string>four</string>
+      <string>eight</string>
     </array>
     <key>public.kern1.twosuperior</key>
     <array>
       <string>twosuperior</string>
       <string>eightsuperior</string>
     </array>
-    <key>public.kern1.ugrave</key>
+    <key>public.kern1.udieresis</key>
     <array>
-      <string>uacute</string>
-      <string>ubreve</string>
-      <string>ucircumflex</string>
       <string>udieresis</string>
-      <string>ugrave</string>
       <string>uhungarumlaut</string>
       <string>umacron</string>
       <string>uring</string>
@@ -990,8 +1016,18 @@
       <string>yacute</string>
       <string>ycircumflex</string>
       <string>ygrave</string>
+      <string>ef-cy</string>
       <string>er-cy</string>
       <string>u-cy.tuck</string>
+    </array>
+    <key>public.kern1.ve-cy</key>
+    <array>
+      <string>ka-cy</string>
+      <string>ve-cy</string>
+      <string>kabashkir-cy</string>
+      <string>kaverticalstroke-cy</string>
+      <string>kje-cy</string>
+      <string>kahook-cy</string>
     </array>
     <key>public.kern1.w</key>
     <array>
@@ -1007,6 +1043,7 @@
       <string>x</string>
       <string>ha-cy</string>
       <string>hadescender-cy</string>
+      <string>gestroke-cy.ss04</string>
     </array>
     <key>public.kern1.ydieresis</key>
     <array>
@@ -1025,7 +1062,7 @@
       <string>zacute</string>
       <string>zcaron</string>
       <string>zdotaccent</string>
-      <string>hryvnia</string>
+      <string>eltail-cy</string>
     </array>
     <key>public.kern1.ze-cy</key>
     <array>
@@ -1040,6 +1077,16 @@
       <string>guilsinglleft</string>
       <string>guillemetleft.case</string>
       <string>guilsinglleft.case</string>
+    </array>
+    <key>public.kern1.zero.dnom</key>
+    <array>
+      <string>zero.dnom</string>
+      <string>seven.dnom</string>
+    </array>
+    <key>public.kern1.zerosuperior</key>
+    <array>
+      <string>zerosuperior</string>
+      <string>ninesuperior</string>
     </array>
     <key>public.kern1.zhe-cy</key>
     <array>
@@ -1065,6 +1112,7 @@
       <string>Aogonek</string>
       <string>Aring</string>
       <string>Atilde</string>
+      <string>AE</string>
       <string>Adieresis-cy</string>
       <string>Adotaccent</string>
     </array>
@@ -1081,20 +1129,42 @@
     <array>
       <string>B</string>
       <string>D</string>
-      <string>E</string>
-      <string>Edieresis</string>
+      <string>Eth</string>
+      <string>Dcaron</string>
+      <string>Dcroat</string>
+      <string>Eacute</string>
+      <string>Ecaron</string>
+      <string>Ecircumflex</string>
+      <string>Edotaccent</string>
+      <string>Egrave</string>
+      <string>Emacron</string>
+      <string>Eogonek</string>
       <string>F</string>
       <string>H</string>
-      <string>I</string>
-      <string>K</string>
+      <string>Hbar</string>
+      <string>IJ</string>
+      <string>Iacute</string>
+      <string>Icircumflex</string>
+      <string>Idieresis</string>
+      <string>Idotaccent</string>
+      <string>Igrave</string>
+      <string>Imacron</string>
+      <string>Iogonek</string>
+      <string>Kcommaaccent</string>
       <string>L</string>
+      <string>Lacute</string>
+      <string>Lcaron</string>
+      <string>Lcommaaccent</string>
+      <string>Lslash</string>
       <string>P</string>
+      <string>Thorn</string>
       <string>R</string>
-      <string>Ve-cy</string>
-      <string>En-cy</string>
-      <string>Er-cy</string>
-      <string>Enhook-cy</string>
-      <string>Kahook-cy</string>
+      <string>Racute</string>
+      <string>Rcaron</string>
+      <string>Rcommaaccent</string>
+      <string>Nje-cy</string>
+      <string>EnGe-cy</string>
+      <string>Etilde</string>
     </array>
     <key>public.kern2.Be-cy</key>
     <array>
@@ -1103,13 +1173,11 @@
       <string>Ii-cy</string>
       <string>Iishort-cy</string>
       <string>Pe-cy</string>
-      <string>Tse-cy</string>
       <string>Sha-cy</string>
       <string>Shcha-cy</string>
       <string>Yeru-cy</string>
       <string>Softsign-cy</string>
       <string>Yu-cy</string>
-      <string>Ya-cy</string>
       <string>Gedescender-cy</string>
       <string>Yerudieresis-cy</string>
     </array>
@@ -1121,8 +1189,6 @@
       <string>Ccedilla</string>
       <string>Cdotaccent</string>
       <string>E-cy</string>
-      <string>u-cy.tuck</string>
-      <string>udieresis-cy.tuck</string>
     </array>
     <key>public.kern2.Che-cy</key>
     <array>
@@ -1153,49 +1219,33 @@
       <string>De-cy</string>
       <string>zhe-cy.ss05</string>
     </array>
+    <key>public.kern2.Delta</key>
+    <array>
+      <string>one.dnom</string>
+      <string>fourinferior</string>
+      <string>sixinferior</string>
+      <string>Delta</string>
+    </array>
     <key>public.kern2.Dje-cy</key>
     <array>
-      <string>Shha-cy</string>
       <string>Dje-cy</string>
       <string>Tshe-cy</string>
     </array>
-    <key>public.kern2.Egrave</key>
+    <key>public.kern2.E</key>
     <array>
-      <string>Eth</string>
-      <string>Dcaron</string>
-      <string>Dcroat</string>
-      <string>Eacute</string>
-      <string>Ecaron</string>
-      <string>Ecircumflex</string>
-      <string>Edotaccent</string>
-      <string>Egrave</string>
-      <string>Emacron</string>
-      <string>Eogonek</string>
-      <string>Hbar</string>
-      <string>IJ</string>
-      <string>Iacute</string>
-      <string>Icircumflex</string>
-      <string>Idieresis</string>
-      <string>Idotaccent</string>
-      <string>Igrave</string>
-      <string>Imacron</string>
-      <string>Iogonek</string>
-      <string>Kcommaaccent</string>
-      <string>Lacute</string>
-      <string>Lcaron</string>
-      <string>Lcommaaccent</string>
-      <string>Lslash</string>
-      <string>Thorn</string>
-      <string>Racute</string>
-      <string>Rcaron</string>
-      <string>Rcommaaccent</string>
-      <string>Nje-cy</string>
-      <string>EnGe-cy</string>
+      <string>E</string>
+      <string>Edieresis</string>
+      <string>I</string>
+      <string>K</string>
+      <string>Ve-cy</string>
+      <string>En-cy</string>
+      <string>Er-cy</string>
       <string>Kaverticalstroke-cy</string>
       <string>Kje-cy</string>
       <string>Iebreve-cy</string>
       <string>Yi-cy</string>
-      <string>Etilde</string>
+      <string>Enhook-cy</string>
+      <string>Kahook-cy</string>
     </array>
     <key>public.kern2.El-cy</key>
     <array>
@@ -1204,9 +1254,15 @@
       <string>Elhook-cy</string>
       <string>Eltail-cy</string>
     </array>
+    <key>public.kern2.El-cy_A</key>
+    <array>
+      <string>El-cy_A</string>
+      <string>two.dnom</string>
+      <string>nine.dnom</string>
+    </array>
     <key>public.kern2.Em-cy</key>
     <array>
-      <string>Ef-cy</string>
+      <string>Shha-cy</string>
       <string>Em-cy</string>
       <string>Em-cy_E</string>
       <string>Em-cy_Er-cy</string>
@@ -1238,12 +1294,11 @@
       <string>Gestroke-cy</string>
       <string>Kadescender-cy</string>
       <string>Endescender-cy</string>
+      <string>Gemiddlehook-cy</string>
     </array>
     <key>public.kern2.Gje-cy</key>
     <array>
       <string>Geupturn-cy</string>
-      <string>Dzhe-cy</string>
-      <string>Gemiddlehook-cy</string>
       <string>Gje-cy</string>
       <string>Imacron-cy</string>
       <string>Idieresis-cy</string>
@@ -1307,6 +1362,11 @@
       <string>Obarred-cy</string>
       <string>Obarreddieresis-cy</string>
     </array>
+    <key>public.kern2.Omega</key>
+    <array>
+      <string>zeroinferior</string>
+      <string>Omega</string>
+    </array>
     <key>public.kern2.S</key>
     <array>
       <string>S</string>
@@ -1325,6 +1385,12 @@
       <string>T</string>
       <string>Tcaron</string>
       <string>Tcommaaccent</string>
+    </array>
+    <key>public.kern2.Tse-cy</key>
+    <array>
+      <string>Tse-cy</string>
+      <string>Ya-cy</string>
+      <string>Dzhe-cy</string>
     </array>
     <key>public.kern2.U</key>
     <array>
@@ -1360,9 +1426,6 @@
       <string>Wcircumflex</string>
       <string>Wdieresis</string>
       <string>Wgrave</string>
-      <string>ushort-cy.tuck</string>
-      <string>umacron-cy.tuck</string>
-      <string>uhungarumlaut-cy.tuck</string>
     </array>
     <key>public.kern2.X</key>
     <array>
@@ -1441,23 +1504,13 @@
     <array>
       <string>braceleft</string>
       <string>ampersand</string>
-      <string>section</string>
       <string>braceleft.case</string>
-    </array>
-    <key>public.kern2.asciitilde</key>
-    <array>
-      <string>minus</string>
-      <string>asciitilde</string>
     </array>
     <key>public.kern2.asterisk</key>
     <array>
       <string>asterisk</string>
-      <string>backslash</string>
-      <string>paragraph</string>
       <string>trademark</string>
       <string>degree</string>
-      <string>asciicircum</string>
-      <string>tenge</string>
     </array>
     <key>public.kern2.b</key>
     <array>
@@ -1476,26 +1529,9 @@
       <string>be-cy</string>
       <string>be-cy.srb</string>
     </array>
-    <key>public.kern2.bracketleft</key>
-    <array>
-      <string>bracketleft</string>
-      <string>bar</string>
-      <string>numero</string>
-      <string>bracketleft.case</string>
-    </array>
     <key>public.kern2.c</key>
     <array>
       <string>c</string>
-      <string>o</string>
-      <string>oacute</string>
-      <string>ocircumflex</string>
-      <string>ograve</string>
-      <string>ohungarumlaut</string>
-      <string>oslash</string>
-      <string>oe</string>
-    </array>
-    <key>public.kern2.ccedilla</key>
-    <array>
       <string>cacute</string>
       <string>ccaron</string>
       <string>ccedilla</string>
@@ -1556,9 +1592,11 @@
       <string>at</string>
       <string>cent</string>
       <string>at.case</string>
+      <string>qa-cy</string>
     </array>
     <key>public.kern2.dagger</key>
     <array>
+      <string>approxequal</string>
       <string>dagger</string>
       <string>daggerdbl</string>
     </array>
@@ -1566,8 +1604,6 @@
     <array>
       <string>braceright</string>
       <string>dollar</string>
-      <string>hryvnia</string>
-      <string>ruble</string>
       <string>braceright.case</string>
     </array>
     <key>public.kern2.e</key>
@@ -1576,7 +1612,9 @@
       <string>eacute</string>
       <string>ecaron</string>
       <string>ecircumflex</string>
+      <string>edieresis</string>
       <string>edotaccent</string>
+      <string>egrave</string>
       <string>emacron</string>
       <string>eogonek</string>
       <string>e.ss01</string>
@@ -1588,31 +1626,21 @@
       <string>egrave.ss01</string>
       <string>emacron.ss01</string>
       <string>eogonek.ss01</string>
-      <string>de-cy.ss02</string>
       <string>iebreve-cy.ss01</string>
       <string>etilde</string>
       <string>etilde.ss01</string>
-      <string>qa-cy</string>
     </array>
-    <key>public.kern2.ef-cy</key>
+    <key>public.kern2.eightsuperior</key>
     <array>
-      <string>edieresis</string>
-      <string>egrave</string>
-      <string>odieresis</string>
-      <string>omacron</string>
-      <string>otilde</string>
-      <string>ef-cy</string>
+      <string>eightsuperior</string>
+      <string>ninesuperior</string>
     </array>
     <key>public.kern2.el-cy</key>
     <array>
       <string>el-cy</string>
+      <string>lje-cy</string>
       <string>elhook-cy</string>
       <string>eltail-cy</string>
-    </array>
-    <key>public.kern2.em-cy</key>
-    <array>
-      <string>em-cy</string>
-      <string>lje-cy</string>
     </array>
     <key>public.kern2.en-cy</key>
     <array>
@@ -1620,6 +1648,11 @@
       <string>yu-cy</string>
       <string>enhook-cy</string>
       <string>yat-cy</string>
+    </array>
+    <key>public.kern2.equal</key>
+    <array>
+      <string>equal</string>
+      <string>replacementCharacter</string>
     </array>
     <key>public.kern2.ereversed-cy</key>
     <array>
@@ -1638,8 +1671,8 @@
     </array>
     <key>public.kern2.exclamdown</key>
     <array>
-      <string>AE</string>
       <string>exclamdown</string>
+      <string>ruble</string>
       <string>exclamdown.case</string>
     </array>
     <key>public.kern2.f</key>
@@ -1653,18 +1686,21 @@
     </array>
     <key>public.kern2.fhook</key>
     <array>
+      <string>zero.tnum</string>
+      <string>nine.tnum</string>
       <string>fhook</string>
-      <string>sixsuperior</string>
-    </array>
-    <key>public.kern2.figuredash</key>
-    <array>
-      <string>approxequal</string>
-      <string>figuredash</string>
+      <string>zerosuperior</string>
+      <string>foursuperior</string>
+      <string>fivesuperior</string>
+      <string>tripleprime</string>
     </array>
     <key>public.kern2.four</key>
     <array>
       <string>four</string>
-      <string>six</string>
+      <string>guillemetright</string>
+      <string>guilsinglright</string>
+      <string>guillemetright.case</string>
+      <string>guilsinglright.case</string>
     </array>
     <key>public.kern2.g</key>
     <array>
@@ -1676,6 +1712,7 @@
       <string>gbreve.ss01</string>
       <string>gcommaaccent.ss01</string>
       <string>gdotaccent.ss01</string>
+      <string>em-cy</string>
       <string>de-cy.locl</string>
       <string>de-cy.locl.ss01</string>
       <string>gacute</string>
@@ -1684,6 +1721,7 @@
     <array>
       <string>gestroke-cy</string>
       <string>ge-cy</string>
+      <string>gemiddlehook-cy</string>
       <string>gje-cy</string>
       <string>gedescender-cy</string>
     </array>
@@ -1691,7 +1729,6 @@
     <array>
       <string>ge-cy.ss04</string>
       <string>geupturn-cy</string>
-      <string>gemiddlehook-cy</string>
     </array>
     <key>public.kern2.grave</key>
     <array>
@@ -1704,6 +1741,7 @@
       <string>ring</string>
       <string>tilde</string>
       <string>macron</string>
+      <string>tenge</string>
     </array>
     <key>public.kern2.greater</key>
     <array>
@@ -1717,13 +1755,6 @@
       <string>guillemetleft.case</string>
       <string>guilsinglleft.case</string>
     </array>
-    <key>public.kern2.guillemetright</key>
-    <array>
-      <string>guillemetright</string>
-      <string>guilsinglright</string>
-      <string>guillemetright.case</string>
-      <string>guilsinglright.case</string>
-    </array>
     <key>public.kern2.hardsign-cy</key>
     <array>
       <string>hardsign-cy</string>
@@ -1733,7 +1764,6 @@
     <key>public.kern2.hbar</key>
     <array>
       <string>hbar</string>
-      <string>lslash</string>
       <string>shha-cy</string>
       <string>dje-cy</string>
     </array>
@@ -1757,9 +1787,12 @@
     <array>
       <string>idieresis</string>
       <string>imacron</string>
+      <string>gje-cy.locl</string>
     </array>
     <key>public.kern2.ie-cy</key>
     <array>
+      <string>ef-cy</string>
+      <string>de-cy.ss02</string>
       <string>ie-cy</string>
       <string>e-cy</string>
       <string>iebreve-cy</string>
@@ -1771,7 +1804,6 @@
       <string>idotaccent</string>
       <string>igrave</string>
       <string>iogonek</string>
-      <string>gje-cy.locl</string>
     </array>
     <key>public.kern2.iishort-cy</key>
     <array>
@@ -1804,8 +1836,18 @@
     </array>
     <key>public.kern2.less</key>
     <array>
+      <string>q_j</string>
       <string>bullet</string>
+      <string>minus</string>
       <string>less</string>
+      <string>asciitilde</string>
+      <string>figuredash</string>
+    </array>
+    <key>public.kern2.lslash</key>
+    <array>
+      <string>lslash</string>
+      <string>u-cy.tuck</string>
+      <string>udieresis-cy.tuck</string>
     </array>
     <key>public.kern2.m</key>
     <array>
@@ -1827,9 +1869,20 @@
     </array>
     <key>public.kern2.minute</key>
     <array>
-      <string>replacementCharacter</string>
       <string>minute</string>
       <string>second</string>
+    </array>
+    <key>public.kern2.nine</key>
+    <array>
+      <string>Germandbls</string>
+      <string>nine</string>
+      <string>backslash</string>
+      <string>paragraph</string>
+    </array>
+    <key>public.kern2.nineinferior</key>
+    <array>
+      <string>four.dnom</string>
+      <string>nineinferior</string>
     </array>
     <key>public.kern2.nje-cy</key>
     <array>
@@ -1839,9 +1892,21 @@
     <key>public.kern2.numbersign</key>
     <array>
       <string>numbersign</string>
-      <string>slash</string>
+      <string>section</string>
       <string>euro</string>
-      <string>equal</string>
+    </array>
+    <key>public.kern2.o</key>
+    <array>
+      <string>o</string>
+      <string>oacute</string>
+      <string>ocircumflex</string>
+      <string>odieresis</string>
+      <string>ograve</string>
+      <string>ohungarumlaut</string>
+      <string>omacron</string>
+      <string>oslash</string>
+      <string>otilde</string>
+      <string>oe</string>
     </array>
     <key>public.kern2.obarred-cy</key>
     <array>
@@ -1851,13 +1916,12 @@
     <key>public.kern2.one</key>
     <array>
       <string>one</string>
+      <string>bracketleft</string>
       <string>bracketright</string>
+      <string>bar</string>
+      <string>numero</string>
+      <string>bracketleft.case</string>
       <string>bracketright.case</string>
-    </array>
-    <key>public.kern2.one.tnum</key>
-    <array>
-      <string>one.tnum</string>
-      <string>eight.tnum</string>
     </array>
     <key>public.kern2.onesuperior</key>
     <array>
@@ -1922,10 +1986,37 @@
       <string>scedilla</string>
       <string>scommaaccent</string>
     </array>
-    <key>public.kern2.schwa-cy</key>
+    <key>public.kern2.schwa</key>
     <array>
       <string>schwa-cy</string>
+      <string>schwa</string>
       <string>schwadieresis-cy</string>
+    </array>
+    <key>public.kern2.seveninferior</key>
+    <array>
+      <string>two.tnum</string>
+      <string>seven.dnom</string>
+      <string>seveninferior</string>
+    </array>
+    <key>public.kern2.six.dnom</key>
+    <array>
+      <string>six.dnom</string>
+      <string>eight.dnom</string>
+    </array>
+    <key>public.kern2.sixsuperior</key>
+    <array>
+      <string>sixsuperior</string>
+      <string>sevensuperior</string>
+    </array>
+    <key>public.kern2.slash</key>
+    <array>
+      <string>questiondown</string>
+      <string>slash</string>
+      <string>sterling</string>
+      <string>asciicircum</string>
+      <string>hryvnia</string>
+      <string>el-cy.ss10</string>
+      <string>questiondown.case</string>
     </array>
     <key>public.kern2.space</key>
     <array>
@@ -1942,19 +2033,17 @@
       <string>radical</string>
       <string>pi</string>
       <string>integral</string>
-      <string>tripleprime</string>
-    </array>
-    <key>public.kern2.sterling</key>
-    <array>
-      <string>questiondown</string>
-      <string>sterling</string>
-      <string>questiondown.case</string>
     </array>
     <key>public.kern2.t</key>
     <array>
       <string>t</string>
       <string>tcaron</string>
       <string>tcommaaccent</string>
+    </array>
+    <key>public.kern2.three.dnom</key>
+    <array>
+      <string>three.dnom</string>
+      <string>five.dnom</string>
     </array>
     <key>public.kern2.threesuperior</key>
     <array>
@@ -1963,23 +2052,22 @@
     </array>
     <key>public.kern2.two</key>
     <array>
-      <string>Germandbls</string>
       <string>two</string>
       <string>three</string>
       <string>five</string>
       <string>seven</string>
-      <string>nine</string>
     </array>
-    <key>public.kern2.two.tnum</key>
+    <key>public.kern2.twoinferior</key>
     <array>
-      <string>two.tnum</string>
-      <string>seven.tnum</string>
-      <string>nine.tnum</string>
+      <string>five.tnum</string>
+      <string>eight.tnum</string>
+      <string>zero.dnom</string>
+      <string>twoinferior</string>
+      <string>threeinferior</string>
     </array>
     <key>public.kern2.twosuperior</key>
     <array>
       <string>twosuperior</string>
-      <string>sevensuperior</string>
       <string>twothirds</string>
     </array>
     <key>public.kern2.u</key>
@@ -2001,11 +2089,11 @@
     <array>
       <string>underscore</string>
       <string>dottedCircle</string>
-      <string>zero.tnum</string>
+      <string>one.tnum</string>
       <string>three.tnum</string>
       <string>four.tnum</string>
-      <string>five.tnum</string>
       <string>six.tnum</string>
+      <string>seven.tnum</string>
       <string>plusminus</string>
       <string>notequal</string>
       <string>lessequal</string>
@@ -2015,47 +2103,28 @@
       <string>infinity</string>
       <string>currency</string>
       <string>fraction</string>
-      <string>zerosuperior</string>
-      <string>foursuperior</string>
-      <string>fivesuperior</string>
-      <string>eightsuperior</string>
-      <string>ninesuperior</string>
       <string>leftArrow</string>
       <string>rightArrow</string>
       <string>leftRightArrow</string>
-      <string>upArrow</string>
       <string>downArrow</string>
-      <string>upDownArrow</string>
       <string>northEastArrow</string>
       <string>southEastArrow</string>
       <string>southWestArrow</string>
       <string>northWestArrow</string>
-      <string>zero.dnom</string>
-      <string>zeroinferior</string>
-      <string>one.dnom</string>
       <string>oneinferior</string>
-      <string>two.dnom</string>
-      <string>twoinferior</string>
-      <string>three.dnom</string>
-      <string>threeinferior</string>
-      <string>four.dnom</string>
-      <string>fourinferior</string>
-      <string>five.dnom</string>
-      <string>fiveinferior</string>
-      <string>six.dnom</string>
-      <string>sixinferior</string>
-      <string>seven.dnom</string>
-      <string>seveninferior</string>
-      <string>eight.dnom</string>
-      <string>eightinferior</string>
-      <string>nine.dnom</string>
-      <string>nineinferior</string>
+    </array>
+    <key>public.kern2.upArrow</key>
+    <array>
+      <string>upArrow</string>
+      <string>upDownArrow</string>
     </array>
     <key>public.kern2.ushort-cy</key>
     <array>
       <string>umacron-cy</string>
       <string>uhungarumlaut-cy</string>
       <string>ushort-cy</string>
+      <string>ushort-cy.tuck</string>
+      <string>uhungarumlaut-cy.tuck</string>
     </array>
     <key>public.kern2.ustraight-cy</key>
     <array>
@@ -2070,7 +2139,6 @@
       <string>wcircumflex</string>
       <string>wdieresis</string>
       <string>wgrave</string>
-      <string>el-cy.ss10</string>
     </array>
     <key>public.kern2.ve-cy</key>
     <array>
@@ -2103,6 +2171,7 @@
       <string>zacute</string>
       <string>zcaron</string>
       <string>zdotaccent</string>
+      <string>umacron-cy.tuck</string>
     </array>
     <key>public.kern2.ze-cy</key>
     <array>
@@ -2112,8 +2181,8 @@
     </array>
     <key>public.kern2.zero</key>
     <array>
-      <string>q_j</string>
       <string>zero</string>
+      <string>six</string>
       <string>eight</string>
     </array>
     <key>public.kern2.zhe-cy</key>

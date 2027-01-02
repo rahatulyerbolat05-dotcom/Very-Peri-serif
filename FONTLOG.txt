@@ -423,3 +423,26 @@ Programs see a new family. In finished documents the font has to be replaced onc
 A new check looks for the former name in every name record, table, file name and stylesheet: nothing is left
 in 1.129, 32 places are found in the 1.128 fonts.
 The author saw the name set in the files of 1.128, not this final build. See docs/release-1.129.md.
+
+2027-01-02 — Version 1.130 / Italic I050
+-------------------------------------
+The lines of the added letters are drawn anew with the curves of Instrument Serif: one cubic curve to a quarter
+of an arc, nodes at the extremes, serifs, drops, crotches and bowls taken from the native letters. 299 outlines
+of the Regular and 147 of the Italic. Arrows, superior figures, mathematical signs and the other ligatures, 67 and
+61 glyphs, are converted to the same kind of curves within 1.8 units. The reason is the author's remark that most
+added letters looked unprofessional next to the Latin when enlarged.
+Shapes, widths, glyph order, characters and features are those of 1.129. Seen enlarged, в я ю ы д of the Regular
+and я ж в ч of the Italic change most; ч of the Italic has no serif on top of its right stem any more. № has an oval o,
+₴ ₽ ₸ † ‡ Ω ∑ follow the native ¥ and €, the capital ligatures with new letters are put
+together from them, 20 in the Regular and 26 in the Italic.
+Overlapping contours of 21 glyphs (₴ ₽, ҝ and ҹ with their forms) are merged.
+The distances between letters are kept: where a foot became 1 to 2 units longer the kerning takes it back. The
+pairs are listed in data/release-1.130/kerning-changes.json.
+OTF: the redrawn letters come from the same cubic curves as the editable sources instead of raised TrueType
+curves, the files are lighter.
+The thin end of the size axis is computed anew for the added glyphs and for 132 and 130 glyphs of the Latin,
+whose arcs looked faceted in large headlines. The Latin of the static files and of the base end is unchanged.
+A new check looks for nodes in the middle of an arc and for kinks at smooth nodes.
+Built from SHA-pinned masters and curves in data/release-1.130 over the immutable 1.129 archive.
+The author saw pictures, a test page and the test font Aspap Lab 2, not this final build. Not proofed on paper,
+in Word, InDesign or Illustrator, or by a Kazakh-reading designer. See docs/release-1.130.md.

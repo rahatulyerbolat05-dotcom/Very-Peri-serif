@@ -16,7 +16,7 @@
 
 Названия даны по английскому интерфейсу. В русском они могут звучать чуть иначе.
 
-| Программа | Кернинг | Контекстные варианты | Проверено на 1.129 |
+| Программа | Кернинг | Контекстные варианты | Проверено на 1.130 |
 |---|---|---|---|
 | Word | `Ctrl+D`, вкладка Advanced, галочка Kerning for fonts, порог 8 пунктов | там же, раздел OpenType Features, галочка Use Contextual Alternates | нет |
 | InDesign | панель Character, кернинг Metrics | меню панели Character, OpenType, Contextual Alternates | нет |
@@ -77,4 +77,4 @@
 - Illustrator: [справка Adobe](https://helpx.adobe.com/illustrator/desktop/design-with-text/special-characters-glyphs/opentype-panel-overview.html).
 - InDesign: [справка Adobe](https://helpx.adobe.com/indesign/desktop/fonts/opentype-font-attributes.html).
 - Figma: [гид type.today](https://type.today/ru/journal/uiuxtypography).
-- LibreOffice и Chromium: проверено на файлах 1.129. Остальные программы не проверялись ни на одном выпуске.
+- LibreOffice и Chromium: проверено на файлах 1.130. Остальные программы не проверялись ни на одном выпуске.

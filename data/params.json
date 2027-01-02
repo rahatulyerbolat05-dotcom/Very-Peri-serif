@@ -3764,10 +3764,10 @@
   }
  },
  "regular_release": {
-  "status": "New family name Aspap Serif instead of Very Peri Serif; drawing, spacing, kerning, features and screen programs of 1.128 unchanged",
+  "status": "Outlines of the added letters redrawn with the curves of Instrument Serif, one curve to a quarter of an arc and no kinks; shapes, widths, spacing and features of 1.129 kept; OTF drawn from the same curves",
   "family": "Aspap Serif",
   "style": "Regular",
-  "version": "1.129",
+  "version": "1.130",
     "latest_pinned": "1.117",
   "latest_archive": "VeryPeriSerif-latest.zip",
   "latest_pinned_archive": "VeryPeriSerif-1.117.zip",

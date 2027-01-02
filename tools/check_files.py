@@ -8,12 +8,10 @@ import uharfbuzz as hb
 from fontTools.misc.roundTools import otRound
 from fontTools.otlLib.maxContextCalc import maxCtxFont
 from fontTools.pens.basePen import BasePen
-from fontTools.pens.reverseContourPen import ReverseContourPen
-from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
 from shapely.affinity import translate
 from shapely.geometry import Polygon
-from refined_release import STEM as BASE, STYLES, config, digest, native, origins
+from refined_release import STEM as BASE, STYLES, config, digest, native, placer
 from text_rules import Setter
 from variable_release import STEM
 
@@ -210,19 +208,7 @@ def packed(plain, web):
 
 
 def drift(plain, print_font, style):
-    first = native(style, 'otf')
-    known, apart = origins(plain, style), {}
-    ours, source, glyphs = print_font.getGlyphSet(), first.getGlyphSet(), plain.getGlyphSet()
-
-    def place(name, pen, x=0, y=0):
-        if name not in known:
-            for part in plain['glyf'][name].components:
-                place(part.glyphName, pen, x + part.x, y + part.y)
-        elif known[name]:
-            source[known[name]].draw(TransformPen(pen, (1, 0, 0, 1, x, y)))
-        else:
-            glyphs[name].draw(ReverseContourPen(TransformPen(pen, (1, 0, 0, 1, x, y))))
-
+    place, apart, ours = placer(plain, style), {}, print_font.getGlyphSet()
     for name in plain.getGlyphOrder():
         a, b = traced(ours[name].draw), traced(lambda pen: place(name, pen))
         same = [k for k, _ in a] == [k for k, _ in b]

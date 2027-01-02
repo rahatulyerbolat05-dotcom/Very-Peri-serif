@@ -1,8 +1,8 @@
 {
-  "version": "1.129",
-  "italic_version": "1.129",
-  "archive": "dist/AspapSerif-1.129.zip",
-  "archive_sha256": "8d6e5c100f212b49694dd447fc11ea77127aa83fb8653b7926dec98e731af5a9",
+  "version": "1.130",
+  "italic_version": "1.130",
+  "archive": "dist/AspapSerif-1.130.zip",
+  "archive_sha256": "f7d305fd73341506e79bd25d8740316f6a2ccad24522f5c09d8aa167e639d34a",
   "members": [
     "AUTHORS.txt",
     "CONTRIBUTORS.txt",
@@ -24,7 +24,7 @@
     "fonts/webfonts/AspapSerif-Regular.woff2",
     "fonts/webfonts/aspap-serif.css",
     "specimen/AspapSerif-Family-Specimen.pdf",
-    "specimen/AspapSerif-Refined-1.129.pdf",
+    "specimen/AspapSerif-Refined-1.130.pdf",
     "specimen/AspapSerif-Regular-Specimen.pdf",
     "specimen/family.html"
   ],
@@ -36,7 +36,7 @@
     },
     "Italic": {
       "glyphs": 720,
-      "hausdorff_worst": 1e-05,
+      "hausdorff_worst": 0.0,
       "over_limit": []
     }
   },

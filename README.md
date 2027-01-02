@@ -2,7 +2,7 @@
 
 **[СКАЧАТЬ / DOWNLOAD — Regular + Italic, release 1.117](dist/VeryPeriSerif-latest.zip)**
 
-This link serves **1.117**, the release the author keeps for download; it still has the former name, Very Peri Serif. Releases 1.118 to 1.129 are kept separately in `dist/`.
+This link serves **1.117**, the release the author keeps for download; it still has the former name, Very Peri Serif. Releases 1.118 to 1.130 are kept separately in `dist/`.
 The single working/default branch is `claude/upbeat-faraday-mzabid`.
 [Repository and archive guide](docs/repository.md).
 
@@ -28,16 +28,21 @@ original, it is made for large sizes.
 
 | | |
 |---|---|
-| [`dist/AspapSerif-1.129.zip`](dist/AspapSerif-1.129.zip) | everything below with the licence, in one archive |
+| [`dist/AspapSerif-1.130.zip`](dist/AspapSerif-1.130.zip) | everything below with the licence, in one archive |
 | [`fonts/ttf`](fonts/ttf) | TrueType, for desktop apps (Windows, macOS, Linux, Figma, Adobe, Office) |
-| [`fonts/otf`](fonts/otf) | OpenType CFF, the same design with cubic outlines (install TTF or OTF, not both) |
+| [`fonts/otf`](fonts/otf) | OpenType CFF, the same design with the cubic curves it was drawn in (install TTF or OTF, not both) |
 | [`fonts/webfonts`](fonts/webfonts) | WOFF2 and [`aspap-serif.css`](fonts/webfonts/aspap-serif.css) for websites |
 | [`fonts/variable`](fonts/variable) | the family **Aspap Serif VF** with an optical size axis, `opsz` 36–144, for large headlines, TTF and WOFF2 |
 | [`docs/specimen`](docs/specimen) | specimen PDF |
 
-Regular and Italic share release **1.129**, dated 2 January 2027. Only the name is new: the drawing, the spacing, the
-kerning and the features are those of 1.128. Programs see a new family, so in finished documents the font has to be
-replaced once; the lines do not move.
+Regular and Italic share release **1.130**, dated 2 January 2027. The lines of the added letters are drawn anew with the
+curves of Instrument Serif: one curve to a quarter of an arc instead of several pieces. The shapes, the widths, the
+spacing and the features are those of 1.129, and a text keeps its length within 0.05 per cent. Seen enlarged, в я ю ы д
+of the Regular and я ж в ч of the Italic gain most. The Latin is unchanged; only its thin drawing in the files with the
+size axis is smoother.
+
+Since 1.129 the family is called Aspap Serif. Programs see a new family: documents set in Very Peri Serif need the
+font replaced once.
 
 Since 1.128 м, л and ч of the Regular stand in a word as dark as the m, v and u of Instrument Serif.
 
@@ -48,7 +53,7 @@ yields, and almost everywhere one gap of 33 units is kept between them. In the I
 Kerning and contextual alternates (`calt`) have to be on. Word has both switched off by default:
 [where to switch them on](docs/programs.md).
 
-[Changes, checks and limits](docs/release-1.129.md).
+[Changes, checks and limits](docs/release-1.130.md) (in Russian).
 
 The author’s own Italic м from 1.118 is kept in [`data/italic-author-em`](data/italic-author-em).
 Since 1.126 the default т of the Regular is the printed one; **ss08** gives the three-legged т.
@@ -57,11 +62,12 @@ The rounded-arch Cyrillic **л with an exit stroke remains the default in Italic
 **ss10** and `aalt` retain its previous diagonal form.
 [The 1.115 change](docs/el-default-1.115.md).
 
-[Test copy of 1.129](dist/AspapSerif-T1129.zip): two TTFs under
-**Aspap Serif T1129**, for installation alongside the main family.
+[Test copy of 1.130](dist/AspapSerif-T1130.zip): two TTFs under
+**Aspap Serif T1130**, for installation alongside the main family.
 Earlier releases, including 1.117 to 1.128, remain archived under the former name.
 
-The outlines are checked in every build: dents, breaks, narrow slits at the joins, lines drawn twice. The places
+The outlines are checked in every build: dents, breaks, kinks, nodes in the middle of an arc, narrow slits at the joins,
+lines drawn twice. The places
 left on purpose are listed in the release manifest. [How the outlines were cleaned](docs/release-1.120.md) (in Russian).
 Nobody has judged them on paper yet.
 The family includes complete Cyrillic stress-mark anchors,
@@ -101,9 +107,8 @@ python -m pip install -r requirements.txt -r requirements-quality.txt
 make
 ```
 
-For 1.129, `make family` reproduces both styles from the masters in
-[`data/release-1.128`](data/release-1.128), pinned with the new name in
-[`data/release-1.129`](data/release-1.129), and the 1.128 archive through `tools/refined_release.py`, then the files with the size axis through `tools/variable_release.py`.
+For 1.130, `make family` reproduces both styles from the masters and curves in
+[`data/release-1.130`](data/release-1.130) and the 1.129 archive through `tools/refined_release.py`, then the files with the size axis through `tools/variable_release.py`.
 `make` then checks the family, creates proofs and packages
 `fonts/`, [`docs/qa`](docs/qa) and `dist/`. `latest_pinned` in `data/params.json` keeps
 the download link at 1.117.
@@ -113,6 +118,7 @@ Editable sources (UFO, designspace) and how to open and build them: [sources/REA
 
 ## Changelog
 
+- 02.01.2027: family 1.130, the lines of the added letters drawn anew with the curves of Instrument Serif; shapes, widths and spacing kept; lighter OTF files.
 - 02.01.2027: family 1.129, renamed from Very Peri Serif to Aspap Serif; nothing redrawn or respaced.
 - 30.12.2026: family 1.128, м л ч of the Regular as dark in a word as the native m v u; the Italic unchanged.
 - 29.12.2026: family 1.127, letters of the Regular adjust their corners to the neighbours with one common gap, a full ear on к, rebuilt tails; handwritten Italic г ғ ү ұ; 51 new characters; files with an optical size axis; errors of the font files fixed.

@@ -32,10 +32,11 @@ family: $(REF)
 	$(PY) tools/variable_release.py
 
 # The release is reproduced from pinned masters over the previous archive; the family name, version,
-# baseline and SHA256 are in data/release-1.129/manifest.json. latest_pinned in data/params.json keeps the download link.
+# baseline and SHA256 are in data/release-1.130/manifest.json. latest_pinned in data/params.json keeps the download link.
 release: family
 	$(PY) tools/check_name.py
 	$(PY) tools/check_refined.py
+	$(PY) tools/check_curves.py
 	$(PY) tools/check_variable.py
 	$(PY) tools/check_files.py
 	$(PY) tools/check_family.py
@@ -50,6 +51,7 @@ release: family
 quality:
 	$(PY) tools/check_name.py
 	$(PY) tools/check_refined.py
+	$(PY) tools/check_curves.py
 	$(PY) tools/check_variable.py
 	$(PY) tools/check_files.py
 	$(PY) tools/check_family.py

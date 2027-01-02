@@ -110,6 +110,8 @@ In the Regular ss11 also brings back the flat г and ғ of the releases before 1
 В Regular ss11 также возвращает плоские г и ғ, какими они были до 1.124; ss09 включает прежние угловые хвосты.
 The italic г and ғ are handwritten since 1.127, ss04 gives the printed ones.
 С 1.127 курсивные г и ғ рукописные, ss04 включает печатные.
+Since 1.130 the added letters are drawn with the curves of Instrument Serif; the OTF carries those curves.
+С 1.130 добавленные буквы нарисованы кривыми Instrument Serif, в OTF лежат эти же кривые.
 Since 1.126 the printed т is the default in the Regular and ss08 gives the three-legged т; in the Italic it is
 the other way round, with the printed т in ss03.
 С 1.126 в Regular основная т печатная, а ss08 включает трёхногую; в Italic наоборот, печатная т в ss03.
@@ -232,6 +234,7 @@ def main():
     if REFINED_RELEASE:
         subprocess.run([sys.executable,'-I','tools/check_name.py','--root',str(FONTS),'--report',f'docs/qa/name-{CONFIG["version"]}.json'],check=True)
         subprocess.run([sys.executable,'-I','tools/check_refined.py','--root',str(FONTS),'--report',f'docs/qa/refined-{CONFIG["version"]}.json'],check=True)
+        subprocess.run([sys.executable,'-I','tools/check_curves.py','--report',f'docs/qa/curves-{CONFIG["version"]}.json'],check=True)
         subprocess.run([sys.executable,'-I','tools/check_variable.py','--root',str(FONTS),'--report',f'docs/qa/variable-{CONFIG["version"]}.json'],check=True)
         subprocess.run([sys.executable,'-I','tools/check_files.py','--root',str(FONTS),'--report',f'docs/qa/files-{CONFIG["version"]}.json'],check=True)
     if AUTHOR_EM_RELEASE:
@@ -253,7 +256,7 @@ def main():
     assert '../../fonts/' not in live
     # the download
     root=f'{STEM}-{CONFIG["version"]}';title=f'{FAMILY} {CONFIG["version"]}'
-    members={'README.txt':README.format(family=FAMILY,slug=SLUG,renamed=''.join((line+same*refined_config()['only_names']).format(former=FORMER['families'][-1],last=FORMER['last'])+'\n' for line,same in RENAMED),version=CONFIG['version'],line='='*len(title),regular=CONFIG['version'],italic=italic_version,url=CONFIG['project_url'],author=CONFIG['cyrillic_author']).encode(),
+    members={'README.txt':README.format(family=FAMILY,slug=SLUG,renamed=''.join((line+same*bool(refined_config().get('only_names'))).format(former=FORMER['families'][-1],last=FORMER['last'])+'\n' for line,same in RENAMED),version=CONFIG['version'],line='='*len(title),regular=CONFIG['version'],italic=italic_version,url=CONFIG['project_url'],author=CONFIG['cyrillic_author']).encode(),
              'ai-disclosure.json':Path('font/ai-disclosure.json').read_bytes(),'specimen/'+specimen.name:specimen.read_bytes(),
              'specimen/'+family_specimen.name:family_specimen.read_bytes(),
              # Inside the archive fonts/ is one level above specimen/.

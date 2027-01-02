@@ -1,8 +1,8 @@
 {
   "date": "2027-01-02",
-  "baseline_commit": "5bf44704e23bd023365e937ef8d65ab52583bd76",
-  "release": "1.129",
-  "scope": "New family name Aspap Serif instead of Very Peri Serif, vendor code ASPP instead of VPER. The masters of both styles are the files of 1.128: no drawing, spacing, kerning, feature or screen program changes.",
+  "baseline_commit": "f720eb6176a1f73054a77422dd63266fe698f25a",
+  "release": "1.130",
+  "scope": "Outlines of the added letters drawn anew with the curves of Instrument Serif. Shapes, advance widths, glyph order, characters and features of 1.129 kept; kerning corrected so that the distances stay. Thin end of the size axis computed anew, for the Latin as well.",
   "decisions": [
     {
       "status": "measured",
@@ -379,21 +379,57 @@
     {
       "status": "open",
       "item": "The trademark databases TMview, USPTO and WIPO were not searched for the new name. It differs by one letter from the font Asap."
+    },
+    {
+      "status": "author_request",
+      "item": "The author sent enlarged screenshots of added letters and wrote that most of them look unprofessional at close range next to the Latin of the original. After pictures, a test page and the test font Aspap Lab 2 the author chose to build release 1.130 from the redrawn outlines."
+    },
+    {
+      "status": "measured",
+      "item": "In the sources of 1.129 the added glyphs had 246 and 324 nodes in the middle of an arc and 197 and 160 kinks above 1.5 degrees at smooth nodes, Regular and Italic. In 1.130 they have 50 and 87 nodes, 60 and 28 kinks. The native Latin, 160 glyphs in each style, has 43 and 54 nodes, 70 and 73 kinks by the same rule."
+    },
+    {
+      "status": "design",
+      "item": "The forms stay: the pear bowl of д, the author's ф and tails, the full ear of к, the handwritten г ғ ү ұ of the Italic. ч of the Italic has no serif on top of its right stem any more; the author saw it in the trial, was offered the old one and did not ask for it."
+    },
+    {
+      "status": "decided_in_build",
+      "item": "The drawing is kept once, as cubic curves of both ends of the size axis in data/release-1.130/curves.json. The TrueType masters, the thin end and the OTF are made from it, and sources/ holds the same curves."
+    },
+    {
+      "status": "decided_in_build",
+      "item": "Corrected after the trial: the gap between the heads of the Italic м is 132 again instead of 136, the Italic ж has the ink of 1.129, the drop of the Regular з is 70 instead of 76 against 68 in the native 3, the crotches at the stroke of ҝ and ҹ are round again."
+    },
+    {
+      "status": "decided_in_build",
+      "item": "Feet of several letters became 1 to 2 units longer, so the kerning was computed anew: every pair keeps its distance of 1.129, the 98 intended exceptions from the gap of 33 units are the same. Pairs of two native glyphs are untouched."
+    },
+    {
+      "status": "design",
+      "item": "The thin end of the size axis was faceted in large sizes, in а е о р с у х as well, which share the Latin glyphs. It is now computed from cubic curves for 132 and 130 Latin glyphs; 28 and 30 with overlapping contours keep the earlier thin drawing. Not seen by the author."
+    },
+    {
+      "status": "open",
+      "item": "Left on purpose: the stem of the Regular д is 64 and of ү ұ 71 against 68 in the Latin. ч stays the lightest letter of the Italic, 0.84."
     }
   ],
   "approved_fonts": {
-    "Regular": "078147ab026a193672977ffcfa4a4c4ff968fb16676d67c6e8b917af61a5c0c7",
-    "Italic": "91db74c011a9baa8a466d97fad49813de8e1418cfc3e7ccee62cbe90fbd07b2f"
+    "Regular": "93142ff493f5d897696bf78a153dbe720cdeb2206226642317250d9f1d9230da",
+    "Italic": "9c3c0a653c0cbdb920c5e0109c06f9173d1edc07735fa559644681ea0a73a5d8"
   },
   "optical_acceptance": {
     "date": "2027-01-02",
-    "reviewer": "Claude; the author saw the new name set in the 1.128 files and requested the release",
-    "scope": "Comparison with the accepted sheets of 1.128 point by point: nothing but the version number differs. The author saw neither this build nor the new cover of the presentation. No print, no Kazakh-reading designer.",
+    "reviewer": "Claude; the author saw pictures, a test page and a test font of the redrawn letters and requested the release",
+    "scope": "Screen comparison only. The author saw the trial, not this final build; the edits after the trial, the thin end of the size axis and the signs were seen by Claude only. No print, no Kazakh-reading designer.",
     "viewed": [
-      "docs/img/refined-1.129-regular-alphabet.png",
-      "docs/img/refined-1.129-regular-sizes.png",
-      "docs/img/refined-1.129-italic-alphabet.png",
-      "docs/img/refined-1.129-italic-sizes.png"
+      "docs/img/refined-1.130-regular-comparison.png",
+      "docs/img/refined-1.130-regular-alphabet.png",
+      "docs/img/refined-1.130-regular-letters.png",
+      "docs/img/refined-1.130-regular-sizes.png",
+      "docs/img/refined-1.130-italic-comparison.png",
+      "docs/img/refined-1.130-italic-alphabet.png",
+      "docs/img/refined-1.130-italic-letters.png",
+      "docs/img/refined-1.130-italic-sizes.png"
     ]
   },
   "previous_approved_fonts": {
@@ -512,6 +548,10 @@
     "1.128": {
       "Regular": "8e2ddee4503fe4a2f19aca86698978ca8c594ba25526c8ef8f3996c7b12e07f5",
       "Italic": "62267d55d0db02256465d65a5ad0d750bf0d96bc9e2753926674311890dc92e4"
+    },
+    "1.129": {
+      "Regular": "078147ab026a193672977ffcfa4a4c4ff968fb16676d67c6e8b917af61a5c0c7",
+      "Italic": "91db74c011a9baa8a466d97fad49813de8e1418cfc3e7ccee62cbe90fbd07b2f"
     }
   },
   "previous_optical_acceptance": {
@@ -1055,6 +1095,17 @@
         "docs/img/refined-1.128-regular-sizes.png",
         "docs/img/refined-1.128-italic-alphabet.png",
         "docs/img/refined-1.128-italic-sizes.png"
+      ]
+    },
+    "1.129": {
+      "date": "2027-01-02",
+      "reviewer": "Claude; the author saw the new name set in the 1.128 files and requested the release",
+      "scope": "Comparison with the accepted sheets of 1.128 point by point: nothing but the version number differs. The author saw neither this build nor the new cover of the presentation. No print, no Kazakh-reading designer.",
+      "viewed": [
+        "docs/img/refined-1.129-regular-alphabet.png",
+        "docs/img/refined-1.129-regular-sizes.png",
+        "docs/img/refined-1.129-italic-alphabet.png",
+        "docs/img/refined-1.129-italic-sizes.png"
       ]
     }
   }

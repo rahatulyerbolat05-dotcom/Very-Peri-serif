@@ -8,7 +8,7 @@ from shapely.ops import unary_union
 from polish_audit import contours, segments, tangent_out
 from text_rules import points
 
-DENT_SPAN, DENT_TURN = 16, 6
+DENT_SPAN, DENT_TURN, DENT_STEP = 16, 6, 2
 ARM, BREAK = 20, 4
 LINE, SLOPE = 36, .022
 CORNER = 30
@@ -40,10 +40,17 @@ def trace(contour):
     return points
 
 
+def spaced(points, step):
+    ring = np.array(points + points[:1], float)
+    way = np.r_[0, np.cumsum(np.hypot(*np.diff(ring, axis=0).T))]
+    spots = np.linspace(0, way[-1], max(3, round(way[-1] / step)), endpoint=False)
+    return [tuple(map(float, p)) for p in np.c_[np.interp(spots, way, ring[:, 0]), np.interp(spots, way, ring[:, 1])]]
+
+
 def dents(font, name):
     found = []
     for contour in contours(font, name):
-        points = trace(contour)
+        points = spaced(trace(contour), DENT_STEP)
         n = len(points)
         nodes = [(turn(points[i - 1], points[i], points[(i + 1) % n]), points[i], math.dist(points[i - 1], points[i])) for i in range(n)]
         for i, (angle, point, _) in enumerate(nodes):

@@ -75,8 +75,8 @@
               450,
               720
             ],
-            "density": 0.3394,
-            "points": 64,
+            "density": 0.3432,
+            "points": 69,
             "diagnostics": {
               "slop": 1,
               "zone": 1,
@@ -156,11 +156,11 @@
             "bounds": [
               20,
               0,
-              404,
+              405,
               720
             ],
-            "density": 0.2612,
-            "points": 43,
+            "density": 0.2606,
+            "points": 49,
             "diagnostics": {
               "slop": 1,
               "zone": 1,
@@ -197,16 +197,16 @@
             "advance": 498,
             "bounds": [
               -9,
-              -110,
+              -108,
               483,
               720
             ],
-            "density": 0.2489,
-            "points": 67,
+            "density": 0.2492,
+            "points": 80,
             "diagnostics": {
               "slop": 0,
               "zone": 0,
-              "extrema": 1,
+              "extrema": 2,
               "kink": 0,
               "micro": 0,
               "wobble": 0
@@ -322,17 +322,17 @@
             "glyph": "uni0416",
             "advance": 729,
             "bounds": [
-              3,
+              2,
               0,
-              724,
+              725,
               720
             ],
-            "density": 0.3212,
-            "points": 167,
+            "density": 0.3236,
+            "points": 150,
             "diagnostics": {
               "slop": 0,
               "zone": 0,
-              "extrema": 0,
+              "extrema": 4,
               "kink": 0,
               "micro": 0,
               "wobble": 0
@@ -369,8 +369,8 @@
               321,
               730
             ],
-            "density": 0.303,
-            "points": 74,
+            "density": 0.3032,
+            "points": 69,
             "diagnostics": {
               "slop": 0,
               "zone": 0,
@@ -408,15 +408,15 @@
             "bounds": [
               22,
               0,
-              530,
+              532,
               720
             ],
-            "density": 0.3658,
-            "points": 90,
+            "density": 0.3599,
+            "points": 97,
             "diagnostics": {
               "slop": 0,
               "zone": 0,
-              "extrema": 0,
+              "extrema": 1,
               "kink": 0,
               "micro": 0,
               "wobble": 0
@@ -450,11 +450,11 @@
             "bounds": [
               19,
               0,
-              527,
+              529,
               930
             ],
-            "density": 0.3112,
-            "points": 134,
+            "density": 0.3056,
+            "points": 133,
             "diagnostics": {
               "slop": 0,
               "zone": 0,
@@ -538,12 +538,12 @@
               720
             ],
             "density": 0.2677,
-            "points": 57,
+            "points": 59,
             "diagnostics": {
               "slop": 0,
               "zone": 0,
               "extrema": 1,
-              "kink": 1,
+              "kink": 0,
               "micro": 0,
               "wobble": 0
             }
@@ -702,11 +702,11 @@
             "bounds": [
               19,
               0,
-              527,
+              529,
               720
             ],
-            "density": 0.331,
-            "points": 62,
+            "density": 0.3298,
+            "points": 68,
             "diagnostics": {
               "slop": 0,
               "zone": 0,
@@ -868,17 +868,17 @@
             "glyph": "uni0423",
             "advance": 427,
             "bounds": [
-              9,
+              10,
               -9,
               433,
               720
             ],
-            "density": 0.2212,
-            "points": 61,
+            "density": 0.2213,
+            "points": 73,
             "diagnostics": {
               "slop": 0,
               "zone": 0,
-              "extrema": 3,
+              "extrema": 2,
               "kink": 0,
               "micro": 0,
               "wobble": 0
@@ -915,12 +915,12 @@
               556,
               720
             ],
-            "density": 0.346,
-            "points": 126,
+            "density": 0.3553,
+            "points": 104,
             "diagnostics": {
               "slop": 0,
               "zone": 0,
-              "extrema": 0,
+              "extrema": 1,
               "kink": 0,
               "micro": 0,
               "wobble": 0
@@ -996,17 +996,17 @@
             "bounds": [
               19,
               -129,
-              527,
+              529,
               720
             ],
-            "density": 0.3009,
-            "points": 93,
+            "density": 0.2995,
+            "points": 89,
             "diagnostics": {
               "slop": 0,
               "zone": 0,
               "extrema": 0,
-              "kink": 0,
-              "micro": 1,
+              "kink": 1,
+              "micro": 0,
               "wobble": 0
             }
           }
@@ -1038,11 +1038,11 @@
             "bounds": [
               10,
               0,
-              515,
+              517,
               720
             ],
-            "density": 0.2597,
-            "points": 82,
+            "density": 0.261,
+            "points": 79,
             "diagnostics": {
               "slop": 0,
               "zone": 0,
@@ -1080,11 +1080,11 @@
             "bounds": [
               20,
               0,
-              687,
+              689,
               720
             ],
-            "density": 0.3717,
-            "points": 86,
+            "density": 0.3703,
+            "points": 100,
             "diagnostics": {
               "slop": 0,
               "zone": 0,
@@ -1122,16 +1122,16 @@
             "bounds": [
               19,
               -129,
-              685,
+              687,
               720
             ],
-            "density": 0.3299,
-            "points": 119,
+            "density": 0.3296,
+            "points": 121,
             "diagnostics": {
               "slop": 0,
               "zone": 0,
               "extrema": 0,
-              "kink": 0,
+              "kink": 1,
               "micro": 0,
               "wobble": 0
             }
@@ -1162,16 +1162,16 @@
             "glyph": "uni042A",
             "advance": 535,
             "bounds": [
-              11,
+              10,
               0,
               525,
-              730
+              735
             ],
-            "density": 0.2734,
-            "points": 68,
+            "density": 0.2747,
+            "points": 72,
             "diagnostics": {
               "slop": 1,
-              "zone": 1,
+              "zone": 2,
               "extrema": 0,
               "kink": 0,
               "micro": 0,
@@ -1206,11 +1206,11 @@
             "bounds": [
               29,
               0,
-              665,
+              667,
               720
             ],
-            "density": 0.3297,
-            "points": 93,
+            "density": 0.3316,
+            "points": 100,
             "diagnostics": {
               "slop": 0,
               "zone": 0,
@@ -1251,8 +1251,8 @@
               459,
               720
             ],
-            "density": 0.2967,
-            "points": 57,
+            "density": 0.3006,
+            "points": 60,
             "diagnostics": {
               "slop": 0,
               "zone": 0,
@@ -1293,13 +1293,13 @@
               437,
               730
             ],
-            "density": 0.2955,
-            "points": 52,
+            "density": 0.2963,
+            "points": 67,
             "diagnostics": {
               "slop": 2,
               "zone": 1,
               "extrema": 0,
-              "kink": 0,
+              "kink": 1,
               "micro": 0,
               "wobble": 0
             }
@@ -1335,14 +1335,14 @@
               644,
               730
             ],
-            "density": 0.3404,
-            "points": 97,
+            "density": 0.3407,
+            "points": 87,
             "diagnostics": {
               "slop": 0,
               "zone": 0,
               "extrema": 0,
               "kink": 2,
-              "micro": 0,
+              "micro": 2,
               "wobble": 0
             }
           }
@@ -1372,13 +1372,13 @@
             "glyph": "uni042F",
             "advance": 511,
             "bounds": [
-              -1,
+              1,
               0,
-              489,
+              491,
               720
             ],
-            "density": 0.3029,
-            "points": 90,
+            "density": 0.3053,
+            "points": 88,
             "diagnostics": {
               "slop": 0,
               "zone": 0,
@@ -1419,13 +1419,13 @@
               445,
               730
             ],
-            "density": 0.3181,
-            "points": 72,
+            "density": 0.325,
+            "points": 60,
             "diagnostics": {
               "slop": 1,
               "zone": 1,
               "extrema": 0,
-              "kink": 4,
+              "kink": 2,
               "micro": 0,
               "wobble": 0
             }
@@ -1458,11 +1458,11 @@
             "bounds": [
               19,
               0,
-              403,
+              404,
               720
             ],
-            "density": 0.2728,
-            "points": 72,
+            "density": 0.2724,
+            "points": 71,
             "diagnostics": {
               "slop": 1,
               "zone": 1,
@@ -1503,13 +1503,13 @@
               502,
               720
             ],
-            "density": 0.2922,
-            "points": 106,
+            "density": 0.292,
+            "points": 108,
             "diagnostics": {
               "slop": 0,
               "zone": 0,
-              "extrema": 0,
-              "kink": 0,
+              "extrema": 1,
+              "kink": 1,
               "micro": 0,
               "wobble": 0
             }
@@ -1542,16 +1542,16 @@
             "bounds": [
               19,
               -129,
-              527,
+              529,
               720
             ],
-            "density": 0.3052,
-            "points": 97,
+            "density": 0.3039,
+            "points": 100,
             "diagnostics": {
               "slop": 0,
               "zone": 0,
               "extrema": 0,
-              "kink": 0,
+              "kink": 1,
               "micro": 0,
               "wobble": 0
             }
@@ -1587,8 +1587,8 @@
               478,
               730
             ],
-            "density": 0.3116,
-            "points": 58,
+            "density": 0.3104,
+            "points": 50,
             "diagnostics": {
               "slop": 0,
               "zone": 0,
@@ -1630,7 +1630,7 @@
               720
             ],
             "density": 0.2198,
-            "points": 91,
+            "points": 98,
             "diagnostics": {
               "slop": 0,
               "zone": 0,
@@ -1713,13 +1713,13 @@
               470,
               720
             ],
-            "density": 0.3164,
-            "points": 83,
+            "density": 0.3169,
+            "points": 79,
             "diagnostics": {
               "slop": 0,
               "zone": 0,
               "extrema": 0,
-              "kink": 0,
+              "kink": 1,
               "micro": 0,
               "wobble": 0
             }
@@ -1839,13 +1839,13 @@
               409,
               740
             ],
-            "density": 0.3457,
-            "points": 72,
+            "density": 0.3425,
+            "points": 55,
             "diagnostics": {
               "slop": 0,
               "zone": 0,
-              "extrema": 0,
-              "kink": 3,
+              "extrema": 1,
+              "kink": 0,
               "micro": 0,
               "wobble": 0
             }
@@ -1881,8 +1881,8 @@
               399,
               516
             ],
-            "density": 0.4183,
-            "points": 82,
+            "density": 0.4196,
+            "points": 80,
             "diagnostics": {
               "slop": 0,
               "zone": 1,
@@ -1923,13 +1923,13 @@
               319,
               516
             ],
-            "density": 0.3124,
-            "points": 52,
+            "density": 0.3158,
+            "points": 57,
             "diagnostics": {
               "slop": 0,
               "zone": 0,
               "extrema": 0,
-              "kink": 1,
+              "kink": 3,
               "micro": 0,
               "wobble": 0
             }
@@ -1965,13 +1965,13 @@
               383,
               516
             ],
-            "density": 0.3517,
-            "points": 90,
+            "density": 0.3599,
+            "points": 71,
             "diagnostics": {
               "slop": 0,
               "zone": 2,
-              "extrema": 1,
-              "kink": 0,
+              "extrema": 0,
+              "kink": 1,
               "micro": 0,
               "wobble": 0
             }
@@ -2086,18 +2086,18 @@
             "glyph": "uni0436",
             "advance": 557,
             "bounds": [
-              3,
+              2,
               0,
-              559,
+              560,
               510
             ],
-            "density": 0.3735,
-            "points": 177,
+            "density": 0.3657,
+            "points": 150,
             "diagnostics": {
               "slop": 0,
               "zone": 0,
               "extrema": 0,
-              "kink": 7,
+              "kink": 0,
               "micro": 0,
               "wobble": 0
             }
@@ -2128,18 +2128,18 @@
             "glyph": "uni0437",
             "advance": 332,
             "bounds": [
-              4,
+              3,
               -9,
               306,
               516
             ],
-            "density": 0.312,
-            "points": 69,
+            "density": 0.3107,
+            "points": 74,
             "diagnostics": {
               "slop": 0,
               "zone": 0,
-              "extrema": 2,
-              "kink": 0,
+              "extrema": 0,
+              "kink": 3,
               "micro": 0,
               "wobble": 0
             }
@@ -2214,16 +2214,16 @@
             "bounds": [
               16,
               -9,
-              445,
+              444,
               708
             ],
             "density": 0.2951,
-            "points": 101,
+            "points": 102,
             "diagnostics": {
               "slop": 0,
               "zone": 1,
               "extrema": 0,
-              "kink": 0,
+              "kink": 1,
               "micro": 0,
               "wobble": 0
             }
@@ -2259,13 +2259,13 @@
               454,
               513
             ],
-            "density": 0.3624,
-            "points": 84,
+            "density": 0.3621,
+            "points": 95,
             "diagnostics": {
               "slop": 0,
               "zone": 1,
               "extrema": 2,
-              "kink": 0,
+              "kink": 1,
               "micro": 0,
               "wobble": 0
             }
@@ -2298,11 +2298,11 @@
             "bounds": [
               0,
               0,
-              410,
-              518
+              409,
+              516
             ],
-            "density": 0.2767,
-            "points": 55,
+            "density": 0.2769,
+            "points": 52,
             "diagnostics": {
               "slop": 1,
               "zone": 0,
@@ -2343,8 +2343,8 @@
               566,
               510
             ],
-            "density": 0.365,
-            "points": 79,
+            "density": 0.3666,
+            "points": 87,
             "diagnostics": {
               "slop": 4,
               "zone": 0,
@@ -2382,16 +2382,16 @@
             "bounds": [
               16,
               -5,
-              458,
+              457,
               513
             ],
-            "density": 0.3541,
-            "points": 76,
+            "density": 0.3542,
+            "points": 82,
             "diagnostics": {
               "slop": 0,
               "zone": 2,
               "extrema": 0,
-              "kink": 0,
+              "kink": 3,
               "micro": 0,
               "wobble": 0
             }
@@ -2595,13 +2595,13 @@
               328,
               510
             ],
-            "density": 0.3173,
-            "points": 57,
+            "density": 0.3154,
+            "points": 52,
             "diagnostics": {
               "slop": 0,
               "zone": 0,
               "extrema": 0,
-              "kink": 1,
+              "kink": 0,
               "micro": 0,
               "wobble": 0
             }
@@ -2679,14 +2679,14 @@
               517,
               740
             ],
-            "density": 0.3088,
-            "points": 159,
+            "density": 0.3005,
+            "points": 116,
             "diagnostics": {
               "slop": 0,
-              "zone": 0,
-              "extrema": 1,
-              "kink": 0,
-              "micro": 1,
+              "zone": 3,
+              "extrema": 2,
+              "kink": 3,
+              "micro": 0,
               "wobble": 0
             }
           }
@@ -2760,16 +2760,16 @@
             "bounds": [
               12,
               -129,
-              443,
+              444,
               510
             ],
-            "density": 0.3219,
-            "points": 74,
+            "density": 0.3254,
+            "points": 78,
             "diagnostics": {
               "slop": 0,
-              "zone": 1,
+              "zone": 0,
               "extrema": 0,
-              "kink": 0,
+              "kink": 1,
               "micro": 0,
               "wobble": 0
             }
@@ -2805,13 +2805,13 @@
               408,
               510
             ],
-            "density": 0.3131,
-            "points": 64,
+            "density": 0.3137,
+            "points": 68,
             "diagnostics": {
               "slop": 0,
               "zone": 1,
               "extrema": 0,
-              "kink": 1,
+              "kink": 3,
               "micro": 0,
               "wobble": 0
             }
@@ -2843,17 +2843,17 @@
             "advance": 643,
             "bounds": [
               14,
-              -6,
+              -9,
               628,
               510
             ],
-            "density": 0.3792,
-            "points": 101,
+            "density": 0.3771,
+            "points": 102,
             "diagnostics": {
               "slop": 0,
-              "zone": 3,
+              "zone": 1,
               "extrema": 0,
-              "kink": 0,
+              "kink": 2,
               "micro": 0,
               "wobble": 0
             }
@@ -2886,16 +2886,16 @@
             "bounds": [
               12,
               -129,
-              629,
+              630,
               510
             ],
-            "density": 0.3301,
-            "points": 116,
+            "density": 0.3296,
+            "points": 111,
             "diagnostics": {
               "slop": 0,
-              "zone": 2,
+              "zone": 0,
               "extrema": 0,
-              "kink": 1,
+              "kink": 2,
               "micro": 0,
               "wobble": 0
             }
@@ -2931,13 +2931,13 @@
               388,
               510
             ],
-            "density": 0.3273,
-            "points": 69,
+            "density": 0.3256,
+            "points": 64,
             "diagnostics": {
               "slop": 0,
               "zone": 0,
-              "extrema": 2,
-              "kink": 1,
+              "extrema": 1,
+              "kink": 0,
               "micro": 0,
               "wobble": 0
             }
@@ -2973,13 +2973,13 @@
               529,
               513
             ],
-            "density": 0.3675,
-            "points": 98,
+            "density": 0.3672,
+            "points": 96,
             "diagnostics": {
               "slop": 0,
               "zone": 2,
               "extrema": 1,
-              "kink": 0,
+              "kink": 3,
               "micro": 0,
               "wobble": 0
             }
@@ -3015,12 +3015,12 @@
               368,
               513
             ],
-            "density": 0.334,
-            "points": 65,
+            "density": 0.3337,
+            "points": 63,
             "diagnostics": {
               "slop": 0,
               "zone": 1,
-              "extrema": 2,
+              "extrema": 1,
               "kink": 1,
               "micro": 0,
               "wobble": 0
@@ -3057,13 +3057,13 @@
               333,
               516
             ],
-            "density": 0.3204,
-            "points": 66,
+            "density": 0.3286,
+            "points": 56,
             "diagnostics": {
               "slop": 0,
               "zone": 0,
               "extrema": 0,
-              "kink": 0,
+              "kink": 2,
               "micro": 0,
               "wobble": 0
             }
@@ -3094,18 +3094,18 @@
             "glyph": "uni044E",
             "advance": 575,
             "bounds": [
-              15,
+              13,
               -9,
               543,
               516
             ],
-            "density": 0.3605,
-            "points": 99,
+            "density": 0.367,
+            "points": 86,
             "diagnostics": {
               "slop": 0,
               "zone": 1,
               "extrema": 0,
-              "kink": 1,
+              "kink": 3,
               "micro": 0,
               "wobble": 0
             }
@@ -3141,8 +3141,8 @@
               421,
               516
             ],
-            "density": 0.3628,
-            "points": 101,
+            "density": 0.3574,
+            "points": 77,
             "diagnostics": {
               "slop": 0,
               "zone": 0,
@@ -3178,18 +3178,18 @@
             "glyph": "uni04D9",
             "advance": 359,
             "bounds": [
-              22,
+              24,
               -9,
               331,
               516
             ],
-            "density": 0.3878,
-            "points": 49,
+            "density": 0.3893,
+            "points": 50,
             "diagnostics": {
               "slop": 0,
               "zone": 0,
               "extrema": 1,
-              "kink": 0,
+              "kink": 3,
               "micro": 0,
               "wobble": 0
             }
@@ -3225,14 +3225,14 @@
               320,
               516
             ],
-            "density": 0.3289,
-            "points": 81,
+            "density": 0.333,
+            "points": 80,
             "diagnostics": {
               "slop": 0,
               "zone": 0,
               "extrema": 0,
-              "kink": 1,
-              "micro": 2,
+              "kink": 3,
+              "micro": 0,
               "wobble": 0
             }
           }
@@ -3264,16 +3264,16 @@
             "bounds": [
               19,
               -129,
-              445,
+              446,
               513
             ],
-            "density": 0.3209,
-            "points": 112,
+            "density": 0.3196,
+            "points": 107,
             "diagnostics": {
               "slop": 0,
               "zone": 1,
-              "extrema": 0,
-              "kink": 0,
+              "extrema": 1,
+              "kink": 2,
               "micro": 0,
               "wobble": 0
             }
@@ -3309,13 +3309,13 @@
               456,
               513
             ],
-            "density": 0.3203,
-            "points": 91,
+            "density": 0.32,
+            "points": 92,
             "diagnostics": {
               "slop": 0,
               "zone": 1,
               "extrema": 0,
-              "kink": 0,
+              "kink": 2,
               "micro": 0,
               "wobble": 0
             }
@@ -3352,12 +3352,12 @@
               516
             ],
             "density": 0.3823,
-            "points": 41,
+            "points": 46,
             "diagnostics": {
               "slop": 0,
               "zone": 0,
               "extrema": 0,
-              "kink": 0,
+              "kink": 4,
               "micro": 0,
               "wobble": 0
             }
@@ -3393,14 +3393,14 @@
               430,
               510
             ],
-            "density": 0.2591,
-            "points": 99,
+            "density": 0.2602,
+            "points": 94,
             "diagnostics": {
               "slop": 0,
               "zone": 0,
-              "extrema": 1,
+              "extrema": 2,
               "kink": 0,
-              "micro": 2,
+              "micro": 0,
               "wobble": 0
             }
           }
@@ -3435,12 +3435,12 @@
               429,
               510
             ],
-            "density": 0.2504,
-            "points": 67,
+            "density": 0.2505,
+            "points": 71,
             "diagnostics": {
               "slop": 0,
               "zone": 0,
-              "extrema": 1,
+              "extrema": 2,
               "kink": 0,
               "micro": 0,
               "wobble": 0
@@ -3794,7 +3794,7 @@
           }
         }
       },
-      "sha256": "078147ab026a193672977ffcfa4a4c4ff968fb16676d67c6e8b917af61a5c0c7",
+      "sha256": "93142ff493f5d897696bf78a153dbe720cdeb2206226642317250d9f1d9230da",
       "baseline_sha256": "143c40058f882cf873bf0214305126ab56133be4dce27965e5aebcea2bea8ea5",
       "zhe_to_en": 1.175,
       "de_depth": -250
@@ -3868,18 +3868,18 @@
             "glyph": "uni0411",
             "advance": 516,
             "bounds": [
-              -33,
+              -31,
               0,
-              508,
+              505,
               720
             ],
-            "density": 0.2715,
-            "points": 74,
+            "density": 0.2706,
+            "points": 70,
             "diagnostics": {
               "slop": 0,
               "zone": 1,
-              "extrema": 0,
-              "kink": 2,
+              "extrema": 4,
+              "kink": 0,
               "micro": 0,
               "wobble": 0
             }
@@ -3952,17 +3952,17 @@
             "glyph": "uni0413",
             "advance": 480,
             "bounds": [
-              -33,
+              -31,
               0,
-              508,
+              505,
               720
             ],
-            "density": 0.1869,
-            "points": 44,
+            "density": 0.1829,
+            "points": 52,
             "diagnostics": {
               "slop": 0,
               "zone": 1,
-              "extrema": 0,
+              "extrema": 3,
               "kink": 0,
               "micro": 0,
               "wobble": 0
@@ -3995,17 +3995,17 @@
             "advance": 585,
             "bounds": [
               -20,
-              -110,
-              661,
+              -113,
+              658,
               720
             ],
-            "density": 0.1799,
-            "points": 71,
+            "density": 0.1805,
+            "points": 78,
             "diagnostics": {
               "slop": 0,
               "zone": 0,
-              "extrema": 0,
-              "kink": 1,
+              "extrema": 5,
+              "kink": 0,
               "micro": 0,
               "wobble": 0
             }
@@ -4120,18 +4120,18 @@
             "glyph": "uni0416",
             "advance": 824,
             "bounds": [
-              -20,
+              -19,
               0,
-              844,
+              846,
               720
             ],
-            "density": 0.2681,
-            "points": 199,
+            "density": 0.264,
+            "points": 158,
             "diagnostics": {
               "slop": 0,
               "zone": 0,
-              "extrema": 3,
-              "kink": 5,
+              "extrema": 4,
+              "kink": 0,
               "micro": 0,
               "wobble": 0
             }
@@ -4167,13 +4167,13 @@
               386,
               730
             ],
-            "density": 0.2357,
-            "points": 71,
+            "density": 0.2349,
+            "points": 74,
             "diagnostics": {
               "slop": 0,
               "zone": 0,
-              "extrema": 1,
-              "kink": 0,
+              "extrema": 0,
+              "kink": 2,
               "micro": 0,
               "wobble": 0
             }
@@ -4204,20 +4204,20 @@
             "glyph": "uni0418",
             "advance": 564,
             "bounds": [
-              -33,
+              -31,
               0,
-              641,
+              638,
               720
             ],
-            "density": 0.2755,
-            "points": 95,
+            "density": 0.2752,
+            "points": 102,
             "diagnostics": {
               "slop": 0,
               "zone": 0,
-              "extrema": 3,
+              "extrema": 4,
               "kink": 0,
               "micro": 0,
-              "wobble": 1
+              "wobble": 0
             }
           }
         },
@@ -4246,20 +4246,20 @@
             "glyph": "uni0419",
             "advance": 564,
             "bounds": [
-              -33,
+              -31,
               0,
-              641,
+              638,
               930
             ],
-            "density": 0.2342,
-            "points": 140,
+            "density": 0.2332,
+            "points": 136,
             "diagnostics": {
               "slop": 0,
               "zone": 0,
-              "extrema": 5,
-              "kink": 4,
+              "extrema": 8,
+              "kink": 0,
               "micro": 0,
-              "wobble": 1
+              "wobble": 0
             }
           }
         },
@@ -4330,18 +4330,18 @@
             "glyph": "uni041B",
             "advance": 495,
             "bounds": [
-              -20,
+              -17,
               0,
-              502,
+              501,
               720
             ],
-            "density": 0.22,
-            "points": 62,
+            "density": 0.2194,
+            "points": 61,
             "diagnostics": {
               "slop": 0,
               "zone": 0,
-              "extrema": 1,
-              "kink": 1,
+              "extrema": 2,
+              "kink": 0,
               "micro": 0,
               "wobble": 0
             }
@@ -4498,17 +4498,17 @@
             "glyph": "uni041F",
             "advance": 564,
             "bounds": [
-              -33,
+              -31,
               0,
-              641,
+              638,
               720
             ],
-            "density": 0.2496,
-            "points": 65,
+            "density": 0.2457,
+            "points": 72,
             "diagnostics": {
               "slop": 0,
               "zone": 0,
-              "extrema": 0,
+              "extrema": 4,
               "kink": 0,
               "micro": 0,
               "wobble": 0
@@ -4668,11 +4668,11 @@
             "bounds": [
               -18,
               -9,
-              523,
+              521,
               720
             ],
-            "density": 0.1734,
-            "points": 60,
+            "density": 0.1739,
+            "points": 70,
             "diagnostics": {
               "slop": 0,
               "zone": 0,
@@ -4708,19 +4708,19 @@
             "glyph": "uni0424",
             "advance": 634,
             "bounds": [
-              53,
+              55,
               0,
-              609,
+              607,
               720
             ],
-            "density": 0.3336,
-            "points": 134,
+            "density": 0.345,
+            "points": 112,
             "diagnostics": {
               "slop": 0,
               "zone": 0,
-              "extrema": 0,
-              "kink": 1,
-              "micro": 1,
+              "extrema": 5,
+              "kink": 4,
+              "micro": 0,
               "wobble": 0
             }
           }
@@ -4792,19 +4792,19 @@
             "glyph": "uni0426",
             "advance": 564,
             "bounds": [
-              -30,
-              -150,
-              639,
+              -31,
+              -152,
+              638,
               720
             ],
-            "density": 0.2195,
-            "points": 89,
+            "density": 0.2143,
+            "points": 86,
             "diagnostics": {
               "slop": 0,
               "zone": 0,
-              "extrema": 2,
+              "extrema": 6,
               "kink": 1,
-              "micro": 2,
+              "micro": 0,
               "wobble": 0
             }
           }
@@ -4834,18 +4834,18 @@
             "glyph": "uni0427",
             "advance": 504,
             "bounds": [
-              73,
+              75,
               0,
               578,
               720
             ],
-            "density": 0.2597,
-            "points": 91,
+            "density": 0.2583,
+            "points": 88,
             "diagnostics": {
               "slop": 0,
               "zone": 0,
-              "extrema": 1,
-              "kink": 0,
+              "extrema": 4,
+              "kink": 1,
               "micro": 0,
               "wobble": 0
             }
@@ -4876,18 +4876,18 @@
             "glyph": "uni0428",
             "advance": 723,
             "bounds": [
-              -33,
+              -31,
               0,
-              800,
+              796,
               720
             ],
-            "density": 0.2981,
-            "points": 88,
+            "density": 0.2917,
+            "points": 103,
             "diagnostics": {
               "slop": 0,
               "zone": 0,
-              "extrema": 0,
-              "kink": 1,
+              "extrema": 6,
+              "kink": 0,
               "micro": 0,
               "wobble": 0
             }
@@ -4918,18 +4918,18 @@
             "glyph": "uni0429",
             "advance": 723,
             "bounds": [
-              -33,
-              -150,
-              800,
+              -31,
+              -152,
+              796,
               720
             ],
-            "density": 0.2555,
-            "points": 104,
+            "density": 0.2502,
+            "points": 117,
             "diagnostics": {
               "slop": 0,
               "zone": 0,
-              "extrema": 1,
-              "kink": 2,
+              "extrema": 8,
+              "kink": 1,
               "micro": 0,
               "wobble": 0
             }
@@ -4960,17 +4960,17 @@
             "glyph": "uni042A",
             "advance": 583,
             "bounds": [
-              48,
+              50,
               0,
               533,
-              730
+              735
             ],
-            "density": 0.2899,
-            "points": 77,
+            "density": 0.2878,
+            "points": 73,
             "diagnostics": {
               "slop": 0,
-              "zone": 1,
-              "extrema": 0,
+              "zone": 2,
+              "extrema": 4,
               "kink": 0,
               "micro": 0,
               "wobble": 0
@@ -5002,18 +5002,18 @@
             "glyph": "uni042B",
             "advance": 692,
             "bounds": [
-              -33,
+              -31,
               0,
-              769,
+              768,
               720
             ],
-            "density": 0.2618,
-            "points": 102,
+            "density": 0.2591,
+            "points": 104,
             "diagnostics": {
               "slop": 0,
               "zone": 0,
-              "extrema": 0,
-              "kink": 4,
+              "extrema": 5,
+              "kink": 0,
               "micro": 0,
               "wobble": 0
             }
@@ -5044,18 +5044,18 @@
             "glyph": "uni042C",
             "advance": 502,
             "bounds": [
-              -33,
+              -31,
               0,
               452,
               720
             ],
-            "density": 0.2644,
-            "points": 65,
+            "density": 0.2628,
+            "points": 61,
             "diagnostics": {
               "slop": 0,
               "zone": 0,
-              "extrema": 0,
-              "kink": 2,
+              "extrema": 3,
+              "kink": 0,
               "micro": 0,
               "wobble": 0
             }
@@ -5086,17 +5086,17 @@
             "glyph": "uni042D",
             "advance": 547,
             "bounds": [
-              25,
+              26,
               -9,
               507,
               730
             ],
-            "density": 0.2403,
-            "points": 57,
+            "density": 0.2411,
+            "points": 73,
             "diagnostics": {
               "slop": 1,
               "zone": 0,
-              "extrema": 1,
+              "extrema": 2,
               "kink": 2,
               "micro": 0,
               "wobble": 0
@@ -5130,16 +5130,16 @@
             "bounds": [
               -30,
               -9,
-              689,
+              688,
               730
             ],
-            "density": 0.2954,
-            "points": 116,
+            "density": 0.2977,
+            "points": 102,
             "diagnostics": {
               "slop": 0,
               "zone": 0,
-              "extrema": 0,
-              "kink": 3,
+              "extrema": 2,
+              "kink": 1,
               "micro": 0,
               "wobble": 0
             }
@@ -5170,13 +5170,13 @@
             "glyph": "uni042F",
             "advance": 519,
             "bounds": [
-              -60,
+              -59,
               0,
-              592,
+              593,
               720
             ],
-            "density": 0.2272,
-            "points": 100,
+            "density": 0.2259,
+            "points": 92,
             "diagnostics": {
               "slop": 0,
               "zone": 0,
@@ -5217,12 +5217,12 @@
               493,
               730
             ],
-            "density": 0.3003,
-            "points": 61,
+            "density": 0.301,
+            "points": 66,
             "diagnostics": {
               "slop": 0,
               "zone": 0,
-              "extrema": 2,
+              "extrema": 1,
               "kink": 0,
               "micro": 0,
               "wobble": 0
@@ -5254,17 +5254,17 @@
             "glyph": "uni0492",
             "advance": 388,
             "bounds": [
-              -34,
+              -33,
               0,
-              504,
+              503,
               720
             ],
-            "density": 0.1956,
-            "points": 77,
+            "density": 0.1917,
+            "points": 81,
             "diagnostics": {
               "slop": 0,
               "zone": 1,
-              "extrema": 1,
+              "extrema": 5,
               "kink": 0,
               "micro": 0,
               "wobble": 0
@@ -5297,16 +5297,16 @@
             "advance": 499,
             "bounds": [
               -36,
-              -150,
+              -152,
               604,
               720
             ],
-            "density": 0.2074,
-            "points": 100,
+            "density": 0.2075,
+            "points": 114,
             "diagnostics": {
               "slop": 0,
               "zone": 0,
-              "extrema": 7,
+              "extrema": 6,
               "kink": 1,
               "micro": 0,
               "wobble": 0
@@ -5339,16 +5339,16 @@
             "advance": 545,
             "bounds": [
               -36,
-              -150,
+              -152,
               630,
               720
             ],
-            "density": 0.222,
-            "points": 99,
+            "density": 0.2221,
+            "points": 114,
             "diagnostics": {
               "slop": 0,
               "zone": 0,
-              "extrema": 5,
+              "extrema": 6,
               "kink": 1,
               "micro": 0,
               "wobble": 0
@@ -5380,18 +5380,18 @@
             "glyph": "uni04E8",
             "advance": 540,
             "bounds": [
-              48,
+              57,
               -9,
-              543,
+              538,
               730
             ],
-            "density": 0.2897,
-            "points": 60,
+            "density": 0.3026,
+            "points": 58,
             "diagnostics": {
               "slop": 0,
               "zone": 0,
               "extrema": 0,
-              "kink": 0,
+              "kink": 4,
               "micro": 0,
               "wobble": 0
             }
@@ -5422,17 +5422,17 @@
             "glyph": "uni04B0",
             "advance": 477,
             "bounds": [
-              56,
+              57,
               0,
-              603,
+              601,
               720
             ],
-            "density": 0.2062,
-            "points": 98,
+            "density": 0.2048,
+            "points": 102,
             "diagnostics": {
               "slop": 0,
               "zone": 0,
-              "extrema": 0,
+              "extrema": 4,
               "kink": 0,
               "micro": 0,
               "wobble": 0
@@ -5464,17 +5464,17 @@
             "glyph": "uni04AE",
             "advance": 477,
             "bounds": [
-              54,
+              57,
               0,
-              603,
+              601,
               720
             ],
-            "density": 0.1972,
-            "points": 64,
+            "density": 0.1964,
+            "points": 72,
             "diagnostics": {
               "slop": 0,
               "zone": 0,
-              "extrema": 0,
+              "extrema": 2,
               "kink": 0,
               "micro": 0,
               "wobble": 0
@@ -5506,18 +5506,18 @@
             "glyph": "uni04BA",
             "advance": 485,
             "bounds": [
-              -42,
+              -41,
               0,
-              441,
+              451,
               720
             ],
-            "density": 0.2985,
-            "points": 93,
+            "density": 0.2944,
+            "points": 81,
             "diagnostics": {
               "slop": 0,
               "zone": 1,
-              "extrema": 1,
-              "kink": 0,
+              "extrema": 5,
+              "kink": 1,
               "micro": 0,
               "wobble": 0
             }
@@ -5632,17 +5632,17 @@
             "glyph": "uni0431",
             "advance": 450,
             "bounds": [
-              35,
+              36,
               -9,
               470,
-              742
+              740
             ],
-            "density": 0.2885,
-            "points": 91,
+            "density": 0.2939,
+            "points": 63,
             "diagnostics": {
               "slop": 0,
               "zone": 0,
-              "extrema": 1,
+              "extrema": 0,
               "kink": 1,
               "micro": 0,
               "wobble": 0
@@ -5674,17 +5674,17 @@
             "glyph": "uni0432",
             "advance": 403,
             "bounds": [
-              24,
-              -10,
+              25,
+              -9,
               383,
               516
             ],
-            "density": 0.362,
-            "points": 93,
+            "density": 0.3868,
+            "points": 63,
             "diagnostics": {
               "slop": 0,
               "zone": 0,
-              "extrema": 3,
+              "extrema": 1,
               "kink": 0,
               "micro": 0,
               "wobble": 0
@@ -5716,18 +5716,18 @@
             "glyph": "uni0433",
             "advance": 288,
             "bounds": [
+              -7,
               -9,
-              -9,
-              294,
+              293,
               516
             ],
-            "density": 0.2944,
-            "points": 75,
+            "density": 0.3005,
+            "points": 53,
             "diagnostics": {
               "slop": 0,
               "zone": 0,
-              "extrema": 3,
-              "kink": 10,
+              "extrema": 2,
+              "kink": 0,
               "micro": 0,
               "wobble": 0
             }
@@ -5763,13 +5763,13 @@
               431,
               516
             ],
-            "density": 0.3289,
-            "points": 75,
+            "density": 0.3286,
+            "points": 73,
             "diagnostics": {
               "slop": 0,
               "zone": 0,
-              "extrema": 2,
-              "kink": 0,
+              "extrema": 0,
+              "kink": 2,
               "micro": 0,
               "wobble": 0
             }
@@ -5889,13 +5889,13 @@
               699,
               516
             ],
-            "density": 0.351,
-            "points": 130,
+            "density": 0.3521,
+            "points": 131,
             "diagnostics": {
               "slop": 0,
               "zone": 1,
               "extrema": 0,
-              "kink": 6,
+              "kink": 4,
               "micro": 0,
               "wobble": 0
             }
@@ -5931,13 +5931,13 @@
               356,
               516
             ],
-            "density": 0.3004,
+            "density": 0.3003,
             "points": 77,
             "diagnostics": {
               "slop": 0,
               "zone": 0,
-              "extrema": 1,
-              "kink": 0,
+              "extrema": 0,
+              "kink": 1,
               "micro": 0,
               "wobble": 0
             }
@@ -6010,17 +6010,17 @@
             "glyph": "uni0439",
             "advance": 495,
             "bounds": [
-              13,
+              16,
               -9,
-              485,
+              484,
               708
             ],
-            "density": 0.3001,
-            "points": 93,
+            "density": 0.3004,
+            "points": 100,
             "diagnostics": {
               "slop": 0,
               "zone": 0,
-              "extrema": 10,
+              "extrema": 11,
               "kink": 3,
               "micro": 0,
               "wobble": 0
@@ -6052,18 +6052,18 @@
             "glyph": "uni043A",
             "advance": 488,
             "bounds": [
-              3,
+              9,
               -9,
               462,
               516
             ],
-            "density": 0.3728,
-            "points": 85,
+            "density": 0.3754,
+            "points": 87,
             "diagnostics": {
               "slop": 0,
               "zone": 0,
               "extrema": 5,
-              "kink": 6,
+              "kink": 3,
               "micro": 0,
               "wobble": 0
             }
@@ -6094,18 +6094,18 @@
             "glyph": "uni043B",
             "advance": 392,
             "bounds": [
-              10,
+              12,
               -9,
-              376,
+              375,
               516
             ],
-            "density": 0.3252,
-            "points": 56,
+            "density": 0.3331,
+            "points": 53,
             "diagnostics": {
               "slop": 0,
               "zone": 0,
-              "extrema": 2,
-              "kink": 0,
+              "extrema": 3,
+              "kink": 1,
               "micro": 0,
               "wobble": 0
             }
@@ -6138,15 +6138,15 @@
             "bounds": [
               12,
               -9,
-              540,
+              539,
               516
             ],
-            "density": 0.3751,
-            "points": 75,
+            "density": 0.3774,
+            "points": 73,
             "diagnostics": {
               "slop": 0,
-              "zone": 1,
-              "extrema": 3,
+              "zone": 0,
+              "extrema": 6,
               "kink": 0,
               "micro": 0,
               "wobble": 0
@@ -6178,18 +6178,18 @@
             "glyph": "uni043D",
             "advance": 478,
             "bounds": [
-              5,
+              9,
               -9,
-              468,
+              466,
               516
             ],
-            "density": 0.3421,
-            "points": 64,
+            "density": 0.346,
+            "points": 68,
             "diagnostics": {
               "slop": 0,
               "zone": 0,
-              "extrema": 4,
-              "kink": 4,
+              "extrema": 6,
+              "kink": 2,
               "micro": 0,
               "wobble": 0
             }
@@ -6477,13 +6477,13 @@
               573,
               743
             ],
-            "density": 0.2771,
-            "points": 122,
+            "density": 0.2791,
+            "points": 118,
             "diagnostics": {
               "slop": 0,
-              "zone": 3,
-              "extrema": 2,
-              "kink": 0,
+              "zone": 5,
+              "extrema": 7,
+              "kink": 2,
               "micro": 0,
               "wobble": 0
             }
@@ -6556,19 +6556,19 @@
             "glyph": "uni0446",
             "advance": 463,
             "bounds": [
-              13,
-              -150,
+              16,
+              -151,
               452,
               516
             ],
-            "density": 0.3248,
-            "points": 86,
+            "density": 0.3271,
+            "points": 83,
             "diagnostics": {
               "slop": 0,
               "zone": 1,
-              "extrema": 5,
-              "kink": 2,
-              "micro": 1,
+              "extrema": 6,
+              "kink": 5,
+              "micro": 0,
               "wobble": 0
             }
           }
@@ -6598,17 +6598,17 @@
             "glyph": "uni0447",
             "advance": 483,
             "bounds": [
-              -20,
+              -17,
               -9,
-              473,
+              471,
               516
             ],
-            "density": 0.2769,
-            "points": 72,
+            "density": 0.2898,
+            "points": 66,
             "diagnostics": {
               "slop": 0,
               "zone": 0,
-              "extrema": 5,
+              "extrema": 6,
               "kink": 4,
               "micro": 0,
               "wobble": 0
@@ -6640,17 +6640,17 @@
             "glyph": "uni0448",
             "advance": 728,
             "bounds": [
-              13,
+              16,
               -9,
-              718,
+              717,
               516
             ],
-            "density": 0.3643,
-            "points": 92,
+            "density": 0.3664,
+            "points": 95,
             "diagnostics": {
               "slop": 0,
               "zone": 0,
-              "extrema": 6,
+              "extrema": 9,
               "kink": 4,
               "micro": 0,
               "wobble": 0
@@ -6682,19 +6682,19 @@
             "glyph": "uni0449",
             "advance": 696,
             "bounds": [
-              13,
-              -150,
+              16,
+              -151,
               685,
               516
             ],
-            "density": 0.3118,
-            "points": 118,
+            "density": 0.3126,
+            "points": 111,
             "diagnostics": {
               "slop": 0,
               "zone": 1,
-              "extrema": 6,
-              "kink": 3,
-              "micro": 1,
+              "extrema": 9,
+              "kink": 7,
+              "micro": 0,
               "wobble": 0
             }
           }
@@ -6724,17 +6724,17 @@
             "glyph": "uni044A",
             "advance": 343,
             "bounds": [
-              13,
+              12,
               -9,
               331,
               510
             ],
-            "density": 0.39,
-            "points": 83,
+            "density": 0.3862,
+            "points": 61,
             "diagnostics": {
               "slop": 0,
               "zone": 0,
-              "extrema": 2,
+              "extrema": 4,
               "kink": 0,
               "micro": 0,
               "wobble": 0
@@ -6766,17 +6766,17 @@
             "glyph": "uni044B",
             "advance": 593,
             "bounds": [
-              10,
+              9,
               -9,
-              583,
+              582,
               516
             ],
-            "density": 0.3417,
-            "points": 117,
+            "density": 0.3432,
+            "points": 88,
             "diagnostics": {
               "slop": 0,
               "zone": 0,
-              "extrema": 2,
+              "extrema": 8,
               "kink": 2,
               "micro": 0,
               "wobble": 0
@@ -6808,18 +6808,18 @@
             "glyph": "uni044C",
             "advance": 364,
             "bounds": [
-              10,
+              9,
               -9,
               352,
               516
             ],
-            "density": 0.3553,
-            "points": 87,
+            "density": 0.355,
+            "points": 62,
             "diagnostics": {
               "slop": 0,
               "zone": 0,
-              "extrema": 0,
-              "kink": 0,
+              "extrema": 5,
+              "kink": 1,
               "micro": 0,
               "wobble": 0
             }
@@ -6855,13 +6855,13 @@
               346,
               516
             ],
-            "density": 0.3013,
-            "points": 60,
+            "density": 0.3033,
+            "points": 59,
             "diagnostics": {
               "slop": 0,
               "zone": 0,
-              "extrema": 2,
-              "kink": 0,
+              "extrema": 0,
+              "kink": 2,
               "micro": 0,
               "wobble": 0
             }
@@ -6892,18 +6892,18 @@
             "glyph": "uni044E",
             "advance": 622,
             "bounds": [
-              5,
+              9,
               -9,
               589,
               516
             ],
-            "density": 0.3556,
-            "points": 84,
+            "density": 0.3586,
+            "points": 82,
             "diagnostics": {
               "slop": 0,
               "zone": 0,
               "extrema": 3,
-              "kink": 2,
+              "kink": 1,
               "micro": 0,
               "wobble": 0
             }
@@ -6935,17 +6935,17 @@
             "advance": 413,
             "bounds": [
               -12,
-              -9,
+              -10,
               401,
               516
             ],
-            "density": 0.3644,
-            "points": 100,
+            "density": 0.3704,
+            "points": 90,
             "diagnostics": {
               "slop": 0,
-              "zone": 0,
-              "extrema": 0,
-              "kink": 1,
+              "zone": 1,
+              "extrema": 5,
+              "kink": 4,
               "micro": 0,
               "wobble": 0
             }
@@ -6976,18 +6976,18 @@
             "glyph": "uni04D9",
             "advance": 347,
             "bounds": [
-              -1,
+              11,
               -9,
-              348,
+              342,
               516
             ],
-            "density": 0.3264,
-            "points": 49,
+            "density": 0.3514,
+            "points": 57,
             "diagnostics": {
               "slop": 0,
               "zone": 0,
-              "extrema": 6,
-              "kink": 0,
+              "extrema": 1,
+              "kink": 1,
               "micro": 0,
               "wobble": 0
             }
@@ -7018,18 +7018,18 @@
             "glyph": "uni0493",
             "advance": 288,
             "bounds": [
+              -7,
               -9,
-              -9,
-              294,
+              293,
               516
             ],
-            "density": 0.3145,
-            "points": 98,
+            "density": 0.3231,
+            "points": 80,
             "diagnostics": {
               "slop": 0,
               "zone": 0,
-              "extrema": 5,
-              "kink": 13,
+              "extrema": 2,
+              "kink": 1,
               "micro": 0,
               "wobble": 0
             }
@@ -7060,19 +7060,19 @@
             "glyph": "uni049B",
             "advance": 475,
             "bounds": [
-              1,
-              -150,
+              7,
+              -149,
               460,
               516
             ],
-            "density": 0.3053,
+            "density": 0.3083,
             "points": 102,
             "diagnostics": {
               "slop": 0,
               "zone": 1,
-              "extrema": 6,
+              "extrema": 7,
               "kink": 5,
-              "micro": 3,
+              "micro": 0,
               "wobble": 0
             }
           }
@@ -7102,19 +7102,19 @@
             "glyph": "uni04A3",
             "advance": 459,
             "bounds": [
-              15,
-              -150,
+              19,
+              -151,
               444,
               516
             ],
-            "density": 0.3074,
-            "points": 83,
+            "density": 0.3094,
+            "points": 85,
             "diagnostics": {
               "slop": 0,
-              "zone": 2,
-              "extrema": 4,
-              "kink": 3,
-              "micro": 1,
+              "zone": 1,
+              "extrema": 5,
+              "kink": 4,
+              "micro": 0,
               "wobble": 0
             }
           }
@@ -7149,13 +7149,13 @@
               393,
               516
             ],
-            "density": 0.3736,
-            "points": 54,
+            "density": 0.3766,
+            "points": 56,
             "diagnostics": {
               "slop": 0,
               "zone": 0,
               "extrema": 0,
-              "kink": 0,
+              "kink": 2,
               "micro": 0,
               "wobble": 0
             }
@@ -7186,18 +7186,18 @@
             "glyph": "uni04B1",
             "advance": 410,
             "bounds": [
-              8,
+              9,
               -205,
               403,
               516
             ],
-            "density": 0.2825,
-            "points": 83,
+            "density": 0.2829,
+            "points": 104,
             "diagnostics": {
               "slop": 2,
               "zone": 0,
-              "extrema": 0,
-              "kink": 4,
+              "extrema": 1,
+              "kink": 2,
               "micro": 0,
               "wobble": 0
             }
@@ -7228,18 +7228,18 @@
             "glyph": "uni04AF",
             "advance": 410,
             "bounds": [
-              8,
+              9,
               -205,
               403,
               516
             ],
-            "density": 0.2719,
-            "points": 64,
+            "density": 0.2733,
+            "points": 76,
             "diagnostics": {
               "slop": 2,
               "zone": 0,
-              "extrema": 0,
-              "kink": 3,
+              "extrema": 1,
+              "kink": 2,
               "micro": 0,
               "wobble": 0
             }
@@ -7592,7 +7592,7 @@
           }
         }
       },
-      "sha256": "91db74c011a9baa8a466d97fad49813de8e1418cfc3e7ccee62cbe90fbd07b2f",
+      "sha256": "9c3c0a653c0cbdb920c5e0109c06f9173d1edc07735fa559644681ea0a73a5d8",
       "baseline_sha256": "5ec84c2af8ccf93a1655feaeadda76e4b787f881e0a82aa14372c43f486b00b2",
       "zhe_to_en": 1.469,
       "de_depth": -215

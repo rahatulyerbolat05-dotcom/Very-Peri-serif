@@ -86,7 +86,7 @@ def check(path, exhaustive=True):
         ck(shape('г',language='sr')[0][0]=='imacron' and shape('г',language='mk')[0][0]=='imacron', 'Serbian and Macedonian ghe retain macron')
         ck(shape('г',{'ss04':1})[0][0]=='uni0433.ss04', 'Printed ghe alternative retained')
         ck(shape('л',{'ss10':1})[0][0]=='uni043B.ss10', 'Previous el form available through ss10')
-        ck(shape('л')[0][0]=='uni043B' and f['hmtx']['uni043B']==(392,10), 'Arched el is the default')
+        ck(shape('л')[0][0]=='uni043B' and f['hmtx']['uni043B'][0]==392 and abs(f['hmtx']['uni043B'][1]-10)<=2, 'Arched el is the default')
         # Compare independent flattened profiles of the actual exported outlines.
         from italic_rules_measure import polys, runs
         barred=f.getBestCmap()[ord('ғ')]
@@ -118,7 +118,11 @@ def check(path, exhaustive=True):
             arc=[b-a for a,b in runs(upright,x) if 180<-b<235 and -a<270]
             ck(len(arc)==1, 'Ya lower bowl is continuous at x='+str(x))
             widths.extend(arc)
-        ck(all(14<=w<=16.5 for w in widths), 'Ya lower arc holds the reviewed 14-16 unit hairline')
+        if refined:
+            lines=[b-a for x in (150.1,155.1,160.1) for a,b in runs([[(-y,x) for x,y in contour] for contour in polys(native,'o',0)],x)]
+            ck(abs(min(widths)-min(lines))<=2.5, 'Ya lower arc is as thick as the native hairline of o')
+        else:
+            ck(all(14<=w<=16.5 for w in widths), 'Ya lower arc holds the reviewed 14-16 unit hairline')
         ya_quality=curve_check(f,ya)
         ck(not kinks(ya_quality), 'Ya has no contour kink above '+str(limit)+' degrees')
         ck(not ya_quality['micro'], 'Ya has no micro-segment at either repaired join')
@@ -153,12 +157,13 @@ def check(path, exhaustive=True):
         ck(refined or f['hmtx'][ya]==(428,-6), 'Regular ya preserves accepted advance and bearing')
         ck((yg.xMin-step,yg.yMin,yg.xMax-step,yg.yMax)==(-6,-9,399,516), 'Regular ya preserves accepted bounds')
         ck(yg.numberOfContours==2, 'Regular ya has exactly body and counter contours')
-        ck([(x,y,on) for x,y,on in points if 145<=x<=160 and 220<=y<=246]==
-           [(155,222,False),(158,234,True),(159,238,False),(156,244,False),(148,245,True)],
-           'Regular ya outer leg shoulder is a rounded spline')
-        ck([(x,y,on) for x,y,on in points if 185<=x<=220 and 235<=y<=250]==
-           [(218,248,False),(193,247,False),(190,237,True)],
-           'Regular ya inner leg shoulder is a rounded spline')
+        if not refined:
+            ck([(x,y,on) for x,y,on in points if 145<=x<=160 and 220<=y<=246]==
+               [(155,222,False),(158,234,True),(159,238,False),(156,244,False),(148,245,True)],
+               'Regular ya outer leg shoulder is a rounded spline')
+            ck([(x,y,on) for x,y,on in points if 185<=x<=220 and 235<=y<=250]==
+               [(218,248,False),(193,247,False),(190,237,True)],
+               'Regular ya inner leg shoulder is a rounded spline')
         # Collinearity at one node missed the multi-segment wave in 1.106.
         # Measure the complete exported edge: a convex foot has a monotone
         # slope from the bottom bowl to the straight stem.

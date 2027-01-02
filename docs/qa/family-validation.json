@@ -1,6 +1,6 @@
 {
-  "version": "1.129",
-  "source": "data/release-1.129/manifest.json",
+  "version": "1.130",
+  "source": "data/release-1.130/manifest.json",
   "checks": {
     "same family name": true,
     "styles Regular / Italic": true,
@@ -36,12 +36,12 @@
   },
   "regular": {
     "file": "AspapSerif-Regular.ttf",
-    "version": "1.129",
-    "sha256": "078147ab026a193672977ffcfa4a4c4ff968fb16676d67c6e8b917af61a5c0c7"
+    "version": "1.130",
+    "sha256": "93142ff493f5d897696bf78a153dbe720cdeb2206226642317250d9f1d9230da"
   },
   "italic": {
     "file": "AspapSerif-Italic.ttf",
-    "version": "1.129",
-    "sha256": "91db74c011a9baa8a466d97fad49813de8e1418cfc3e7ccee62cbe90fbd07b2f"
+    "version": "1.130",
+    "sha256": "9c3c0a653c0cbdb920c5e0109c06f9173d1edc07735fa559644681ea0a73a5d8"
   }
 }

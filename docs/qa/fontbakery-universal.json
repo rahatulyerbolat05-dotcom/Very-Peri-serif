@@ -4770,7 +4770,7 @@
                         {
                             "message": {
                                 "code": "size-impact",
-                                "message": "Hinting filesize impact:\n\n |               | build/release/AspapSerif-Regular.ttf     |\n |:------------- | ---------------:|\n | Dehinted Size | 943.8kb |\n | Hinted Size   | 987.1kb   |\n | Increase      | 43.3kb      |\n | Change        | 4.6 %  |\n"
+                                "message": "Hinting filesize impact:\n\n |               | build/release/AspapSerif-Regular.ttf     |\n |:------------- | ---------------:|\n | Dehinted Size | 896.3kb |\n | Hinted Size   | 939.3kb   |\n | Increase      | 43.0kb      |\n | Change        | 4.8 %  |\n"
                             },
                             "status": "INFO"
                         }
@@ -4802,7 +4802,7 @@
                         {
                             "message": {
                                 "code": "size-impact",
-                                "message": "Hinting filesize impact:\n\n |               | build/release/AspapSerif-Italic.ttf     |\n |:------------- | ---------------:|\n | Dehinted Size | 570.7kb |\n | Hinted Size   | 605.6kb   |\n | Increase      | 34.9kb      |\n | Change        | 6.1 %  |\n"
+                                "message": "Hinting filesize impact:\n\n |               | build/release/AspapSerif-Italic.ttf     |\n |:------------- | ---------------:|\n | Dehinted Size | 559.0kb |\n | Hinted Size   | 594.5kb   |\n | Increase      | 35.5kb      |\n | Change        | 6.3 %  |\n"
                             },
                             "status": "INFO"
                         }

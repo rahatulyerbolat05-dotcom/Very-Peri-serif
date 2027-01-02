@@ -168,6 +168,17 @@ def heights(raw, characters, size):
     return tops
 
 
+def levels(raw, names, size):
+    font = TTFont(io.BytesIO(raw), lazy=True)
+    face = freetype.Face(io.BytesIO(raw))
+    face.set_pixel_sizes(0, size)
+    tops = {}
+    for name in names:
+        face.load_glyph(font.getGlyphID(name), freetype.FT_LOAD_DEFAULT)
+        tops[name] = max(y for _, y in face.glyph.outline.points) / 64
+    return tops
+
+
 def distances(font, old, script, moved):
     order = old.getGlyphOrder()
     size = len(order)

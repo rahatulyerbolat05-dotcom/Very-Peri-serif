@@ -1,0 +1,18 @@
+{
+  "version": "1.130",
+  "family": "Aspap Serif",
+  "fonts": {
+    "AspapSerif-Regular.ttf": "93142ff493f5d897696bf78a153dbe720cdeb2206226642317250d9f1d9230da",
+    "AspapSerif-Regular.otf": "72c63a2aef1983ec0b10c5c501e4dd0315a9f1255ee085b7c308c5298a623b4b",
+    "AspapSerif-Regular.woff2": "da92c994a28bebaecbda1f4b7c560cf58be08431e9b8879cb1fbfe37410adf26",
+    "AspapSerif-Italic.ttf": "9c3c0a653c0cbdb920c5e0109c06f9173d1edc07735fa559644681ea0a73a5d8",
+    "AspapSerif-Italic.otf": "82b216ce57c4a57686a898696af6d1c0a546521ead37a8f29783355c5bcdc3e0",
+    "AspapSerif-Italic.woff2": "d5f5679bfc71d344e4182c986bcbda3da2e9fcc6fb0c2a59aaf44f432b067e58",
+    "AspapSerifVF-Regular.ttf": "ae7864078772a8608885f9bd58ba0e54ecbf3d8423881c0ea7558fad36e3e46b",
+    "AspapSerifVF-Regular.woff2": "1224613ede6b3e152133c20d530c4848388ce46fc6066153eb15aa2fe3c7a519",
+    "AspapSerifVF-Italic.ttf": "75c7a734b455795ac41839d83d8a2a6c56444518c2f703d7c077a95435c457c5",
+    "AspapSerifVF-Italic.woff2": "0846937d8e67cdf81bce2d1ac1069da92fd22b1d925aac493738d38ee9c33098"
+  },
+  "passed": 42,
+  "failed": []
+}

@@ -2,18 +2,16 @@
   "fonts": [
     {
       "file": "build/release/AspapSerif-Regular.ttf",
-      "sha256": "078147ab026a193672977ffcfa4a4c4ff968fb16676d67c6e8b917af61a5c0c7",
+      "sha256": "93142ff493f5d897696bf78a153dbe720cdeb2206226642317250d9f1d9230da",
       "style": "Regular",
-      "version": "Version 1.129",
-      "passed": 2090,
+      "version": "Version 1.130",
+      "passed": 2088,
       "failed": 0,
       "checks": [
         "Russian and Kazakh coverage",
         "Regular ya preserves accepted advance and bearing",
         "Regular ya preserves accepted bounds",
         "Regular ya has exactly body and counter contours",
-        "Regular ya outer leg shoulder is a rounded spline",
-        "Regular ya inner leg shoulder is a rounded spline",
         "Regular ya complete right-foot edge is convex without a wave",
         "Regular ya has no contour kink above 4 degrees",
         "Regular ya has no micro-segment at either repaired join",
@@ -2139,9 +2137,9 @@
     },
     {
       "file": "build/release/AspapSerif-Italic.ttf",
-      "sha256": "91db74c011a9baa8a466d97fad49813de8e1418cfc3e7ccee62cbe90fbd07b2f",
+      "sha256": "9c3c0a653c0cbdb920c5e0109c06f9173d1edc07735fa559644681ea0a73a5d8",
       "style": "Italic",
-      "version": "Version 1.129",
+      "version": "Version 1.130",
       "passed": 3943,
       "failed": 0,
       "checks": [
@@ -2169,7 +2167,7 @@
         "Ya lower bowl is continuous at x=155.1",
         "Ya lower bowl is continuous at x=160.1",
         "Ya lower bowl is continuous at x=165.1",
-        "Ya lower arc holds the reviewed 14-16 unit hairline",
+        "Ya lower arc is as thick as the native hairline of o",
         "Ya has no contour kink above 4 degrees",
         "Ya has no micro-segment at either repaired join",
         "Ya has no curvature wobble at either repaired join",
@@ -6167,6 +6165,6 @@
       "moved_homoglyphs": []
     }
   ],
-  "passed": 6033,
+  "passed": 6031,
   "failed": 0
 }

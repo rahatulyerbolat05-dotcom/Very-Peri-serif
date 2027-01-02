@@ -1,0 +1,21 @@
+{
+  "version": "1.130",
+  "glyphs": {
+    "Regular": 366,
+    "Italic": 208
+  },
+  "found": {
+    "Regular": {
+      "nodes inside an arc": 50,
+      "bent nodes, the drawing for text": 60,
+      "bent nodes, the thin end of the axis": 74
+    },
+    "Italic": {
+      "nodes inside an arc": 87,
+      "bent nodes, the drawing for text": 28,
+      "bent nodes, the thin end of the axis": 8
+    }
+  },
+  "passed": 1722,
+  "failed": []
+}

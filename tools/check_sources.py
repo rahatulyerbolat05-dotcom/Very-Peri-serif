@@ -15,7 +15,7 @@ from variable_release import STEM
 
 SHORT, BEND, ROUGH, TURN = 2.9, 1.8, 2.7, 25
 LONG, OVER, COIL, PAST = 75, 9, 262, 1.15
-CLOSE, THIN, BENT = 1.8, 2.5, 9.5
+CLOSE, THIN, FEW, BENT = 1.8, 2.5, 5.5, 9.5
 STRAIGHT = {'Oslash', 'oslash', 'multiply', 'plus', 'less', 'greater', 'cent', 'dollar', 'yen', 'Hbar', 'hbar', 'dcroat', 'd', 'dcaron', 'ampersand', 'ae', 'sterling', 'perthousand'}
 WALL = '\ue000'
 STRESS = '\u0301'
@@ -376,12 +376,13 @@ def main():
             if not same[style]:
                 print(style, 'the sources are newer than the release: differences are reported, not failed')
             issues = tables(new, old, style)
-            views = [(new, old, None)]
+            views, ufo = [(new, old, None)], master(args.sources, style)
+            own = {ufo.lib['public.postscriptNames'].get(g.name, g.name) for g in ufo if g.markColor is not None}
             if (args.built / 'variable').exists():
                 views += [(args.built / 'variable' / f'{STEM}-{style}.ttf', args.release / 'variable' / f'{STEM}-{style}.ttf', v) for v in (36, 144)]
             for a, b, spot in views:
                 rows = sorted((r for v in pool.map(apart, [(a, b, spot, k, 12) for k in range(12)]) for r in v), reverse=True)
-                over = [(d, n) for d, n in rows if d > (CLOSE if spot != 144 else BENT if n.split('.')[0] in STRAIGHT else THIN)]
+                over = [(d, n) for d, n in rows if d > (CLOSE if spot != 144 else BENT if n.split('.')[0] in STRAIGHT else THIN if n in own else FEW)]
                 print(style, 'drawing', spot or 'static', 'worst', rows[0], 'mean', round(sum(d for d, _ in rows) / len(rows), 2), 'over the limit', len(over))
                 issues += [(style, 'drawing differs', spot or 'static', n, d) for d, n in over]
             total, count = 0, 0

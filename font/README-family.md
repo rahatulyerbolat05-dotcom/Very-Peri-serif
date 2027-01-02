@@ -5,9 +5,9 @@
 
 | Файл | Начертание | Версия |
 |---|---|---|
-| `AspapSerif-Regular.ttf`, `.woff2` | Regular | 1.129 |
-| `AspapSerif-Italic.ttf`, `.woff2` | Italic | 1.129 (рисунок I050) |
-| `AspapSerifVF-Regular`, `AspapSerifVF-Italic`, `.ttf`, `.woff2` | отдельное семейство **Aspap Serif VF** с осью размера `opsz` 36–144 | 1.129 |
+| `AspapSerif-Regular.ttf`, `.woff2` | Regular | 1.130 |
+| `AspapSerif-Italic.ttf`, `.woff2` | Italic | 1.130 (рисунок I050) |
+| `AspapSerifVF-Regular`, `AspapSerifVF-Italic`, `.ttf`, `.woff2` | отдельное семейство **Aspap Serif VF** с осью размера `opsz` 36–144 | 1.130 |
 
 Строчные Italic следуют рукописным русским формам и пластике Instrument Serif Italic; прописные согласованы с Regular.
 Основная строчная г в 1.101 — тело сербской формы без макрона; ss04 даёт печатную г, язык sr/mk — форму с макроном.
@@ -109,3 +109,6 @@
 
 Выпуск 1.129 от 02.01.2027: новое имя Aspap Serif вместо Very Peri Serif. Рисунок, интервалы, кернинг и функции те же, что
 в 1.128. Подробности: `docs/release-1.129.md`.
+
+Выпуск 1.130 от 02.01.2027: линия добавленных букв нарисована заново по кривым Instrument Serif, без лишних узлов и изломов.
+Форма, ширина, интервалы и функции те же, что в 1.129. Подробности: `docs/release-1.130.md`.

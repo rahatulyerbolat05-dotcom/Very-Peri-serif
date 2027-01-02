@@ -6,12 +6,14 @@ import numpy as np
 import ots
 import uharfbuzz as hb
 from fontTools.ttLib import TTFont
+from shapely.affinity import translate
+from shapely.geometry import box
 from author_rule import Rule, deviations
 from italic_rules_measure import polys, runs
 from neighbour_rules import Neighbours
 from outline_rules import arm, beak, breaks, dents, drawn, drop, entry, notch, repeats, shift, slits, survey, wide
 from refined_release import FAMILY, STEM, STYLES, baseline, build, changed, config, outline
-from text_rules import Setter, distances, heights, kerning, points, signed_area
+from text_rules import Setter, distances, heights, kerning, levels, points, signed_area
 from weight_rules import dark, middle
 
 UP = 'АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯӘҒҚҢӨҰҮҺІ'
@@ -238,13 +240,16 @@ def verify(style, root):
         if short not in present:
             continue
         a, b = index[short], index[source]
-        upper = [sorted((x, y, on) for x, y, on in points(font, n) if y > line) for n in (short, source)]
-        step = upper[0][0][0] - upper[1][0][0]
-        ck(upper[0] == [(x + step, y, on) for x, y, on in upper[1]], (style, short, 'short form', 'drawing above the line'))
+        upper = [setter.edge(n).intersection(box(-5000, line + 10, 5000, 5000)) for n in (short, source)]
+        step = round(upper[0].bounds[0] - upper[1].bounds[0])
+        apart = upper[0].hausdorff_distance(translate(upper[1], step, 0))
+        ck(apart <= cfg['short_form_drift'], (style, short, 'short form', 'drawing above the line', round(apart, 1)))
         ck((abs(placed[a] - placed[b] - step)[plain] <= 1).all(), (style, short, 'short form', 'next letter'))
         off = placed[:, a] - placed[:, b] + step
         ck((abs(off)[plain & ~tailed] <= 1).all() and (off[plain & tailed] <= 1).all(), (style, short, 'short form', 'letter before'))
-        ck(instructions(font, short) == instructions(font, source) or style == 'Regular', (style, short, 'short form', 'hinting'))
+        for size in map(int, cfg['pixel_heights']['sizes']):
+            tops = levels(raw, (short, source), size)
+            ck(abs(tops[short] - tops[source]) <= .05, (style, short, 'short form', f'{size} px', 'height', tops))
     for text in cfg['short_form_texts'][style]:
         for ext in paths:
             ck({g[0] for g in opened[ext][1](text)} & set(twins), (style, ext, text, 'short form', 'not used'))

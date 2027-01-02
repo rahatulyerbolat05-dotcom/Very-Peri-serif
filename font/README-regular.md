@@ -1,7 +1,7 @@
 # Aspap Serif — Regular
 
 Описание выпуска 1.113 с поправками. До 1.128 включительно шрифт назывался Very Peri Serif. Текущее состояние:
-`font/README-family.md` и `docs/release-1.129.md`.
+`font/README-family.md` и `docs/release-1.130.md`.
 
 Устанавливаемое начертание Regular: русский, казахский и латиница.
 В меню редактора шрифт называется **Aspap Serif**, начертание **Regular**.
